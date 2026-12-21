@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/workspace/tp_gpu/src/nvsc_forecast.py", line 630, in <module>
+    replot_risk_breakdown()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/workspace/tp_gpu/src/nvsc_forecast.py", line 554, in replot_risk_breakdown
+    cached = load_predictions(path)
+  File "/workspace/tp_gpu/src/prediction_cache.py", line 22, in load_predictions
+    return {name: data[name] for name in data.files}
+                  ~~~~^^^^^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 257, in __getitem__
+    return format.read_array(
+           ~~~~~~~~~~~~~~~~~^
+        bytes,
+        ^^^^^^
+    ...<2 lines>...
+        max_header_size=self.max_header_size
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/numpy/lib/_format_impl.py", line 833, in read_array
+    raise ValueError("Object arrays cannot be loaded when "
+                     "allow_pickle=False")
+ValueError: Object arrays cannot be loaded when allow_pickle=False

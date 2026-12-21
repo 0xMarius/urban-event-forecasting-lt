@@ -1,0 +1,415 @@
+[bpc seed offset 0]
+already done (results_local\seeds\bpc_s0.json)
+[bpc seed offset 1]
+BPC forecast (category, horizon 1)
+load_panel: category totals
+ shape: (15, 2)
+┌─────────────────────────────────┬────────┐
+│ category                        ┆ total  │
+│ ---                             ┆ ---    │
+│ str                             ┆ i64    │
+╞═════════════════════════════════╪════════╡
+│ Policijos įvykiai               ┆ 836410 │
+│ BPC-GMP                         ┆ 817478 │
+│ GMP įvykiai                     ┆ 193878 │
+│ PGT įvykiai                     ┆ 49106  │
+│ Konsultacija                    ┆ 28338  │
+│ …                               ┆ …      │
+│ BPC-PGT                         ┆ 1298   │
+│ Testavimo pratybos              ┆ 58     │
+│ Pagalba 112                     ┆ 35     │
+│ POLICIJOS pareigūnų korupcija … ┆ 10     │
+│ 116000                          ┆ 1      │
+└─────────────────────────────────┴────────┘
+load_panel: keeping 14 categories (>= 10 events): ['Aplinkosauga', 'BPC TRUKDANTIS', 'BPC-GMP', 'BPC-PGT', 'GMP įvykiai', 'Konsultacija', 'LAKD', 'PGT įvykiai', 'POLICIJOS pareigūnų korupcija *', 'Pagalba 112', 'Policijos įvykiai', 'SPEC tarnybos', 'Testavimo pratybos', 'eCall']
+load_panel: dropping 2 month(s) with a reporting outage (< 10% of typical total events): [24273, 24274]
+load_panel: 62 municipalities x 14 categories x 20 months = 17360 rows, 1966876 total events
+time_split: train 12152 rows (< period 24280), test 2604 rows (>= period 24280)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.2968
+  epoch  100 | avg train MSE (log1p scale) = 0.2393
+  epoch  150 | avg train MSE (log1p scale) = 0.2178
+  epoch  200 | avg train MSE (log1p scale) = 0.2046
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.6417
+  epoch  100 | avg train loss = 0.5829
+  epoch  150 | avg train loss = 0.5226
+  epoch  200 | avg train loss = 0.5198
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 7.83457 | validation_rmse: 2.45977 |  0:00:01s
+epoch 25 | loss: 0.44519 | validation_rmse: 1.61283 |  0:00:16s
+
+Early stopping occurred at epoch 43 with best_epoch = 13 and best_validation_rmse = 0.84649
+training FT-Transformer...
+FT-Transformer epoch 1: loss=2.01518, validation rmse=0.98534
+FT-Transformer epoch 25: loss=0.16338, validation rmse=0.42710
+FT-Transformer epoch 50: loss=0.11243, validation rmse=0.48922
+FT-Transformer: restored epoch 31 (rmse=0.37178)
+BPC forecast (leaf, horizon 1)
+load_panel: category totals
+ shape: (154, 2)
+┌──────────┬────────┐
+│ category ┆ total  │
+│ ---      ┆ ---    │
+│ str      ┆ i64    │
+╞══════════╪════════╡
+│ 2.1      ┆ 744843 │
+│ 6.1.2    ┆ 189400 │
+│ 6.7.1    ┆ 162404 │
+│ 6.6.1    ┆ 87728  │
+│ 6.5.4    ┆ 83207  │
+│ …        ┆ …      │
+│ 5.3      ┆ 2      │
+│ 6.5      ┆ 1      │
+│ 12       ┆ 1      │
+│ 6.4      ┆ 1      │
+│ 4.5      ┆ 1      │
+└──────────┴────────┘
+load_panel: keeping 148 categories (>= 3 events): ['1', '1.1', '1.2', '1.3', '10', '11', '13', '14', '15', '16', '17', '2', '2.1', '2.2', '3.2', '3.3', '3.4', '3.5', '3.6', '3.7', '3.9', '4', '4.1.1', '4.1.10', '4.1.11', '4.1.12', '4.1.13', '4.1.14', '4.1.15', '4.1.16', '4.1.17', '4.1.2', '4.1.3', '4.1.4', '4.1.5', '4.1.6', '4.1.7', '4.1.8', '4.2.1', '4.3.1', '4.3.10', '4.3.11', '4.3.12', '4.3.13', '4.3.14', '4.3.15', '4.3.16', '4.3.17', '4.3.18', '4.3.19', '4.3.2', '4.3.20', '4.3.21', '4.3.22', '4.3.23', '4.3.24', '4.3.25', '4.3.26', '4.3.27', '4.3.28', '4.3.29', '4.3.3', '4.3.30', '4.3.31', '4.3.4', '4.3.5', '4.3.6', '4.3.7', '4.3.8', '4.3.9', '4.4.1', '4.4.10', '4.4.11', '4.4.12', '4.4.13', '4.4.14', '4.4.15', '4.4.16', '4.4.17', '4.4.18', '4.4.19', '4.4.2', '4.4.20', '4.4.21', '4.4.22', '4.4.23', '4.4.3', '4.4.4', '4.4.5', '4.4.6', '4.4.7', '4.4.8', '4.4.9', '4.5.1', '5.1', '5.2.1', '5.2.2', '5.2.3', '5.2.4', '5.3.1', '5.3.2', '5.3.3', '5.3.4', '5.3.5', '5.3.6', '5.3.7', '5.3.8', '5.4', '5.4.1', '5.4.2', '5.4.3', '5.4.4', '5.4.5', '5.4.6', '5.4.7', '5.5.1', '5.5.2', '6.1', '6.1.1', '6.1.2', '6.1.3', '6.2', '6.2.1', '6.2.2', '6.3.1', '6.3.2', '6.4.1', '6.4.10', '6.4.11', '6.4.2', '6.4.3', '6.4.4', '6.4.5', '6.4.6', '6.4.7', '6.4.8', '6.4.9', '6.5.1', '6.5.2', '6.5.3', '6.5.4', '6.6', '6.6.1', '6.6.2', '6.7', '6.7.1', '6.7.2', '9']
+load_panel: dropping 2 month(s) with a reporting outage (< 10% of typical total events): [24273, 24274]
+load_panel: 62 municipalities x 148 categories x 20 months = 183520 rows, 1966869 total events
+time_split: train 128464 rows (< period 24280), test 27528 rows (>= period 24280)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.1098
+  epoch  100 | avg train MSE (log1p scale) = 0.1030
+  epoch  150 | avg train MSE (log1p scale) = 0.0993
+  epoch  200 | avg train MSE (log1p scale) = 0.0964
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.2396
+  epoch  100 | avg train loss = 0.2251
+  epoch  150 | avg train loss = 0.2215
+  epoch  200 | avg train loss = 0.2161
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.5402  | validation_rmse: 0.73539 |  0:00:07s
+epoch 25 | loss: 0.13252 | validation_rmse: 1.15156 |  0:02:56s
+
+Early stopping occurred at epoch 35 with best_epoch = 5 and best_validation_rmse = 0.68826
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.23188, validation rmse=0.33295
+FT-Transformer epoch 25: loss=0.06961, validation rmse=0.36576
+FT-Transformer: restored epoch 5 (rmse=0.30920)
+saved results_local\seeds\bpc_s1.json
+[bpc seed offset 2]
+BPC forecast (category, horizon 1)
+load_panel: category totals
+ shape: (15, 2)
+┌─────────────────────────────────┬────────┐
+│ category                        ┆ total  │
+│ ---                             ┆ ---    │
+│ str                             ┆ i64    │
+╞═════════════════════════════════╪════════╡
+│ Policijos įvykiai               ┆ 836410 │
+│ BPC-GMP                         ┆ 817478 │
+│ GMP įvykiai                     ┆ 193878 │
+│ PGT įvykiai                     ┆ 49106  │
+│ Konsultacija                    ┆ 28338  │
+│ …                               ┆ …      │
+│ BPC-PGT                         ┆ 1298   │
+│ Testavimo pratybos              ┆ 58     │
+│ Pagalba 112                     ┆ 35     │
+│ POLICIJOS pareigūnų korupcija … ┆ 10     │
+│ 116000                          ┆ 1      │
+└─────────────────────────────────┴────────┘
+load_panel: keeping 14 categories (>= 10 events): ['Aplinkosauga', 'BPC TRUKDANTIS', 'BPC-GMP', 'BPC-PGT', 'GMP įvykiai', 'Konsultacija', 'LAKD', 'PGT įvykiai', 'POLICIJOS pareigūnų korupcija *', 'Pagalba 112', 'Policijos įvykiai', 'SPEC tarnybos', 'Testavimo pratybos', 'eCall']
+load_panel: dropping 2 month(s) with a reporting outage (< 10% of typical total events): [24273, 24274]
+load_panel: 62 municipalities x 14 categories x 20 months = 17360 rows, 1966876 total events
+time_split: train 12152 rows (< period 24280), test 2604 rows (>= period 24280)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.3070
+  epoch  100 | avg train MSE (log1p scale) = 0.2606
+  epoch  150 | avg train MSE (log1p scale) = 0.2283
+  epoch  200 | avg train MSE (log1p scale) = 0.2060
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.7046
+  epoch  100 | avg train loss = 0.6041
+  epoch  150 | avg train loss = 0.5405
+  epoch  200 | avg train loss = 0.5299
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 8.10853 | validation_rmse: 2.55218 |  0:00:00s
+epoch 25 | loss: 0.41672 | validation_rmse: 0.85423 |  0:00:16s
+epoch 50 | loss: 0.34582 | validation_rmse: 1.56549 |  0:00:31s
+
+Early stopping occurred at epoch 54 with best_epoch = 24 and best_validation_rmse = 0.70715
+training FT-Transformer...
+FT-Transformer epoch 1: loss=2.36497, validation rmse=0.89383
+FT-Transformer epoch 25: loss=0.15812, validation rmse=0.37637
+FT-Transformer epoch 50: loss=0.11072, validation rmse=0.50297
+FT-Transformer: restored epoch 35 (rmse=0.36250)
+BPC forecast (leaf, horizon 1)
+load_panel: category totals
+ shape: (154, 2)
+┌──────────┬────────┐
+│ category ┆ total  │
+│ ---      ┆ ---    │
+│ str      ┆ i64    │
+╞══════════╪════════╡
+│ 2.1      ┆ 744843 │
+│ 6.1.2    ┆ 189400 │
+│ 6.7.1    ┆ 162404 │
+│ 6.6.1    ┆ 87728  │
+│ 6.5.4    ┆ 83207  │
+│ …        ┆ …      │
+│ 5.2.5    ┆ 2      │
+│ 6.5      ┆ 1      │
+│ 4.5      ┆ 1      │
+│ 6.4      ┆ 1      │
+│ 12       ┆ 1      │
+└──────────┴────────┘
+load_panel: keeping 148 categories (>= 3 events): ['1', '1.1', '1.2', '1.3', '10', '11', '13', '14', '15', '16', '17', '2', '2.1', '2.2', '3.2', '3.3', '3.4', '3.5', '3.6', '3.7', '3.9', '4', '4.1.1', '4.1.10', '4.1.11', '4.1.12', '4.1.13', '4.1.14', '4.1.15', '4.1.16', '4.1.17', '4.1.2', '4.1.3', '4.1.4', '4.1.5', '4.1.6', '4.1.7', '4.1.8', '4.2.1', '4.3.1', '4.3.10', '4.3.11', '4.3.12', '4.3.13', '4.3.14', '4.3.15', '4.3.16', '4.3.17', '4.3.18', '4.3.19', '4.3.2', '4.3.20', '4.3.21', '4.3.22', '4.3.23', '4.3.24', '4.3.25', '4.3.26', '4.3.27', '4.3.28', '4.3.29', '4.3.3', '4.3.30', '4.3.31', '4.3.4', '4.3.5', '4.3.6', '4.3.7', '4.3.8', '4.3.9', '4.4.1', '4.4.10', '4.4.11', '4.4.12', '4.4.13', '4.4.14', '4.4.15', '4.4.16', '4.4.17', '4.4.18', '4.4.19', '4.4.2', '4.4.20', '4.4.21', '4.4.22', '4.4.23', '4.4.3', '4.4.4', '4.4.5', '4.4.6', '4.4.7', '4.4.8', '4.4.9', '4.5.1', '5.1', '5.2.1', '5.2.2', '5.2.3', '5.2.4', '5.3.1', '5.3.2', '5.3.3', '5.3.4', '5.3.5', '5.3.6', '5.3.7', '5.3.8', '5.4', '5.4.1', '5.4.2', '5.4.3', '5.4.4', '5.4.5', '5.4.6', '5.4.7', '5.5.1', '5.5.2', '6.1', '6.1.1', '6.1.2', '6.1.3', '6.2', '6.2.1', '6.2.2', '6.3.1', '6.3.2', '6.4.1', '6.4.10', '6.4.11', '6.4.2', '6.4.3', '6.4.4', '6.4.5', '6.4.6', '6.4.7', '6.4.8', '6.4.9', '6.5.1', '6.5.2', '6.5.3', '6.5.4', '6.6', '6.6.1', '6.6.2', '6.7', '6.7.1', '6.7.2', '9']
+load_panel: dropping 2 month(s) with a reporting outage (< 10% of typical total events): [24273, 24274]
+load_panel: 62 municipalities x 148 categories x 20 months = 183520 rows, 1966869 total events
+time_split: train 128464 rows (< period 24280), test 27528 rows (>= period 24280)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.1081
+  epoch  100 | avg train MSE (log1p scale) = 0.1002
+  epoch  150 | avg train MSE (log1p scale) = 0.0966
+  epoch  200 | avg train MSE (log1p scale) = 0.0942
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.2398
+  epoch  100 | avg train loss = 0.2278
+  epoch  150 | avg train loss = 0.2267
+  epoch  200 | avg train loss = 0.2208
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.9658  | validation_rmse: 0.97709 |  0:00:06s
+epoch 25 | loss: 0.13245 | validation_rmse: 1.05917 |  0:02:45s
+
+Early stopping occurred at epoch 33 with best_epoch = 3 and best_validation_rmse = 0.88783
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.22266, validation rmse=0.34163
+FT-Transformer epoch 25: loss=0.07035, validation rmse=0.34008
+FT-Transformer: restored epoch 5 (rmse=0.29741)
+saved results_local\seeds\bpc_s2.json
+[bpc seed offset 3]
+BPC forecast (category, horizon 1)
+load_panel: category totals
+ shape: (15, 2)
+┌─────────────────────────────────┬────────┐
+│ category                        ┆ total  │
+│ ---                             ┆ ---    │
+│ str                             ┆ i64    │
+╞═════════════════════════════════╪════════╡
+│ Policijos įvykiai               ┆ 836410 │
+│ BPC-GMP                         ┆ 817478 │
+│ GMP įvykiai                     ┆ 193878 │
+│ PGT įvykiai                     ┆ 49106  │
+│ Konsultacija                    ┆ 28338  │
+│ …                               ┆ …      │
+│ BPC-PGT                         ┆ 1298   │
+│ Testavimo pratybos              ┆ 58     │
+│ Pagalba 112                     ┆ 35     │
+│ POLICIJOS pareigūnų korupcija … ┆ 10     │
+│ 116000                          ┆ 1      │
+└─────────────────────────────────┴────────┘
+load_panel: keeping 14 categories (>= 10 events): ['Aplinkosauga', 'BPC TRUKDANTIS', 'BPC-GMP', 'BPC-PGT', 'GMP įvykiai', 'Konsultacija', 'LAKD', 'PGT įvykiai', 'POLICIJOS pareigūnų korupcija *', 'Pagalba 112', 'Policijos įvykiai', 'SPEC tarnybos', 'Testavimo pratybos', 'eCall']
+load_panel: dropping 2 month(s) with a reporting outage (< 10% of typical total events): [24273, 24274]
+load_panel: 62 municipalities x 14 categories x 20 months = 17360 rows, 1966876 total events
+time_split: train 12152 rows (< period 24280), test 2604 rows (>= period 24280)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.3021
+  epoch  100 | avg train MSE (log1p scale) = 0.2528
+  epoch  150 | avg train MSE (log1p scale) = 0.2240
+  epoch  200 | avg train MSE (log1p scale) = 0.2031
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.7185
+  epoch  100 | avg train loss = 0.6186
+  epoch  150 | avg train loss = 0.5875
+  epoch  200 | avg train loss = 0.5565
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 5.36358 | validation_rmse: 2.17135 |  0:00:00s
+epoch 25 | loss: 0.40157 | validation_rmse: 1.68749 |  0:00:16s
+
+Early stopping occurred at epoch 46 with best_epoch = 16 and best_validation_rmse = 1.00823
+training FT-Transformer...
+FT-Transformer epoch 1: loss=2.33349, validation rmse=0.91227
+FT-Transformer epoch 25: loss=0.16384, validation rmse=0.36631
+FT-Transformer epoch 50: loss=0.11641, validation rmse=0.37396
+FT-Transformer: restored epoch 42 (rmse=0.36102)
+BPC forecast (leaf, horizon 1)
+load_panel: category totals
+ shape: (154, 2)
+┌──────────┬────────┐
+│ category ┆ total  │
+│ ---      ┆ ---    │
+│ str      ┆ i64    │
+╞══════════╪════════╡
+│ 2.1      ┆ 744843 │
+│ 6.1.2    ┆ 189400 │
+│ 6.7.1    ┆ 162404 │
+│ 6.6.1    ┆ 87728  │
+│ 6.5.4    ┆ 83207  │
+│ …        ┆ …      │
+│ 5.3      ┆ 2      │
+│ 6.5      ┆ 1      │
+│ 4.5      ┆ 1      │
+│ 6.4      ┆ 1      │
+│ 12       ┆ 1      │
+└──────────┴────────┘
+load_panel: keeping 148 categories (>= 3 events): ['1', '1.1', '1.2', '1.3', '10', '11', '13', '14', '15', '16', '17', '2', '2.1', '2.2', '3.2', '3.3', '3.4', '3.5', '3.6', '3.7', '3.9', '4', '4.1.1', '4.1.10', '4.1.11', '4.1.12', '4.1.13', '4.1.14', '4.1.15', '4.1.16', '4.1.17', '4.1.2', '4.1.3', '4.1.4', '4.1.5', '4.1.6', '4.1.7', '4.1.8', '4.2.1', '4.3.1', '4.3.10', '4.3.11', '4.3.12', '4.3.13', '4.3.14', '4.3.15', '4.3.16', '4.3.17', '4.3.18', '4.3.19', '4.3.2', '4.3.20', '4.3.21', '4.3.22', '4.3.23', '4.3.24', '4.3.25', '4.3.26', '4.3.27', '4.3.28', '4.3.29', '4.3.3', '4.3.30', '4.3.31', '4.3.4', '4.3.5', '4.3.6', '4.3.7', '4.3.8', '4.3.9', '4.4.1', '4.4.10', '4.4.11', '4.4.12', '4.4.13', '4.4.14', '4.4.15', '4.4.16', '4.4.17', '4.4.18', '4.4.19', '4.4.2', '4.4.20', '4.4.21', '4.4.22', '4.4.23', '4.4.3', '4.4.4', '4.4.5', '4.4.6', '4.4.7', '4.4.8', '4.4.9', '4.5.1', '5.1', '5.2.1', '5.2.2', '5.2.3', '5.2.4', '5.3.1', '5.3.2', '5.3.3', '5.3.4', '5.3.5', '5.3.6', '5.3.7', '5.3.8', '5.4', '5.4.1', '5.4.2', '5.4.3', '5.4.4', '5.4.5', '5.4.6', '5.4.7', '5.5.1', '5.5.2', '6.1', '6.1.1', '6.1.2', '6.1.3', '6.2', '6.2.1', '6.2.2', '6.3.1', '6.3.2', '6.4.1', '6.4.10', '6.4.11', '6.4.2', '6.4.3', '6.4.4', '6.4.5', '6.4.6', '6.4.7', '6.4.8', '6.4.9', '6.5.1', '6.5.2', '6.5.3', '6.5.4', '6.6', '6.6.1', '6.6.2', '6.7', '6.7.1', '6.7.2', '9']
+load_panel: dropping 2 month(s) with a reporting outage (< 10% of typical total events): [24273, 24274]
+load_panel: 62 municipalities x 148 categories x 20 months = 183520 rows, 1966869 total events
+time_split: train 128464 rows (< period 24280), test 27528 rows (>= period 24280)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.1094
+  epoch  100 | avg train MSE (log1p scale) = 0.1043
+  epoch  150 | avg train MSE (log1p scale) = 0.1004
+  epoch  200 | avg train MSE (log1p scale) = 0.0970
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.2412
+  epoch  100 | avg train loss = 0.2284
+  epoch  150 | avg train loss = 0.2234
+  epoch  200 | avg train loss = 0.2199
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.70264 | validation_rmse: 1.07826 |  0:00:05s
+epoch 25 | loss: 0.13573 | validation_rmse: 1.27844 |  0:02:42s
+
+Early stopping occurred at epoch 30 with best_epoch = 0 and best_validation_rmse = 1.07826
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.21086, validation rmse=0.33029
+FT-Transformer epoch 25: loss=0.06910, validation rmse=0.32658
+FT-Transformer: restored epoch 5 (rmse=0.30187)
+saved results_local\seeds\bpc_s3.json
+[bpc seed offset 4]
+BPC forecast (category, horizon 1)
+load_panel: category totals
+ shape: (15, 2)
+┌─────────────────────────────────┬────────┐
+│ category                        ┆ total  │
+│ ---                             ┆ ---    │
+│ str                             ┆ i64    │
+╞═════════════════════════════════╪════════╡
+│ Policijos įvykiai               ┆ 836410 │
+│ BPC-GMP                         ┆ 817478 │
+│ GMP įvykiai                     ┆ 193878 │
+│ PGT įvykiai                     ┆ 49106  │
+│ Konsultacija                    ┆ 28338  │
+│ …                               ┆ …      │
+│ BPC-PGT                         ┆ 1298   │
+│ Testavimo pratybos              ┆ 58     │
+│ Pagalba 112                     ┆ 35     │
+│ POLICIJOS pareigūnų korupcija … ┆ 10     │
+│ 116000                          ┆ 1      │
+└─────────────────────────────────┴────────┘
+load_panel: keeping 14 categories (>= 10 events): ['Aplinkosauga', 'BPC TRUKDANTIS', 'BPC-GMP', 'BPC-PGT', 'GMP įvykiai', 'Konsultacija', 'LAKD', 'PGT įvykiai', 'POLICIJOS pareigūnų korupcija *', 'Pagalba 112', 'Policijos įvykiai', 'SPEC tarnybos', 'Testavimo pratybos', 'eCall']
+load_panel: dropping 2 month(s) with a reporting outage (< 10% of typical total events): [24273, 24274]
+load_panel: 62 municipalities x 14 categories x 20 months = 17360 rows, 1966876 total events
+time_split: train 12152 rows (< period 24280), test 2604 rows (>= period 24280)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.2966
+  epoch  100 | avg train MSE (log1p scale) = 0.2493
+  epoch  150 | avg train MSE (log1p scale) = 0.2507
+  epoch  200 | avg train MSE (log1p scale) = 0.2018
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.7046
+  epoch  100 | avg train loss = 0.6190
+  epoch  150 | avg train loss = 0.5656
+  epoch  200 | avg train loss = 0.5623
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 6.17822 | validation_rmse: 2.06692 |  0:00:00s
+epoch 25 | loss: 0.3992  | validation_rmse: 0.86481 |  0:00:16s
+epoch 50 | loss: 0.34535 | validation_rmse: 1.04401 |  0:00:31s
+
+Early stopping occurred at epoch 50 with best_epoch = 20 and best_validation_rmse = 0.61069
+training FT-Transformer...
+FT-Transformer epoch 1: loss=1.85587, validation rmse=0.86193
+FT-Transformer epoch 25: loss=0.16536, validation rmse=0.38405
+FT-Transformer epoch 50: loss=0.11456, validation rmse=0.43140
+FT-Transformer: restored epoch 36 (rmse=0.36308)
+BPC forecast (leaf, horizon 1)
+load_panel: category totals
+ shape: (154, 2)
+┌──────────┬────────┐
+│ category ┆ total  │
+│ ---      ┆ ---    │
+│ str      ┆ i64    │
+╞══════════╪════════╡
+│ 2.1      ┆ 744843 │
+│ 6.1.2    ┆ 189400 │
+│ 6.7.1    ┆ 162404 │
+│ 6.6.1    ┆ 87728  │
+│ 6.5.4    ┆ 83207  │
+│ …        ┆ …      │
+│ 5.2.5    ┆ 2      │
+│ 6.5      ┆ 1      │
+│ 12       ┆ 1      │
+│ 6.4      ┆ 1      │
+│ 4.5      ┆ 1      │
+└──────────┴────────┘
+load_panel: keeping 148 categories (>= 3 events): ['1', '1.1', '1.2', '1.3', '10', '11', '13', '14', '15', '16', '17', '2', '2.1', '2.2', '3.2', '3.3', '3.4', '3.5', '3.6', '3.7', '3.9', '4', '4.1.1', '4.1.10', '4.1.11', '4.1.12', '4.1.13', '4.1.14', '4.1.15', '4.1.16', '4.1.17', '4.1.2', '4.1.3', '4.1.4', '4.1.5', '4.1.6', '4.1.7', '4.1.8', '4.2.1', '4.3.1', '4.3.10', '4.3.11', '4.3.12', '4.3.13', '4.3.14', '4.3.15', '4.3.16', '4.3.17', '4.3.18', '4.3.19', '4.3.2', '4.3.20', '4.3.21', '4.3.22', '4.3.23', '4.3.24', '4.3.25', '4.3.26', '4.3.27', '4.3.28', '4.3.29', '4.3.3', '4.3.30', '4.3.31', '4.3.4', '4.3.5', '4.3.6', '4.3.7', '4.3.8', '4.3.9', '4.4.1', '4.4.10', '4.4.11', '4.4.12', '4.4.13', '4.4.14', '4.4.15', '4.4.16', '4.4.17', '4.4.18', '4.4.19', '4.4.2', '4.4.20', '4.4.21', '4.4.22', '4.4.23', '4.4.3', '4.4.4', '4.4.5', '4.4.6', '4.4.7', '4.4.8', '4.4.9', '4.5.1', '5.1', '5.2.1', '5.2.2', '5.2.3', '5.2.4', '5.3.1', '5.3.2', '5.3.3', '5.3.4', '5.3.5', '5.3.6', '5.3.7', '5.3.8', '5.4', '5.4.1', '5.4.2', '5.4.3', '5.4.4', '5.4.5', '5.4.6', '5.4.7', '5.5.1', '5.5.2', '6.1', '6.1.1', '6.1.2', '6.1.3', '6.2', '6.2.1', '6.2.2', '6.3.1', '6.3.2', '6.4.1', '6.4.10', '6.4.11', '6.4.2', '6.4.3', '6.4.4', '6.4.5', '6.4.6', '6.4.7', '6.4.8', '6.4.9', '6.5.1', '6.5.2', '6.5.3', '6.5.4', '6.6', '6.6.1', '6.6.2', '6.7', '6.7.1', '6.7.2', '9']
+load_panel: dropping 2 month(s) with a reporting outage (< 10% of typical total events): [24273, 24274]
+load_panel: 62 municipalities x 148 categories x 20 months = 183520 rows, 1966869 total events
+time_split: train 128464 rows (< period 24280), test 27528 rows (>= period 24280)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.1087
+  epoch  100 | avg train MSE (log1p scale) = 0.1024
+  epoch  150 | avg train MSE (log1p scale) = 0.0983
+  epoch  200 | avg train MSE (log1p scale) = 0.0958
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.2345
+  epoch  100 | avg train loss = 0.2231
+  epoch  150 | avg train loss = 0.2209
+  epoch  200 | avg train loss = 0.2170
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.48168 | validation_rmse: 0.9677  |  0:00:06s
+epoch 25 | loss: 0.12988 | validation_rmse: 1.19527 |  0:02:54s
+
+Early stopping occurred at epoch 30 with best_epoch = 0 and best_validation_rmse = 0.9677
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.21594, validation rmse=0.33862
+FT-Transformer epoch 25: loss=0.07039, validation rmse=0.34826
+FT-Transformer: restored epoch 5 (rmse=0.30613)
+saved results_local\seeds\bpc_s4.json
+bpc    category         persistence            n=5 0.4491 +- 0.0000  [0.4491, 0.4491]
+bpc    category         series-mean            n=5 0.4063 +- 0.0000  [0.4063, 0.4063]
+bpc    category         XGBoost                n=5 0.4352 +- 0.0057  [0.4304, 0.4445]
+bpc    category         Embedding MLP          n=5 0.4316 +- 0.0195  [0.4084, 0.4599]
+bpc    category         Regularized MLP        n=5 0.5163 +- 0.0119  [0.4969, 0.5287]
+bpc    category         TabNet                 n=5 0.7117 +- 0.1339  [0.5062, 0.8365]
+bpc    category         FT-Transformer         n=5 0.3954 +- 0.0186  [0.3672, 0.4185]
+bpc    leaf             persistence            n=5 0.3529 +- 0.0000  [0.3529, 0.3529]
+bpc    leaf             series-mean            n=5 0.3025 +- 0.0000  [0.3025, 0.3025]
+bpc    leaf             XGBoost                n=5 0.3234 +- 0.0019  [0.3207, 0.3261]
+bpc    leaf             Embedding MLP          n=5 0.2990 +- 0.0027  [0.2955, 0.3032]
+bpc    leaf             Regularized MLP        n=5 0.3522 +- 0.0012  [0.3512, 0.3540]
+bpc    leaf             TabNet                 n=5 0.8696 +- 0.2068  [0.6395, 1.1448]
+bpc    leaf             FT-Transformer         n=5 0.3026 +- 0.0100  [0.2901, 0.3133]
+results_local\seeds\seed_summary.csv

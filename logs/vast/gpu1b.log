@@ -1,0 +1,116 @@
+===== nvsc35 horizons 12:54:43
+[nvsc h=1]
+results_local/horizon/nvsc_h1.json: training only missing models: ['TabPFN-3.5']
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabPFN-3.5...
+TabPFN v3.5 context: 114680 of 860100 rows, 20 of 150 periods
+saved results_local/horizon/nvsc_h1.json
+[nvsc h=3]
+results_local/horizon/nvsc_h3.json: training only missing models: ['TabPFN-3.5']
+
+=== NVSC forecast (horizon 3) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabPFN-3.5...
+TabPFN v3.5 context: 114680 of 860100 rows, 20 of 150 periods
+saved results_local/horizon/nvsc_h3.json
+[nvsc h=6]
+results_local/horizon/nvsc_h6.json: training only missing models: ['TabPFN-3.5']
+
+=== NVSC forecast (horizon 6) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabPFN-3.5...
+TabPFN v3.5 context: 114680 of 860100 rows, 20 of 150 periods
+saved results_local/horizon/nvsc_h6.json
+[nvsc h=12]
+results_local/horizon/nvsc_h12.json: training only missing models: ['TabPFN-3.5']
+
+=== NVSC forecast (horizon 12) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 848632 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabPFN-3.5...
+TabPFN v3.5 context: 114680 of 848632 rows, 20 of 148 periods
+saved results_local/horizon/nvsc_h12.json
+/workspace/tp35/results_local/horizon/nvsc_horizon.png
+results_local/horizon/horizon_results.csv
+===== nvsc35 seeds 14:02:38
+[nvsc seed offset 0]
+results_local/seeds/nvsc_s0.json: training only missing models: ['TabPFN-3.5']
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabPFN-3.5...
+TabPFN v3.5 context: 114680 of 860100 rows, 20 of 150 periods
+saved results_local/seeds/nvsc_s0.json
+[nvsc seed offset 1]
+results_local/seeds/nvsc_s1.json: training only missing models: ['TabPFN-3.5']
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabPFN-3.5...
+TabPFN v3.5 context: 114680 of 860100 rows, 20 of 150 periods
+saved results_local/seeds/nvsc_s1.json
+[nvsc seed offset 2]
+results_local/seeds/nvsc_s2.json: training only missing models: ['TabPFN-3.5']
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabPFN-3.5...
+TabPFN v3.5 context: 114680 of 860100 rows, 20 of 150 periods
+saved results_local/seeds/nvsc_s2.json
+[nvsc seed offset 3]
+results_local/seeds/nvsc_s3.json: training only missing models: ['TabPFN-3.5']
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabPFN-3.5...
+TabPFN v3.5 context: 114680 of 860100 rows, 20 of 150 periods
+saved results_local/seeds/nvsc_s3.json
+[nvsc seed offset 4]
+results_local/seeds/nvsc_s4.json: training only missing models: ['TabPFN-3.5']
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabPFN-3.5...
+TabPFN v3.5 context: 114680 of 860100 rows, 20 of 150 periods
+saved results_local/seeds/nvsc_s4.json
+nvsc   diagnosis-count  persistence            n=5 0.3647 +- 0.0000  [0.3647, 0.3647]
+nvsc   diagnosis-count  seasonal               n=5 0.4905 +- 0.0000  [0.4905, 0.4905]
+nvsc   diagnosis-count  series-mean            n=5 0.6251 +- 0.0000  [0.6251, 0.6251]
+nvsc   diagnosis-count  XGBoost                n=5 0.3242 +- 0.0005  [0.3239, 0.3250]
+nvsc   diagnosis-count  Embedding MLP          n=5 0.3373 +- 0.0040  [0.3343, 0.3437]
+nvsc   diagnosis-count  Regularized MLP        n=1 0.3824 +- 0.0000  [0.3824, 0.3824]
+nvsc   diagnosis-count  TabNet                 n=5 0.3339 +- 0.0089  [0.3204, 0.3426]
+nvsc   diagnosis-count  FT-Transformer         n=5 0.3465 +- 0.0019  [0.3441, 0.3485]
+nvsc   diagnosis-count  CatBoost               n=3 0.3711 +- 0.0024  [0.3693, 0.3738]
+nvsc   diagnosis-count  TabPFN-3.5             n=5 0.4154 +- 0.0009  [0.4138, 0.4160]
+results_local/seeds/seed_summary.csv
+/workspace/tp35/results_local/seeds/nvsc_seeds.png
+===== ALL DONE 15:27:29

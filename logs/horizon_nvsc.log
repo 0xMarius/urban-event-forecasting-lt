@@ -1,0 +1,89 @@
+[nvsc h=1] training only missing models: ['TabNet', 'FT-Transformer']
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.19441 | validation_rmse: 0.3406  |  0:00:39s
+epoch 25 | loss: 0.13583 | validation_rmse: 0.32682 |  0:16:39s
+
+Early stopping occurred at epoch 47 with best_epoch = 17 and best_validation_rmse = 0.32297
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.14590, validation rmse=0.32904
+FT-Transformer epoch 25: loss=0.12320, validation rmse=0.36427
+FT-Transformer: restored epoch 3 (rmse=0.32829)
+[nvsc h=1] saved results_local\horizon\nvsc_h1.json
+[nvsc h=3] training only missing models: ['TabNet', 'FT-Transformer']
+
+=== NVSC forecast (horizon 3) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.21607 | validation_rmse: 0.38134 |  0:00:38s
+epoch 25 | loss: 0.14991 | validation_rmse: 0.35708 |  0:16:28s
+epoch 50 | loss: 0.14713 | validation_rmse: 0.37606 |  0:32:29s
+
+Early stopping occurred at epoch 52 with best_epoch = 22 and best_validation_rmse = 0.35117
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.16411, validation rmse=0.36482
+FT-Transformer epoch 25: loss=0.13158, validation rmse=0.37894
+FT-Transformer: restored epoch 1 (rmse=0.36482)
+[nvsc h=3] saved results_local\horizon\nvsc_h3.json
+[nvsc h=6] training only missing models: ['TabNet', 'FT-Transformer']
+
+=== NVSC forecast (horizon 6) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.22402 | validation_rmse: 0.41292 |  0:00:38s
+epoch 25 | loss: 0.15559 | validation_rmse: 0.37716 |  0:17:42s
+
+Early stopping occurred at epoch 48 with best_epoch = 18 and best_validation_rmse = 0.37445
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.17063, validation rmse=0.39120
+FT-Transformer epoch 25: loss=0.13613, validation rmse=0.38428
+FT-Transformer: restored epoch 9 (rmse=0.37669)
+[nvsc h=6] saved results_local\horizon\nvsc_h6.json
+[nvsc h=12] training only missing models: ['TabNet', 'FT-Transformer']
+
+=== NVSC forecast (horizon 12) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 848632 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.23907 | validation_rmse: 0.43283 |  0:00:44s
+epoch 25 | loss: 0.16388 | validation_rmse: 0.39977 |  0:17:57s
+epoch 50 | loss: 0.15998 | validation_rmse: 0.39507 |  0:35:44s
+epoch 75 | loss: 0.15766 | validation_rmse: 0.39049 |  0:54:02s
+
+Early stopping occurred at epoch 78 with best_epoch = 48 and best_validation_rmse = 0.38608
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.18102, validation rmse=0.41444
+FT-Transformer epoch 25: loss=0.14186, validation rmse=0.42174
+FT-Transformer: restored epoch 7 (rmse=0.39621)
+[nvsc h=12] saved results_local\horizon\nvsc_h12.json
+C:\Users\Marius\university\term_paper\results_local\horizon\nvsc_horizon.png
+results_local\horizon\horizon_results.csv

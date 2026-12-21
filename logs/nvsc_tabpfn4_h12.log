@@ -1,0 +1,127 @@
+[nvsc h=12]
+results_local\horizon\nvsc_h12.json: training only missing models: ['TabPFN-4']
+
+=== NVSC forecast (horizon 12) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 848632 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabPFN-4...
+TabPFN v4 context: 848632 of 848632 rows, 148 of 148 periods
+Traceback (most recent call last):
+  File "C:\Users\Marius\university\term_paper\scripts\tabpfn4_api_runner.py", line 83, in <module>
+    main(sys.argv[1], sys.argv[2])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Marius\university\term_paper\scripts\tabpfn4_api_runner.py", line 68, in main
+    prediction = np.asarray(model.predict(test_df), dtype=np.float64)
+                            ~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Marius\AppData\Local\uv\cache\environments-v2\tabpfn4-api-runner-ad8fa6b8f32d2803\Lib\site-packages\tabpfn_client\estimator.py", line 2368, in predict
+    results = self._send_predict(X, output_type, task_config, chunks)
+  File "C:\Users\Marius\AppData\Local\uv\cache\environments-v2\tabpfn4-api-runner-ad8fa6b8f32d2803\Lib\site-packages\tabpfn_client\estimator.py", line 497, in _send_predict
+    result = self._predict_holding(
+        output_type,
+    ...<9 lines>...
+        ),
+    )
+  File "C:\Users\Marius\AppData\Local\uv\cache\environments-v2\tabpfn4-api-runner-ad8fa6b8f32d2803\Lib\site-packages\tabpfn_client\estimator.py", line 466, in _predict_holding
+    output = request(accepted)
+  File "C:\Users\Marius\AppData\Local\uv\cache\environments-v2\tabpfn4-api-runner-ad8fa6b8f32d2803\Lib\site-packages\tabpfn_client\estimator.py", line 499, in <lambda>
+    lambda on_accepted: InferenceClient.predict(
+                        ~~~~~~~~~~~~~~~~~~~~~~~^
+        _clean_text_features(X),
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        on_accepted=on_accepted,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "C:\Users\Marius\AppData\Local\uv\cache\environments-v2\tabpfn4-api-runner-ad8fa6b8f32d2803\Lib\site-packages\tabpfn_client\service_wrapper.py", line 526, in predict
+    return ServiceClient.predict(
+           ~~~~~~~~~~~~~~~~~~~~~^
+        x_test=X,
+        ^^^^^^^^^
+    ...<6 lines>...
+        on_accepted=on_accepted,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Marius\AppData\Local\uv\cache\environments-v2\tabpfn4-api-runner-ad8fa6b8f32d2803\Lib\site-packages\tabpfn_client\client.py", line 1916, in predict
+    started = cls._start_predict(
+        fitted_train_set_id,
+    ...<5 lines>...
+        thinking=thinking,
+    )
+  File "C:\Users\Marius\AppData\Local\uv\cache\environments-v2\tabpfn4-api-runner-ad8fa6b8f32d2803\Lib\site-packages\tabpfn_client\client.py", line 2069, in _start_predict
+    resp = cls._async_predict(
+        x_test_bytes,
+    ...<2 lines>...
+        client_options=client_options,
+    )
+  File "C:\Users\Marius\AppData\Local\uv\cache\environments-v2\tabpfn4-api-runner-ad8fa6b8f32d2803\Lib\site-packages\tabpfn_client\client.py", line 2140, in _async_predict
+    submit_resp = cls._submit_predict_job(
+        req=SubmitPredictJobRequest(
+    ...<5 lines>...
+        headers=client_options.headers,
+    )
+  File "C:\Users\Marius\AppData\Local\uv\cache\environments-v2\tabpfn4-api-runner-ad8fa6b8f32d2803\Lib\site-packages\backoff\_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+  File "C:\Users\Marius\AppData\Local\uv\cache\environments-v2\tabpfn4-api-runner-ad8fa6b8f32d2803\Lib\site-packages\tabpfn_client\client.py", line 2629, in _submit_predict_job
+    resp = cls._validate_response(
+        res,
+    ...<2 lines>...
+        error_models=_PREDICT_FAILED_ERRORS,
+    )
+  File "C:\Users\Marius\AppData\Local\uv\cache\environments-v2\tabpfn4-api-runner-ad8fa6b8f32d2803\Lib\site-packages\tabpfn_client\client.py", line 2987, in _validate_response
+    ServiceClient._raise_http_error(response, method_name, body, message)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Marius\AppData\Local\uv\cache\environments-v2\tabpfn4-api-runner-ad8fa6b8f32d2803\Lib\site-packages\tabpfn_client\client.py", line 2873, in _raise_http_error
+    raise RuntimeError(error_message)
+RuntimeError: Fail to call submit_predict_job: [HTTP 429] Daily usage limit reached. Your daily limit is 5000000 tokens. Resets at 2026-12-22 00:00:00 UTC. To learn more or request an increase: https://platform.priorlabs.ai/account/usage. Report trace ID: b9da53e66a1e47d49bd3f9273af9ca6e.
+Traceback (most recent call last):
+  File "C:\Users\Marius\university\term_paper\horizon_experiment.py", line 281, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Marius\university\term_paper\horizon_experiment.py", line 266, in main
+    run_dataset(key, hs, run, models)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Marius\university\term_paper\horizon_experiment.py", line 84, in run_dataset
+    _merge_missing(result_path(key, h), run, models, horizon=h)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Marius\university\term_paper\horizon_experiment.py", line 162, in _merge_missing
+    results = run(horizon, to_train)
+  File "C:\Users\Marius\university\term_paper\horizon_experiment.py", line 68, in <lambda>
+    lambda h, m: {"diagnosis-count": run_nvsc(horizon=h, models=m)},
+                                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Marius\university\term_paper\main.py", line 242, in run_nvsc
+    preds = _fit_selected({
+        "XGBoost": lambda: nvsc_fit_xgboost(train, test),
+    ...<9 lines>...
+        "TabPFN-4": lambda: nvsc_fit_tabpfn(train, test, muni_ids, diag_ids, version="v4"),
+    }, models)
+  File "C:\Users\Marius\university\term_paper\main.py", line 132, in _fit_selected
+    preds[name] = fitters[name]()[0]
+                  ~~~~~~~~~~~~~^^
+  File "C:\Users\Marius\university\term_paper\main.py", line 253, in <lambda>
+    "TabPFN-4": lambda: nvsc_fit_tabpfn(train, test, muni_ids, diag_ids, version="v4"),
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Marius\university\term_paper\src\nvsc_forecast.py", line 546, in fit_tabpfn
+    prediction, model = train_tabpfn(
+                        ~~~~~~~~~~~~^
+        x_train, y_train, x_test, cat_idxs, task="regression", train_times=train["period"].to_numpy(), version=version,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        max_context=TABPFN_35_MAX_CONTEXT if version == "v3.5" else None,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Marius\university\term_paper\src\tabpfn_model.py", line 164, in train_tabpfn
+    prediction = _train_via_api(x_context, y_context, np.asarray(x_test, dtype=np.float32),
+                                cat_idxs, task, version)
+  File "C:\Users\Marius\university\term_paper\src\tabpfn_model.py", line 95, in _train_via_api
+    subprocess.run([uv, "run", "--quiet", "--script", str(API_RUNNER), str(in_path), str(out_path)],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True)
+                   ^^^^^^^^^^^
+  File "C:\Users\Marius\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Users\\Marius\\.local\\bin\\uv.EXE', 'run', '--quiet', '--script', 'C:\\Users\\Marius\\university\\term_paper\\scripts\\tabpfn4_api_runner.py', 'C:\\Users\\Marius\\AppData\\Local\\Temp\\tmpws4tvu6n\\in.npz', 'C:\\Users\\Marius\\AppData\\Local\\Temp\\tmpws4tvu6n\\out.npz']' returned non-zero exit status 1.

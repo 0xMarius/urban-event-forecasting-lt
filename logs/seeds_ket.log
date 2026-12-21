@@ -1,0 +1,323 @@
+[ket seed offset 0]
+already done (results_local\seeds\ket_s0.json)
+[ket seed offset 1]
+
+KET forecast (article, horizon 1)
+load_panel: 140 distinct article labels, keeping 31 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 31 labels x 84 months = 2604 rows, 7764550 total citations
+time_split: train 1798 rows (< period 24275), test 434 rows (>= period 24275)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.4114
+  epoch  100 | avg train MSE (log1p scale) = 0.3055
+  epoch  150 | avg train MSE (log1p scale) = 0.2830
+  epoch  200 | avg train MSE (log1p scale) = 0.2942
+training Regularized MLP...
+  epoch   50 | avg train loss = 1.1120
+  epoch  100 | avg train loss = 0.8261
+  epoch  150 | avg train loss = 0.6678
+  epoch  200 | avg train loss = 0.6785
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 40.72746| validation_rmse: 6.81572 |  0:00:00s
+epoch 25 | loss: 2.37901 | validation_rmse: 1.45242 |  0:00:03s
+epoch 50 | loss: 0.56032 | validation_rmse: 0.89352 |  0:00:06s
+epoch 75 | loss: 0.33551 | validation_rmse: 0.85642 |  0:00:09s
+
+Early stopping occurred at epoch 90 with best_epoch = 60 and best_validation_rmse = 0.80466
+training FT-Transformer...
+FT-Transformer epoch 1: loss=17.95338, validation rmse=3.36310
+FT-Transformer epoch 25: loss=2.38809, validation rmse=1.92728
+FT-Transformer epoch 50: loss=0.84984, validation rmse=1.34182
+FT-Transformer epoch 75: loss=0.35545, validation rmse=1.01739
+FT-Transformer epoch 100: loss=0.17905, validation rmse=0.82153
+FT-Transformer epoch 125: loss=0.12731, validation rmse=0.89364
+FT-Transformer epoch 150: loss=0.10608, validation rmse=0.77715
+FT-Transformer epoch 175: loss=0.09098, validation rmse=0.75795
+FT-Transformer epoch 200: loss=0.07588, validation rmse=0.78592
+FT-Transformer epoch 225: loss=0.06967, validation rmse=0.73814
+FT-Transformer epoch 250: loss=0.05560, validation rmse=0.75303
+FT-Transformer: restored epoch 228 (rmse=0.72786)
+
+KET forecast (part, horizon 1)
+load_panel: 446 distinct part labels, keeping 87 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 87 labels x 84 months = 7308 rows, 7749531 total citations
+time_split: train 5046 rows (< period 24275), test 1218 rows (>= period 24275)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.4017
+  epoch  100 | avg train MSE (log1p scale) = 0.3165
+  epoch  150 | avg train MSE (log1p scale) = 0.2843
+  epoch  200 | avg train MSE (log1p scale) = 0.2677
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.9672
+  epoch  100 | avg train loss = 0.7841
+  epoch  150 | avg train loss = 0.6827
+  epoch  200 | avg train loss = 0.6283
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 29.61003| validation_rmse: 4.99726 |  0:00:00s
+epoch 25 | loss: 0.85934 | validation_rmse: 1.44426 |  0:00:07s
+epoch 50 | loss: 0.47322 | validation_rmse: 1.27531 |  0:00:15s
+
+Early stopping occurred at epoch 73 with best_epoch = 43 and best_validation_rmse = 1.02413
+training FT-Transformer...
+FT-Transformer epoch 1: loss=8.82679, validation rmse=2.48961
+FT-Transformer epoch 25: loss=0.37048, validation rmse=1.03290
+FT-Transformer epoch 50: loss=0.20822, validation rmse=0.90934
+FT-Transformer epoch 75: loss=0.15046, validation rmse=0.87270
+FT-Transformer epoch 100: loss=0.11418, validation rmse=0.82978
+FT-Transformer: restored epoch 88 (rmse=0.79141)
+saved results_local\seeds\ket_s1.json
+[ket seed offset 2]
+
+KET forecast (article, horizon 1)
+load_panel: 140 distinct article labels, keeping 31 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 31 labels x 84 months = 2604 rows, 7764550 total citations
+time_split: train 1798 rows (< period 24275), test 434 rows (>= period 24275)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.3682
+  epoch  100 | avg train MSE (log1p scale) = 0.3194
+  epoch  150 | avg train MSE (log1p scale) = 0.3427
+  epoch  200 | avg train MSE (log1p scale) = 0.2947
+training Regularized MLP...
+  epoch   50 | avg train loss = 1.5145
+  epoch  100 | avg train loss = 0.8534
+  epoch  150 | avg train loss = 0.6889
+  epoch  200 | avg train loss = 1.6936
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 31.83793| validation_rmse: 6.41715 |  0:00:00s
+epoch 25 | loss: 2.1033  | validation_rmse: 1.59835 |  0:00:03s
+epoch 50 | loss: 0.45744 | validation_rmse: 1.07734 |  0:00:06s
+epoch 75 | loss: 0.32022 | validation_rmse: 0.93768 |  0:00:08s
+epoch 100| loss: 0.30246 | validation_rmse: 0.87197 |  0:00:11s
+epoch 125| loss: 0.26785 | validation_rmse: 0.82121 |  0:00:14s
+epoch 150| loss: 0.25837 | validation_rmse: 0.81257 |  0:00:17s
+
+Early stopping occurred at epoch 168 with best_epoch = 138 and best_validation_rmse = 0.79342
+training FT-Transformer...
+FT-Transformer epoch 1: loss=17.97938, validation rmse=3.27250
+FT-Transformer epoch 25: loss=1.84113, validation rmse=1.73884
+FT-Transformer epoch 50: loss=0.68518, validation rmse=1.23460
+FT-Transformer epoch 75: loss=0.36377, validation rmse=0.96161
+FT-Transformer epoch 100: loss=0.19199, validation rmse=0.83350
+FT-Transformer epoch 125: loss=0.12684, validation rmse=0.78169
+FT-Transformer: restored epoch 115 (rmse=0.72329)
+
+KET forecast (part, horizon 1)
+load_panel: 446 distinct part labels, keeping 87 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 87 labels x 84 months = 7308 rows, 7749531 total citations
+time_split: train 5046 rows (< period 24275), test 1218 rows (>= period 24275)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.3893
+  epoch  100 | avg train MSE (log1p scale) = 0.3268
+  epoch  150 | avg train MSE (log1p scale) = 0.2929
+  epoch  200 | avg train MSE (log1p scale) = 0.2727
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.9252
+  epoch  100 | avg train loss = 0.7423
+  epoch  150 | avg train loss = 0.6745
+  epoch  200 | avg train loss = 0.6376
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 18.3906 | validation_rmse: 4.12799 |  0:00:00s
+epoch 25 | loss: 0.70543 | validation_rmse: 1.05431 |  0:00:07s
+epoch 50 | loss: 0.42695 | validation_rmse: 1.16357 |  0:00:15s
+epoch 75 | loss: 0.39922 | validation_rmse: 1.27489 |  0:00:23s
+epoch 100| loss: 0.32286 | validation_rmse: 1.27834 |  0:00:30s
+
+Early stopping occurred at epoch 110 with best_epoch = 80 and best_validation_rmse = 0.78086
+training FT-Transformer...
+FT-Transformer epoch 1: loss=8.17527, validation rmse=2.40697
+FT-Transformer epoch 25: loss=0.35583, validation rmse=1.03214
+FT-Transformer epoch 50: loss=0.19615, validation rmse=0.91820
+FT-Transformer epoch 75: loss=0.14550, validation rmse=0.84155
+FT-Transformer epoch 100: loss=0.11608, validation rmse=0.83482
+FT-Transformer: restored epoch 92 (rmse=0.81399)
+saved results_local\seeds\ket_s2.json
+[ket seed offset 3]
+
+KET forecast (article, horizon 1)
+load_panel: 140 distinct article labels, keeping 31 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 31 labels x 84 months = 2604 rows, 7764550 total citations
+time_split: train 1798 rows (< period 24275), test 434 rows (>= period 24275)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.3548
+  epoch  100 | avg train MSE (log1p scale) = 0.3024
+  epoch  150 | avg train MSE (log1p scale) = 0.2933
+  epoch  200 | avg train MSE (log1p scale) = 0.2774
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.9880
+  epoch  100 | avg train loss = 0.7773
+  epoch  150 | avg train loss = 0.6852
+  epoch  200 | avg train loss = 0.6966
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 45.48889| validation_rmse: 8.55387 |  0:00:00s
+epoch 25 | loss: 1.6336  | validation_rmse: 1.3939  |  0:00:03s
+epoch 50 | loss: 0.4067  | validation_rmse: 0.98523 |  0:00:06s
+
+Early stopping occurred at epoch 74 with best_epoch = 44 and best_validation_rmse = 0.88637
+training FT-Transformer...
+FT-Transformer epoch 1: loss=18.88278, validation rmse=3.29947
+FT-Transformer epoch 25: loss=1.97467, validation rmse=1.77621
+FT-Transformer epoch 50: loss=0.76301, validation rmse=1.29818
+FT-Transformer epoch 75: loss=0.34181, validation rmse=0.96449
+FT-Transformer epoch 100: loss=0.18214, validation rmse=0.89755
+FT-Transformer epoch 125: loss=0.13516, validation rmse=0.77381
+FT-Transformer epoch 150: loss=0.10995, validation rmse=0.72997
+FT-Transformer epoch 175: loss=0.09401, validation rmse=0.74289
+FT-Transformer: restored epoch 145 (rmse=0.71922)
+
+KET forecast (part, horizon 1)
+load_panel: 446 distinct part labels, keeping 87 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 87 labels x 84 months = 7308 rows, 7749531 total citations
+time_split: train 5046 rows (< period 24275), test 1218 rows (>= period 24275)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.3992
+  epoch  100 | avg train MSE (log1p scale) = 0.3266
+  epoch  150 | avg train MSE (log1p scale) = 0.2872
+  epoch  200 | avg train MSE (log1p scale) = 0.2634
+training Regularized MLP...
+  epoch   50 | avg train loss = 1.0197
+  epoch  100 | avg train loss = 0.7953
+  epoch  150 | avg train loss = 0.7200
+  epoch  200 | avg train loss = 0.6253
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 17.92334| validation_rmse: 3.8789  |  0:00:00s
+epoch 25 | loss: 0.61464 | validation_rmse: 1.17515 |  0:00:08s
+epoch 50 | loss: 0.40285 | validation_rmse: 1.0671  |  0:00:15s
+epoch 75 | loss: 0.32279 | validation_rmse: 0.90619 |  0:00:23s
+
+Early stopping occurred at epoch 97 with best_epoch = 67 and best_validation_rmse = 0.86434
+training FT-Transformer...
+FT-Transformer epoch 1: loss=11.00469, validation rmse=2.61511
+FT-Transformer epoch 25: loss=0.45065, validation rmse=0.99634
+FT-Transformer epoch 50: loss=0.21948, validation rmse=0.87859
+FT-Transformer epoch 75: loss=0.16932, validation rmse=0.86388
+FT-Transformer: restored epoch 69 (rmse=0.79464)
+saved results_local\seeds\ket_s3.json
+[ket seed offset 4]
+
+KET forecast (article, horizon 1)
+load_panel: 140 distinct article labels, keeping 31 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 31 labels x 84 months = 2604 rows, 7764550 total citations
+time_split: train 1798 rows (< period 24275), test 434 rows (>= period 24275)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.3446
+  epoch  100 | avg train MSE (log1p scale) = 0.3087
+  epoch  150 | avg train MSE (log1p scale) = 0.3067
+  epoch  200 | avg train MSE (log1p scale) = 0.2868
+training Regularized MLP...
+  epoch   50 | avg train loss = 1.0309
+  epoch  100 | avg train loss = 0.8101
+  epoch  150 | avg train loss = 0.7198
+  epoch  200 | avg train loss = 0.6369
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 28.10037| validation_rmse: 5.45762 |  0:00:00s
+epoch 25 | loss: 1.94746 | validation_rmse: 1.3804  |  0:00:03s
+epoch 50 | loss: 0.45914 | validation_rmse: 0.95118 |  0:00:05s
+epoch 75 | loss: 0.35742 | validation_rmse: 0.9339  |  0:00:08s
+epoch 100| loss: 0.29427 | validation_rmse: 0.78604 |  0:00:11s
+epoch 125| loss: 0.2781  | validation_rmse: 0.77136 |  0:00:14s
+epoch 150| loss: 0.2832  | validation_rmse: 0.7666  |  0:00:17s
+
+Early stopping occurred at epoch 160 with best_epoch = 130 and best_validation_rmse = 0.69706
+training FT-Transformer...
+FT-Transformer epoch 1: loss=20.09214, validation rmse=3.60368
+FT-Transformer epoch 25: loss=2.70367, validation rmse=2.01430
+FT-Transformer epoch 50: loss=0.96569, validation rmse=1.41990
+FT-Transformer epoch 75: loss=0.42520, validation rmse=1.17601
+FT-Transformer epoch 100: loss=0.20201, validation rmse=0.86294
+FT-Transformer epoch 125: loss=0.14760, validation rmse=0.77495
+FT-Transformer epoch 150: loss=0.12345, validation rmse=0.76251
+FT-Transformer: restored epoch 141 (rmse=0.74447)
+
+KET forecast (part, horizon 1)
+load_panel: 446 distinct part labels, keeping 87 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 87 labels x 84 months = 7308 rows, 7749531 total citations
+time_split: train 5046 rows (< period 24275), test 1218 rows (>= period 24275)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.4084
+  epoch  100 | avg train MSE (log1p scale) = 0.3146
+  epoch  150 | avg train MSE (log1p scale) = 0.2776
+  epoch  200 | avg train MSE (log1p scale) = 0.2552
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.9716
+  epoch  100 | avg train loss = 0.8280
+  epoch  150 | avg train loss = 0.7085
+  epoch  200 | avg train loss = 0.6467
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 14.51549| validation_rmse: 4.29527 |  0:00:00s
+epoch 25 | loss: 0.59441 | validation_rmse: 1.19215 |  0:00:07s
+epoch 50 | loss: 0.36945 | validation_rmse: 0.88227 |  0:00:15s
+epoch 75 | loss: 0.32592 | validation_rmse: 0.86933 |  0:00:22s
+epoch 100| loss: 0.30896 | validation_rmse: 0.86553 |  0:00:29s
+epoch 125| loss: 0.30229 | validation_rmse: 0.87006 |  0:00:36s
+epoch 150| loss: 0.27177 | validation_rmse: 0.87739 |  0:00:43s
+
+Early stopping occurred at epoch 153 with best_epoch = 123 and best_validation_rmse = 0.78841
+training FT-Transformer...
+FT-Transformer epoch 1: loss=7.70180, validation rmse=2.41746
+FT-Transformer epoch 25: loss=0.42074, validation rmse=1.09673
+FT-Transformer epoch 50: loss=0.20909, validation rmse=0.91105
+FT-Transformer epoch 75: loss=0.15013, validation rmse=0.90995
+FT-Transformer: restored epoch 52 (rmse=0.85707)
+saved results_local\seeds\ket_s4.json
+ket    article          persistence            n=5 0.4849 +- 0.0000  [0.4849, 0.4849]
+ket    article          series-mean            n=5 0.8545 +- 0.0000  [0.8545, 0.8545]
+ket    article          XGBoost                n=5 0.5312 +- 0.0150  [0.5161, 0.5512]
+ket    article          Embedding MLP          n=5 0.7651 +- 0.0401  [0.7208, 0.7993]
+ket    article          Regularized MLP        n=5 1.1383 +- 0.6480  [0.7745, 2.2944]
+ket    article          TabNet                 n=5 0.7880 +- 0.0700  [0.7165, 0.8868]
+ket    article          FT-Transformer         n=5 0.8082 +- 0.0499  [0.7686, 0.8908]
+ket    part             persistence            n=5 0.5936 +- 0.0000  [0.5936, 0.5936]
+ket    part             series-mean            n=5 1.9981 +- 0.0000  [1.9981, 1.9981]
+ket    part             XGBoost                n=5 0.5907 +- 0.0089  [0.5773, 0.6009]
+ket    part             Embedding MLP          n=5 1.1136 +- 0.0347  [1.0612, 1.1550]
+ket    part             Regularized MLP        n=5 1.2262 +- 0.0380  [1.1700, 1.2654]
+ket    part             TabNet                 n=5 1.2949 +- 0.1528  [1.1173, 1.4910]
+ket    part             FT-Transformer         n=5 1.1367 +- 0.0550  [1.0869, 1.2184]
+results_local\seeds\seed_summary.csv

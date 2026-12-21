@@ -1,0 +1,102 @@
+// Horizon-experiment text removed from report.adoc on 2026-11-25, to be re-added later.
+// Pieces in document order; numbers from results_local/horizon/horizon_results.csv.
+
+How the accuracy changes when the forecast must be made further ahead is studied separately in the forecast horizon experiment (<<sec-horizon-method,Section 3.5>>).
+
+// ----------------------------------------------------------------
+
+[[sec-horizon-method]]
+=== Forecast horizon experiment
+
+A one-step forecast is useful for monthly updates. Planning staff, vaccine stock or patrols, however, needs forecasts several months ahead. To measure how far ahead the panels can be forecast, every model was retrained for each horizon _h_ with the *direct* strategy: one separate model per horizon, whose features contain only information available _h_ periods before the target month (the forecast origin). Concretely, the recent features (the last known value, the previous value, the 3-month rolling mean and the total count over all series) were taken from the origin _t − h_ instead of _t − 1_. The seasonal anchors stayed fixed: the value of the same month one year earlier (KET, NVSC) and of the same weekday one week earlier (NOTAM) are still known at the origin as long as _h_ ≤ 12 months or 7 days. The KET growth feature was computed as of the origin.
+
+The horizons were 1, 2 and 3 months for BPC (the test period has only three months), 1, 3, 6 and 12 months for KET and NVSC, and 1, 3 and 7 days for NOTAM. Longer horizons need a longer warm-up for the lag features, which would move the 20% split boundary. The boundary was therefore fixed at the one-step split, so that every horizon is evaluated on exactly the same test months and the scores are directly comparable. The persistence baseline at horizon _h_ predicts the last value known at the origin, and skill is always measured against persistence at the same horizon. The model settings were the same as in the main comparison.
+
+
+
+// ----------------------------------------------------------------
+
+[[sec-horizon-results]]
+=== Accuracy by forecast horizon
+
+// Numbers: results_local/horizon/horizon_results.csv (single local run, seed offset 0,
+// XGBoost pinned to 4 threads). Charts: results_local/horizon/<dataset>_horizon.png.
+<<tab-horizon,Table 9>> shows how the error changes when the forecast is made further ahead (method in <<sec-horizon-method,Section 3.5>>). All horizons of one panel are evaluated on the same test months.
+
+[[tab-horizon]]
+.Error by forecast horizon: persistence, series mean, XGBoost and the best neural network (RMSLE; NOTAM: ROC AUC). Skill of the best learned model over persistence at the same horizon in brackets
+[cols="2,1,1,1,1,2,1",options="header"]
+|===
+|Panel |Horizon |Persistence |Series mean |XGBoost |Best neural network |Best skill
+
+|BPC category |1 month |0.449 |*0.406* |0.436 |FT-Transformer 0.402 |+10.5%
+| |2 months |0.495 |*0.405* |0.417 |FT-Transformer 0.411 |+17.0%
+| |3 months |0.513 |*0.392* |0.430 |FT-Transformer 0.445 |+16.2%
+|BPC leaf |1 month |0.353 |0.302 |0.324 |FT-Transformer *0.297* |+15.8%
+| |2 months |0.380 |*0.300* |0.332 |FT-Transformer 0.312 |+17.8%
+| |3 months |0.405 |*0.295* |0.356 |FT-Transformer 0.322 |+20.6%
+|KET article |1 month |*0.485* |0.855 |0.519 |TabNet 0.717 |−7.0%
+| |3 months |*0.595* |0.849 |0.659 |Embedding MLP 0.802 |−10.8%
+| |6 months |*0.740* |0.844 |0.789 |TabNet 0.846 |−6.7%
+| |12 months |0.938 |0.837 |0.897 |FT-Transformer *0.835* |+11.0%
+|KET part |1 month |*0.594* |1.998 |0.601 |Embedding MLP 1.155 |−1.2%
+| |3 months |*0.842* |1.990 |0.998 |TabNet 1.292 |−18.5%
+| |6 months |1.242 |1.974 |*1.123* |Embedding MLP 1.377 |+9.6%
+| |12 months |1.693 |1.936 |*1.419* |Embedding MLP 1.567 |+16.1%
+|NVSC |1 month |0.365 |0.625 |*0.324* |TabNet 0.341 |+11.2%
+| |3 months |0.430 |0.625 |*0.365* |TabNet 0.372 |+15.0%
+| |6 months |0.483 |0.625 |*0.392* |Embedding MLP 0.395 |+18.7%
+| |12 months |0.491 |0.622 |*0.425* |Regularized MLP 0.433 |+13.4%
+|NOTAM (AUC) |1 day |0.844 |– |*0.943* |Embedding MLP 0.939 |+11.7%
+| |3 days |0.750 |– |*0.918* |Regularized MLP 0.903 |+22.4%
+| |7 days |0.807 |– |*0.907* |Regularized MLP 0.894 |+12.5%
+|===
+
+*NVSC remains predictable a year ahead* (<<fig-nvsc-horizon,Figure 6>>). The error of every method grows with the horizon, but persistence degrades fastest, so the advantage of the learned models grows: XGBoost is 11.2% better than persistence one month ahead, 15.0% three months ahead and 18.7% six months ahead, and still 13.4% better twelve months ahead. At twelve months, persistence and the seasonal naive forecast are the same forecast (the value one year earlier), and both are clearly beaten. XGBoost was the best method at every horizon. The embedding MLP was close behind from three months on, while TabNet and FT-Transformer fell back with the horizon (FT-Transformer 4.9% and TabNet 6.0% better than persistence at twelve months).
+
+*NOTAM* shows a different shape. Yesterday's state is a much weaker forecast three days ahead (AUC 0.750) than one day ahead (0.844), but a better one seven days ahead (0.807), because many exercises repeat on the same weekday. XGBoost stays above AUC 0.90 at all horizons, and its advantage over persistence is largest at three days (+22.4%).
+
+*BPC and KET* confirm the main comparison. On BPC, the per-series mean does not depend on the horizon, while every lag-based method gets worse, so the mean was the best forecast two and three months ahead. On KET, persistence remains the best forecast up to three months ahead. Six and twelve months ahead, however, persistence lags the growth trend so much that XGBoost (KET part) and FT-Transformer (KET article, practically tied with the series mean) overtake it. The neural networks on KET were again unreliable, with RMSLE above 0.8 at every horizon at article level.
+
+[[fig-nvsc-horizon]]
+.NVSC test RMSLE (top) and skill over persistence (bottom) by forecast horizon
+image::results_local/horizon/nvsc_horizon.png[NVSC accuracy by horizon,width=75%]
+
+The corresponding charts for BPC, KET and NOTAM are given in Appendix C.
+
+
+
+// ----------------------------------------------------------------
+
+* *Forecast horizon.* The main comparison is a rolling one-step forecast. The horizon experiment trains one direct model per horizon. Recursive forecasting (feeding predictions back as lags) was not tested, and the horizon results come from a single run. BPC could only be tested up to three months ahead.
+
+// ----------------------------------------------------------------
+
+. Forecasting further ahead increases the advantage of the learned models where they work at all. On NVSC, XGBoost was 11.2% better than persistence one month ahead and 18.7% better six months ahead, and still 13.4% better twelve months ahead. On NOTAM, its advantage was largest three days ahead. On KET, models overtook persistence only six or more months ahead, when persistence lags the trend. TabNet and FT-Transformer lost accuracy with the horizon faster than XGBoost and the embedding MLP.
+
+
+// ----------------------------------------------------------------
+
+. For planning (staff, stock, patrols), forecasts several months ahead are where the learned models add most value over naive rules: on infectious-disease counts, a direct XGBoost model per horizon gave useful forecasts up to a year ahead.
+
+
+// ----------------------------------------------------------------
+
+. Future work: add statistical tests across seeds, compare direct and recursive multi-step forecasting, normalize counts by population, and test pretrained tabular models such as TabPFN on the smaller panels.
+
+// ----------------------------------------------------------------
+
+uv run python horizon_experiment.py        # forecast horizon experiment (results_local/horizon/)
+
+
+// ----------------------------------------------------------------
+
+== Appendix C. Accuracy by forecast horizon for BPC, KET and NOTAM
+
+Test error (top) and skill over persistence at the same horizon (bottom), from the experiment in <<sec-horizon-results,Section 4.3>>.
+
+image::results_local/horizon/bpc_horizon.png[BPC accuracy by horizon,width=100%]
+
+image::results_local/horizon/ket_horizon.png[KET accuracy by horizon,width=100%]
+
+image::results_local/horizon/notam_horizon.png[NOTAM accuracy by horizon,width=60%]

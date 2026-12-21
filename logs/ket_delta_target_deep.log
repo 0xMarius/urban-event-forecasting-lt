@@ -1,0 +1,445 @@
+﻿
+=== KET article ===
+load_panel: 140 distinct article labels, keeping 31 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 31 labels x 84 months = 2604 rows, 7764550 total citations
+time_split: train 1798 rows (< period 24275), test 434 rows (>= period 24275)
+test rows outside their label's train range: 56 / 434
+uv : C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: 
+Device used : cuda
+At line:1 char:333
++ ... NG="utf-8"; uv run python src/ket_delta_target.py --seeds 5 --models  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Marius...ice used : cuda:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 26.33267| validation_rmse: 4.62272 |  0:00:00s
+epoch 25 | loss: 1.67073 | validation_rmse: 1.7308  |  0:00:03s
+epoch 50 | loss: 0.40516 | validation_rmse: 0.8724  |  0:00:05s
+epoch 75 | loss: 0.29862 | validation_rmse: 0.76351 |  0:00:08s
+epoch 100| loss: 0.25764 | validation_rmse: 0.75949 |  0:00:10s
+epoch 125| loss: 0.27983 | validation_rmse: 0.71779 |  0:00:15s
+
+Early stopping occurred at epoch 143 with best_epoch = 113 and best_validation_rmse = 0.6789
+  seed 0 TabNet         level rmsle=0.7165 out-of-range=0.8494 [19.8s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 1.3731  | validation_rmse: 0.86445 |  0:00:00s
+epoch 25 | loss: 0.29658 | validation_rmse: 0.53418 |  0:00:02s
+epoch 50 | loss: 0.26799 | validation_rmse: 0.50613 |  0:00:05s
+epoch 75 | loss: 0.25283 | validation_rmse: 0.51049 |  0:00:07s
+
+Early stopping occurred at epoch 83 with best_epoch = 53 and best_validation_rmse = 0.49905
+  seed 0 TabNet         delta rmsle=0.6862 out-of-range=0.4678 [8.6s]
+FT-Transformer epoch 1: loss=16.61269, validation rmse=3.27327
+FT-Transformer epoch 25: loss=2.19061, validation rmse=1.85645
+FT-Transformer epoch 50: loss=0.84488, validation rmse=1.37366
+FT-Transformer epoch 75: loss=0.34910, validation rmse=0.98973
+FT-Transformer epoch 100: loss=0.18766, validation rmse=0.81429
+FT-Transformer epoch 125: loss=0.13173, validation rmse=0.81912
+FT-Transformer: restored epoch 108 (rmse=0.72823)
+  seed 0 FT-Transformer level rmsle=0.7736 out-of-range=0.9265 [15.1s]
+FT-Transformer epoch 1: loss=0.46343, validation rmse=0.58270
+FT-Transformer epoch 25: loss=0.22696, validation rmse=0.53320
+FT-Transformer epoch 50: loss=0.16928, validation rmse=0.56545
+FT-Transformer: restored epoch 21 (rmse=0.50103)
+  seed 0 FT-Transformer delta rmsle=0.4906 out-of-range=0.4491 [5.2s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 40.72746| validation_rmse: 6.81572 |  0:00:00s
+epoch 25 | loss: 2.37901 | validation_rmse: 1.45242 |  0:00:02s
+epoch 50 | loss: 0.56032 | validation_rmse: 0.89352 |  0:00:05s
+epoch 75 | loss: 0.33551 | validation_rmse: 0.85642 |  0:00:08s
+
+Early stopping occurred at epoch 90 with best_epoch = 60 and best_validation_rmse = 0.80466
+  seed 1 TabNet         level rmsle=0.8330 out-of-range=1.2082 [9.7s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 2.27052 | validation_rmse: 2.22905 |  0:00:00s
+epoch 25 | loss: 0.29274 | validation_rmse: 0.58001 |  0:00:02s
+
+Early stopping occurred at epoch 43 with best_epoch = 13 and best_validation_rmse = 0.55349
+  seed 1 TabNet         delta rmsle=0.5728 out-of-range=0.5006 [4.7s]
+FT-Transformer epoch 1: loss=17.95338, validation rmse=3.36310
+FT-Transformer epoch 25: loss=2.38809, validation rmse=1.92728
+FT-Transformer epoch 50: loss=0.84984, validation rmse=1.34182
+FT-Transformer epoch 75: loss=0.35545, validation rmse=1.01739
+FT-Transformer epoch 100: loss=0.17905, validation rmse=0.82153
+FT-Transformer epoch 125: loss=0.12731, validation rmse=0.89364
+FT-Transformer epoch 150: loss=0.10608, validation rmse=0.77715
+FT-Transformer epoch 175: loss=0.09098, validation rmse=0.75795
+FT-Transformer epoch 200: loss=0.07588, validation rmse=0.78592
+FT-Transformer epoch 225: loss=0.06967, validation rmse=0.73814
+FT-Transformer epoch 250: loss=0.05560, validation rmse=0.75303
+FT-Transformer: restored epoch 228 (rmse=0.72786)
+  seed 1 FT-Transformer level rmsle=0.8908 out-of-range=0.9214 [28.0s]
+FT-Transformer epoch 1: loss=0.33282, validation rmse=0.58577
+FT-Transformer epoch 25: loss=0.24481, validation rmse=0.51453
+FT-Transformer epoch 50: loss=0.16595, validation rmse=0.58850
+FT-Transformer: restored epoch 27 (rmse=0.49172)
+  seed 1 FT-Transformer delta rmsle=0.5363 out-of-range=0.4319 [6.0s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 31.83793| validation_rmse: 6.41715 |  0:00:00s
+epoch 25 | loss: 2.1033  | validation_rmse: 1.59835 |  0:00:02s
+epoch 50 | loss: 0.45744 | validation_rmse: 1.07734 |  0:00:05s
+epoch 75 | loss: 0.32022 | validation_rmse: 0.93768 |  0:00:08s
+epoch 100| loss: 0.30246 | validation_rmse: 0.87197 |  0:00:10s
+epoch 125| loss: 0.26785 | validation_rmse: 0.82121 |  0:00:13s
+epoch 150| loss: 0.25837 | validation_rmse: 0.81257 |  0:00:15s
+
+Early stopping occurred at epoch 168 with best_epoch = 138 and best_validation_rmse = 0.79342
+  seed 2 TabNet         level rmsle=0.7451 out-of-range=1.2761 [17.7s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.66087 | validation_rmse: 1.6068  |  0:00:00s
+epoch 25 | loss: 0.26808 | validation_rmse: 0.63878 |  0:00:02s
+
+Early stopping occurred at epoch 42 with best_epoch = 12 and best_validation_rmse = 0.57999
+  seed 2 TabNet         delta rmsle=0.4879 out-of-range=0.5273 [4.4s]
+FT-Transformer epoch 1: loss=17.97938, validation rmse=3.27250
+FT-Transformer epoch 25: loss=1.84113, validation rmse=1.73884
+FT-Transformer epoch 50: loss=0.68518, validation rmse=1.23460
+FT-Transformer epoch 75: loss=0.36377, validation rmse=0.96161
+FT-Transformer epoch 100: loss=0.19199, validation rmse=0.83350
+FT-Transformer epoch 125: loss=0.12684, validation rmse=0.78169
+FT-Transformer: restored epoch 115 (rmse=0.72329)
+  seed 2 FT-Transformer level rmsle=0.7907 out-of-range=0.8963 [15.5s]
+FT-Transformer epoch 1: loss=0.44928, validation rmse=0.57609
+FT-Transformer epoch 25: loss=0.24777, validation rmse=0.50118
+FT-Transformer epoch 50: loss=0.17494, validation rmse=0.53243
+FT-Transformer: restored epoch 26 (rmse=0.48999)
+  seed 2 FT-Transformer delta rmsle=0.4896 out-of-range=0.4576 [5.7s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 45.48889| validation_rmse: 8.55387 |  0:00:00s
+epoch 25 | loss: 1.6336  | validation_rmse: 1.3939  |  0:00:02s
+epoch 50 | loss: 0.4067  | validation_rmse: 0.98523 |  0:00:05s
+
+Early stopping occurred at epoch 74 with best_epoch = 44 and best_validation_rmse = 0.88637
+  seed 3 TabNet         level rmsle=0.8868 out-of-range=1.0876 [7.9s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 4.65384 | validation_rmse: 3.71242 |  0:00:00s
+epoch 25 | loss: 0.27603 | validation_rmse: 0.68162 |  0:00:02s
+epoch 50 | loss: 0.24385 | validation_rmse: 0.63472 |  0:00:05s
+epoch 75 | loss: 0.24396 | validation_rmse: 0.69788 |  0:00:07s
+
+Early stopping occurred at epoch 86 with best_epoch = 56 and best_validation_rmse = 0.58149
+  seed 3 TabNet         delta rmsle=0.5698 out-of-range=0.5531 [9.1s]
+FT-Transformer epoch 1: loss=18.88278, validation rmse=3.29947
+FT-Transformer epoch 25: loss=1.97467, validation rmse=1.77621
+FT-Transformer epoch 50: loss=0.76301, validation rmse=1.29818
+FT-Transformer epoch 75: loss=0.34181, validation rmse=0.96449
+FT-Transformer epoch 100: loss=0.18214, validation rmse=0.89755
+FT-Transformer epoch 125: loss=0.13516, validation rmse=0.77381
+FT-Transformer epoch 150: loss=0.10995, validation rmse=0.72997
+FT-Transformer epoch 175: loss=0.09401, validation rmse=0.74289
+FT-Transformer: restored epoch 145 (rmse=0.71922)
+  seed 3 FT-Transformer level rmsle=0.8174 out-of-range=0.9732 [18.8s]
+FT-Transformer epoch 1: loss=0.48868, validation rmse=0.59986
+FT-Transformer epoch 25: loss=0.23587, validation rmse=0.52941
+FT-Transformer: restored epoch 18 (rmse=0.50481)
+  seed 3 FT-Transformer delta rmsle=0.5239 out-of-range=0.4217 [5.1s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 28.10037| validation_rmse: 5.45762 |  0:00:00s
+epoch 25 | loss: 1.94746 | validation_rmse: 1.3804  |  0:00:02s
+epoch 50 | loss: 0.45914 | validation_rmse: 0.95118 |  0:00:05s
+epoch 75 | loss: 0.35742 | validation_rmse: 0.9339  |  0:00:08s
+epoch 100| loss: 0.29427 | validation_rmse: 0.78604 |  0:00:10s
+epoch 125| loss: 0.2781  | validation_rmse: 0.77136 |  0:00:13s
+epoch 150| loss: 0.2832  | validation_rmse: 0.7666  |  0:00:16s
+
+Early stopping occurred at epoch 160 with best_epoch = 130 and best_validation_rmse = 0.69706
+  seed 4 TabNet         level rmsle=0.7587 out-of-range=1.2577 [17.2s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.74727 | validation_rmse: 0.89191 |  0:00:00s
+epoch 25 | loss: 0.27554 | validation_rmse: 0.52315 |  0:00:02s
+
+Early stopping occurred at epoch 44 with best_epoch = 14 and best_validation_rmse = 0.49754
+  seed 4 TabNet         delta rmsle=0.6205 out-of-range=0.4902 [4.5s]
+FT-Transformer epoch 1: loss=20.09214, validation rmse=3.60368
+FT-Transformer epoch 25: loss=2.70367, validation rmse=2.01430
+FT-Transformer epoch 50: loss=0.96569, validation rmse=1.41990
+FT-Transformer epoch 75: loss=0.42520, validation rmse=1.17601
+FT-Transformer epoch 100: loss=0.20201, validation rmse=0.86294
+FT-Transformer epoch 125: loss=0.14760, validation rmse=0.77495
+FT-Transformer epoch 150: loss=0.12345, validation rmse=0.76251
+FT-Transformer: restored epoch 141 (rmse=0.74447)
+  seed 4 FT-Transformer level rmsle=0.7686 out-of-range=0.9079 [24.6s]
+FT-Transformer epoch 1: loss=0.41850, validation rmse=0.58965
+FT-Transformer epoch 25: loss=0.24617, validation rmse=0.53140
+FT-Transformer: restored epoch 19 (rmse=0.50531)
+  seed 4 FT-Transformer delta rmsle=0.5101 out-of-range=0.4314 [6.7s]
+
+=== KET part ===
+load_panel: 446 distinct part labels, keeping 87 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 87 labels x 84 months = 7308 rows, 7749531 total citations
+time_split: train 5046 rows (< period 24275), test 1218 rows (>= period 24275)
+test rows outside their label's train range: 231 / 1218
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 17.8543 | validation_rmse: 4.07109 |  0:00:00s
+epoch 25 | loss: 0.58702 | validation_rmse: 1.26801 |  0:00:10s
+epoch 50 | loss: 0.3765  | validation_rmse: 0.93085 |  0:00:22s
+
+Early stopping occurred at epoch 64 with best_epoch = 34 and best_validation_rmse = 0.87472
+  seed 0 TabNet         level rmsle=1.2007 out-of-range=1.3767 [30.0s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.73782 | validation_rmse: 0.87575 |  0:00:00s
+epoch 25 | loss: 0.26394 | validation_rmse: 0.7151  |  0:00:12s
+
+Early stopping occurred at epoch 34 with best_epoch = 4 and best_validation_rmse = 0.68311
+  seed 0 TabNet         delta rmsle=0.6194 out-of-range=0.8146 [16.7s]
+FT-Transformer epoch 1: loss=7.93282, validation rmse=2.48020
+FT-Transformer epoch 25: loss=0.38458, validation rmse=1.05760
+FT-Transformer epoch 50: loss=0.19063, validation rmse=0.90096
+FT-Transformer epoch 75: loss=0.13740, validation rmse=0.85036
+FT-Transformer epoch 100: loss=0.10654, validation rmse=0.86048
+FT-Transformer: restored epoch 82 (rmse=0.81490)
+  seed 0 FT-Transformer level rmsle=1.1643 out-of-range=1.5879 [50.3s]
+FT-Transformer epoch 1: loss=0.32550, validation rmse=0.68948
+FT-Transformer epoch 25: loss=0.21576, validation rmse=0.68661
+FT-Transformer epoch 50: loss=0.15681, validation rmse=0.68105
+FT-Transformer: restored epoch 28 (rmse=0.66713)
+  seed 0 FT-Transformer delta rmsle=0.6102 out-of-range=0.8293 [26.1s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 29.61003| validation_rmse: 4.99726 |  0:00:00s
+epoch 25 | loss: 0.85934 | validation_rmse: 1.44426 |  0:00:10s
+epoch 50 | loss: 0.47322 | validation_rmse: 1.27531 |  0:00:17s
+
+Early stopping occurred at epoch 73 with best_epoch = 43 and best_validation_rmse = 1.02413
+  seed 1 TabNet         level rmsle=1.4093 out-of-range=1.6799 [23.7s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 1.96229 | validation_rmse: 1.3828  |  0:00:00s
+epoch 25 | loss: 0.26165 | validation_rmse: 0.67788 |  0:00:07s
+epoch 50 | loss: 0.24498 | validation_rmse: 0.67888 |  0:00:13s
+
+Early stopping occurred at epoch 68 with best_epoch = 38 and best_validation_rmse = 0.66646
+  seed 1 TabNet         delta rmsle=0.5956 out-of-range=0.8107 [19.1s]
+FT-Transformer epoch 1: loss=8.82679, validation rmse=2.48961
+FT-Transformer epoch 25: loss=0.37048, validation rmse=1.03290
+FT-Transformer epoch 50: loss=0.20822, validation rmse=0.90934
+FT-Transformer epoch 75: loss=0.15046, validation rmse=0.87270
+FT-Transformer epoch 100: loss=0.11418, validation rmse=0.82978
+FT-Transformer: restored epoch 88 (rmse=0.79141)
+  seed 1 FT-Transformer level rmsle=1.0869 out-of-range=1.4168 [31.3s]
+FT-Transformer epoch 1: loss=0.35676, validation rmse=0.69358
+FT-Transformer epoch 25: loss=0.21886, validation rmse=0.73834
+FT-Transformer: restored epoch 17 (rmse=0.66851)
+  seed 1 FT-Transformer delta rmsle=0.6091 out-of-range=0.8200 [11.9s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 18.3906 | validation_rmse: 4.12799 |  0:00:00s
+epoch 25 | loss: 0.70543 | validation_rmse: 1.05431 |  0:00:06s
+epoch 50 | loss: 0.42695 | validation_rmse: 1.16357 |  0:00:13s
+epoch 75 | loss: 0.39922 | validation_rmse: 1.27489 |  0:00:19s
+epoch 100| loss: 0.32286 | validation_rmse: 1.27834 |  0:00:26s
+
+Early stopping occurred at epoch 110 with best_epoch = 80 and best_validation_rmse = 0.78086
+  seed 2 TabNet         level rmsle=1.4910 out-of-range=1.5878 [29.0s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 1.14633 | validation_rmse: 1.68502 |  0:00:00s
+epoch 25 | loss: 0.2609  | validation_rmse: 0.72973 |  0:00:06s
+epoch 50 | loss: 0.2513  | validation_rmse: 0.69055 |  0:00:15s
+epoch 75 | loss: 0.24257 | validation_rmse: 0.70024 |  0:00:27s
+
+Early stopping occurred at epoch 76 with best_epoch = 46 and best_validation_rmse = 0.68656
+  seed 2 TabNet         delta rmsle=0.6222 out-of-range=0.8027 [27.8s]
+FT-Transformer epoch 1: loss=8.17527, validation rmse=2.40697
+FT-Transformer epoch 25: loss=0.35583, validation rmse=1.03214
+FT-Transformer epoch 50: loss=0.19615, validation rmse=0.91820
+FT-Transformer epoch 75: loss=0.14550, validation rmse=0.84155
+FT-Transformer epoch 100: loss=0.11608, validation rmse=0.83482
+FT-Transformer: restored epoch 92 (rmse=0.81399)
+  seed 2 FT-Transformer level rmsle=1.1216 out-of-range=1.5296 [47.7s]
+FT-Transformer epoch 1: loss=0.34087, validation rmse=0.70527
+FT-Transformer epoch 25: loss=0.21890, validation rmse=0.68295
+FT-Transformer epoch 50: loss=0.15367, validation rmse=0.68226
+FT-Transformer: restored epoch 24 (rmse=0.67132)
+  seed 2 FT-Transformer delta rmsle=0.6040 out-of-range=0.8072 [23.6s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 17.92334| validation_rmse: 3.8789  |  0:00:00s
+epoch 25 | loss: 0.61464 | validation_rmse: 1.17515 |  0:00:11s
+epoch 50 | loss: 0.40285 | validation_rmse: 1.0671  |  0:00:23s
+epoch 75 | loss: 0.32279 | validation_rmse: 0.90619 |  0:00:34s
+
+Early stopping occurred at epoch 97 with best_epoch = 67 and best_validation_rmse = 0.86434
+  seed 3 TabNet         level rmsle=1.2562 out-of-range=1.9147 [44.5s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 1.57763 | validation_rmse: 2.16947 |  0:00:00s
+epoch 25 | loss: 0.26167 | validation_rmse: 0.71745 |  0:00:11s
+
+Early stopping occurred at epoch 35 with best_epoch = 5 and best_validation_rmse = 0.692
+  seed 3 TabNet         delta rmsle=0.6340 out-of-range=0.8050 [16.6s]
+FT-Transformer epoch 1: loss=11.00469, validation rmse=2.61511
+FT-Transformer epoch 25: loss=0.45065, validation rmse=0.99634
+FT-Transformer epoch 50: loss=0.21948, validation rmse=0.87859
+FT-Transformer epoch 75: loss=0.16932, validation rmse=0.86388
+FT-Transformer: restored epoch 69 (rmse=0.79464)
+  seed 3 FT-Transformer level rmsle=1.0923 out-of-range=1.3643 [28.9s]
+FT-Transformer epoch 1: loss=0.36721, validation rmse=0.70030
+FT-Transformer epoch 25: loss=0.21848, validation rmse=0.66958
+FT-Transformer epoch 50: loss=0.15810, validation rmse=0.68968
+FT-Transformer: restored epoch 23 (rmse=0.66221)
+  seed 3 FT-Transformer delta rmsle=0.5884 out-of-range=0.8043 [14.0s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 14.51549| validation_rmse: 4.29527 |  0:00:00s
+epoch 25 | loss: 0.59441 | validation_rmse: 1.19215 |  0:00:06s
+epoch 50 | loss: 0.36945 | validation_rmse: 0.88227 |  0:00:13s
+epoch 75 | loss: 0.32592 | validation_rmse: 0.86933 |  0:00:20s
+epoch 100| loss: 0.30896 | validation_rmse: 0.86553 |  0:00:26s
+epoch 125| loss: 0.30229 | validation_rmse: 0.87006 |  0:00:33s
+epoch 150| loss: 0.27177 | validation_rmse: 0.87739 |  0:00:39s
+
+Early stopping occurred at epoch 153 with best_epoch = 123 and best_validation_rmse = 0.78841
+  seed 4 TabNet         level rmsle=1.1173 out-of-range=1.3829 [40.4s]
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device 
+used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best 
+weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 1.37338 | validation_rmse: 1.15916 |  0:00:00s
+epoch 25 | loss: 0.2668  | validation_rmse: 0.69008 |  0:00:06s
+epoch 50 | loss: 0.26689 | validation_rmse: 0.67606 |  0:00:13s
+epoch 75 | loss: 0.24845 | validation_rmse: 0.67174 |  0:00:20s
+epoch 100| loss: 0.23915 | validation_rmse: 0.7063  |  0:00:26s
+
+Early stopping occurred at epoch 117 with best_epoch = 87 and best_validation_rmse = 0.66386
+  seed 4 TabNet         delta rmsle=0.6429 out-of-range=0.8791 [30.8s]
+FT-Transformer epoch 1: loss=7.70180, validation rmse=2.41746
+FT-Transformer epoch 25: loss=0.42074, validation rmse=1.09673
+FT-Transformer epoch 50: loss=0.20909, validation rmse=0.91105
+FT-Transformer epoch 75: loss=0.15013, validation rmse=0.90995
+FT-Transformer: restored epoch 52 (rmse=0.85707)
+  seed 4 FT-Transformer level rmsle=1.2184 out-of-range=1.7041 [20.8s]
+FT-Transformer epoch 1: loss=0.32094, validation rmse=0.73413
+FT-Transformer epoch 25: loss=0.22680, validation rmse=0.66672
+FT-Transformer: restored epoch 11 (rmse=0.66287)
+  seed 4 FT-Transformer delta rmsle=0.5896 out-of-range=0.8030 [10.5s]
+shape: (18, 11)
+┌─────────────┬────────────────┬────────┬─────────┬────────────┬───────────────────────────┬─────────────────────┬─────────────────────────┬───────────┬────────────────┬────────┐
+│ granularity ┆ model          ┆ target ┆ n_seeds ┆ rmsle_mean ┆ skill_vs_persistence_mean ┆ rmsle_in_range_mean ┆ rmsle_out_of_range_mean ┆ rmsle_std ┆ n_out_of_range ┆ n_test │
+│ ---         ┆ ---            ┆ ---    ┆ ---     ┆ ---        ┆ ---                       ┆ ---                 ┆ ---                     ┆ ---       ┆ ---            ┆ ---    │
+│ str         ┆ str            ┆ str    ┆ u32     ┆ f64        ┆ f64                       ┆ f64                 ┆ f64                     ┆ f64       ┆ i64            ┆ i64    │
+╞═════════════╪════════════════╪════════╪═════════╪════════════╪═══════════════════════════╪═════════════════════╪═════════════════════════╪═══════════╪════════════════╪════════╡
+│ article     ┆ Embedding MLP  ┆ delta  ┆ 5       ┆ 0.5411     ┆ -0.1159                   ┆ 0.5501              ┆ 0.4726                  ┆ 0.0375    ┆ 56             ┆ 434    │
+│ article     ┆ Embedding MLP  ┆ level  ┆ 5       ┆ 0.7651     ┆ -0.5779                   ┆ 0.7276              ┆ 0.9764                  ┆ 0.0401    ┆ 56             ┆ 434    │
+│ article     ┆ FT-Transformer ┆ delta  ┆ 5       ┆ 0.5101     ┆ -0.0519                   ┆ 0.5198              ┆ 0.4383                  ┆ 0.0205    ┆ 56             ┆ 434    │
+│ article     ┆ FT-Transformer ┆ level  ┆ 5       ┆ 0.8082     ┆ -0.6667                   ┆ 0.7891              ┆ 0.9251                  ┆ 0.0499    ┆ 56             ┆ 434    │
+│ article     ┆ TabNet         ┆ delta  ┆ 5       ┆ 0.5874     ┆ -0.2114                   ┆ 0.5974              ┆ 0.5078                  ┆ 0.0729    ┆ 56             ┆ 434    │
+│ article     ┆ TabNet         ┆ level  ┆ 5       ┆ 0.7880     ┆ -0.6250                   ┆ 0.7184              ┆ 1.1358                  ┆ 0.0700    ┆ 56             ┆ 434    │
+│ article     ┆ XGBoost        ┆ delta  ┆ 5       ┆ 0.5171     ┆ -0.0665                   ┆ 0.5297              ┆ 0.4223                  ┆ 0.0103    ┆ 56             ┆ 434    │
+│ article     ┆ XGBoost        ┆ level  ┆ 5       ┆ 0.5312     ┆ -0.0954                   ┆ 0.5445              ┆ 0.4301                  ┆ 0.0150    ┆ 56             ┆ 434    │
+│ article     ┆ persistence    ┆ -      ┆ 1       ┆ 0.4849     ┆ 0.0000                    ┆ 0.4900              ┆ 0.4490                  ┆ 0.0000    ┆ 56             ┆ 434    │
+│ part        ┆ Embedding MLP  ┆ delta  ┆ 5       ┆ 0.6231     ┆ -0.0497                   ┆ 0.5711              ┆ 0.8081                  ┆ 0.0103    ┆ 231            ┆ 1218   │
+│ part        ┆ Embedding MLP  ┆ level  ┆ 5       ┆ 1.1136     ┆ -0.8761                   ┆ 0.9955              ┆ 1.5164                  ┆ 0.0347    ┆ 231            ┆ 1218   │
+│ part        ┆ FT-Transformer ┆ delta  ┆ 5       ┆ 0.6003     ┆ -0.0112                   ┆ 0.5385              ┆ 0.8128                  ┆ 0.0105    ┆ 231            ┆ 1218   │
+│ part        ┆ FT-Transformer ┆ level  ┆ 5       ┆ 1.1367     ┆ -0.9149                   ┆ 1.0257              ┆ 1.5205                  ┆ 0.0550    ┆ 231            ┆ 1218   │
+│ part        ┆ TabNet         ┆ delta  ┆ 5       ┆ 0.6228     ┆ -0.0492                   ┆ 0.5658              ┆ 0.8224                  ┆ 0.0179    ┆ 231            ┆ 1218   │
+│ part        ┆ TabNet         ┆ level  ┆ 5       ┆ 1.2949     ┆ -1.1815                   ┆ 1.2101              ┆ 1.5884                  ┆ 0.1528    ┆ 231            ┆ 1218   │
+│ part        ┆ XGBoost        ┆ delta  ┆ 5       ┆ 0.6123     ┆ -0.0315                   ┆ 0.5627              ┆ 0.7898                  ┆ 0.0133    ┆ 231            ┆ 1218   │
+│ part        ┆ XGBoost        ┆ level  ┆ 5       ┆ 0.5907     ┆ 0.0048                    ┆ 0.5410              ┆ 0.7676                  ┆ 0.0089    ┆ 231            ┆ 1218   │
+│ part        ┆ persistence    ┆ -      ┆ 1       ┆ 0.5936     ┆ 0.0000                    ┆ 0.5433              ┆ 0.7725                  ┆ 0.0000    ┆ 231            ┆ 1218   │
+└─────────────┴────────────────┴────────┴─────────┴────────────┴───────────────────────────┴─────────────────────┴─────────────────────────┴───────────┴────────────────┴────────┘
+wrote results_local\ket_delta\summary.csv
+
+level target vs results_local/seeds/seed_summary.csv (same seeds should match):
+  article  Embedding MLP  here 0.7651 (n=5)  seed_summary 0.7651 (n=5)
+  article  FT-Transformer here 0.8082 (n=5)  seed_summary 0.8082 (n=5)
+  article  TabNet         here 0.7880 (n=5)  seed_summary 0.7880 (n=5)
+  article  XGBoost        here 0.5312 (n=5)  seed_summary 0.5312 (n=5)
+  article  persistence    here 0.4849 (n=1)  seed_summary 0.4849 (n=5)
+  part     Embedding MLP  here 1.1136 (n=5)  seed_summary 1.1136 (n=5)
+  part     FT-Transformer here 1.1367 (n=5)  seed_summary 1.1367 (n=5)
+  part     TabNet         here 1.2949 (n=5)  seed_summary 1.2949 (n=5)
+  part     XGBoost        here 0.5907 (n=5)  seed_summary 0.5907 (n=5)
+  part     persistence    here 0.5936 (n=1)  seed_summary 0.5936 (n=5)
+wrote results_local\ket_delta\ket_delta_target.png

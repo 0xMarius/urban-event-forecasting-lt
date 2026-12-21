@@ -1,0 +1,39 @@
+
+=== NVSC forecast ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+  epoch   50 | avg train MSE (log1p scale) = 0.1332
+  epoch  100 | avg train MSE (log1p scale) = 0.1316
+  epoch  150 | avg train MSE (log1p scale) = 0.1304
+  epoch  200 | avg train MSE (log1p scale) = 0.1299
+  epoch   50 | avg train loss = 0.1682
+  epoch  100 | avg train loss = 0.1689
+  epoch  150 | avg train loss = 0.1683
+  epoch  200 | avg train loss = 0.1682
+Training TabNet...
+/workspace/term_paper/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 0.19805 | validation_rmse: 0.3531  |  0:00:46s
+epoch 25 | loss: 0.13645 | validation_rmse: 0.32221 |  0:20:10s
+epoch 50 | loss: 0.13568 | validation_rmse: 0.32882 |  0:39:31s
+
+Early stopping occurred at epoch 53 with best_epoch = 23 and best_validation_rmse = 0.32192
+/workspace/term_paper/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=0.14615, validation rmse=0.32935
+FT-Transformer epoch 25: loss=0.12320, validation rmse=0.34264
+FT-Transformer: restored epoch 3 (rmse=0.32654)
+saved /workspace/tp_gpu/cache/nvsc_predictions.npz
+NVSC diagnosis-count:
+  persistence: 0.3647
+  seasonal: 0.4905
+  series-mean: 0.6251
+  XGBoost: 0.3249
+  Embedding MLP: 0.3437
+  Regularized MLP: 0.3824
+  TabNet: 0.3200
+  FT-Transformer: 0.3419
+/workspace/tp_gpu/nvsc_forecast.png

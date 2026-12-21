@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+term_paper.zip
+.stfolder/
+.stfolder.removed-*/
+.stversions/
+.stignore
+.~lock.*
+docs/lit/
+
+# Cached predictions; the tuning results are cited in the report (Appendix B)
+/cache/*
+!/cache/tabnet_tuning.json
+results_vast/**/cache/
+results_vast/*.tar.gz
+
+# Local tools and scratch
+/tools/
+/tmp/
+/archive/
+
+# Explainer video: frames, audio, renders and downloads are rebuilt from docs/video sources
+/docs/video/shots/
+/docs/video/voice/
+/docs/video/media_*/
+/docs/video/work/
+/docs/video/out/
+/docs/video/*.glb
+/docs/video/data/ltu_adm2.geojson
+/docs/video/tpkit.png

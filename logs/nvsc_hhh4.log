@@ -1,0 +1,180 @@
+﻿load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+running src\r\nvsc_hhh4.R with C:\Users\Marius\AppData\Local\Programs\R\R-4.6.2\bin\Rscript.exe
+Adenovirusų sukeltas enteritas                              full           1.2s
+Ankstyvasis latentinis sifilis                               simple         3.4s
+Antrinis odos ir gleivinių sifilis                          full           1.2s
+Apatinių lytinių ir šlapimo takų chlamidijų sukelta infekcij no_ne          2.2s
+Apatinių lytinių ir šlapimo takų gonokokinė infekcija be per full           1.0s
+Askaridozė                                                  full           1.1s
+Askaridozė su kitomis komplikacijomis                       full           1.1s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  1  unreliable
+Askaridozė, nepatikslinta                                   no_ne          2.8s
+Bakterijų sukelta žarnyno infekcija, nepatikslinta         full           1.1s
+Bakterijų sukeltos intoksikacijos maistu, nepatikslintos    full           1.0s
+Bakterinis meningitas, nepatikslintas                        full           1.4s
+Barzdos ir galvos grybelis                                   full           1.2s
+Besimptomis užkrėstumas žmogaus imunodeficito [ŽIV] virusu full           1.1s
+Blauzdos grybelis                                            full           1.1s
+Centrinės Europos erkių platinamas encefalitas             full           1.0s
+Citomegalo virusų sukelta liga, nepatikslinta               full           1.4s
+Clostridium difficile sukeltas enterokolitas                 full           1.2s
+Dermatofitijos                                               full           1.5s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  1  unreliable
+Enterobiozė                                                 no_ne          2.1s
+Enteroinvazinės Escherichia coli sukelta infekcija          full           1.3s
+Enteropatogeninės Escherichia coli sukelta infekcija        full           1.2s
+Enterotoksigeninės Escherichia coli sukelta infekcija       full           1.4s
+Erkių platinamas virusinis encefalitas                      full           1.2s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  1  unreliable
+Erkių platinamas virusinis encefalitas, nepatikslintas      no_ne          2.0s
+Gama pūslelinio viruso sukelta mononukleozė                full           1.0s
+Gastroenteritas ir kolitas, nepatikslintos kilmės           full           3.0s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  2  unreliable
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  2  unreliable
+Giardiazė [liambliozė]                                     simple         4.3s
+Gonokokinė infekcija                                        full           1.5s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of variance parameters in iteration  1  unreliable
+Gripas, virusas nenustatytas                                 full           1.7s
+Hepatitas A be hepatinės komos                              full           1.5s
+Infekcinė mononukleozė                                     full           1.1s
+Infekcinė mononukleozė, nepatikslinta                      full           1.4s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  1  unreliable
+Kampilobakterijų sukeltas enteritas                         full           1.2s
+Katės įkandimas arba užpuolimas                           persistence    0.0s
+Kiaulytė (Epideminis parotitas)                             full           1.6s
+Kiaulytė be komplikacijų                                   full           1.4s
+Kita ir nepatikslinta echinokokozė                          simple         4.4s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  1  unreliable
+Kitas infekcinės ir nepatikslintos kilmės gastroenteritas ir no_ne          2.0s
+Kitas infekcinės kilmės gastroenteritas ir kolitas         persistence    0.0s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  1  unreliable
+Kiti virusų sukelti enteritai                               no_ne          4.4s
+Kitos dermatofitozės                                        full           1.3s
+Kitos lytiškai plintančios chlamidijų sukeltos ligos      full           1.5s
+Kitos patikslintos bakterijų sukeltos žarnyno infekcijos   simple         3.0s
+Kitos patikslintos pirmuonių sukeltos žarnyno infekcijos   simple         5.5s
+Kokliušas                                                   full           1.7s
+Kokliušas, nepatikslintas                                   full           1.6s
+Kokliušas, sukeltas Bordetella pertussis                    full           1.5s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  1  unreliable
+Laimo (Lyme) liga                                            no_ne          2.1s
+Latentinis sifilis, nepatikslintas kaip ankstyvasis ar vėlyv full           1.2s
+Legioneliozė (Legionierių liga)                            full           1.4s
+Lėtinis virusinis hepatitas B be delta veiksnio             full           1.5s
+Lėtinis virusinis hepatitas C                               full           1.1s
+Liemens grybelis                                             full           1.1s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  4  unreliable
+Meningokokinis meningitas                                    simple         3.9s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of variance parameters in iteration  9  unreliable
+Mišri pedikuliozė ir ftiriazė                             full           1.8s
+Nagų grybelis                                               full           1.1s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  1  unreliable
+Ne žarnyno jersinijozė                                     simple         3.8s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  1  unreliable
+Niežai                                                      no_ne          2.1s
+Norovirusų (Norvalko (Norwalk) veiksnio) sukeltas ūminis gas full           1.1s
+Pedikuliozė ir ftiriazė                                    full           1.6s
+Pedikuliozė, nepatikslinta                                  full           2.0s
+Pedikuliozė, sukelta Pediculus humanus capitis              full           1.2s
+Pėdos grybelis                                              full           1.1s
+Pirminis lytinių organų sifilis                            full           1.4s
+Pirmuonių sukeltos žarnyno infekcijos, nepatikslintos      full           1.4s
+Plaštakų grybelis                                          full           1.5s
+Plaučių tuberkuliozė, patvirtinta nepatikslintais metodais full           1.4s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  1  unreliable
+Plaučių tuberkuliozė, patvirtinta skreplių mikroskopijos, su no_ne          2.1s
+Plaučių tuberkuliozė, patvirtinta tik bakterijų kultūra no_ne          2.2s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  1  unreliable
+Rotavirusų sukeltas enteritas                               no_ne          2.3s
+Salmonelių sukeltas enteritas                               full           1.1s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  4  unreliable
+Sepsis, sukeltas Streptococcus pneumoniae                    simple         3.8s
+Sifilis, nepatikslintas                                      simple         4.2s
+Skarlatina                                                   full           1.2s
+Stebėjimas dėl kitų įtariamų ligų ir būklių          full           1.6s
+Streptococcus pneumoniae sukelta pneumonija                  full           1.3s
+Šuns įkandimas                                             persistence    0.0s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  2  unreliable
+Toksoplazmozė, nepatikslinta                                simple         3.2s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  3  unreliable
+Tolimųjų Rytų erkinis encefalitas [Rusijos pavasario-vasaros no_ne          3.1s
+! Non-convergence message from optimizer: singular convergence (7) 
+Update of regression coefficients in iteration  4  unreliable
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  5  unreliable
+Tuberkuliozinis pleuritas, patvirtintas bakteriologiškai ir  no_ne          3.7s
+Tymai be komplikacijų                                       full           1.7s
+Tymai su kitomis komplikacijomis                             full           1.7s
+Ūminė meningokokcemija                                     full           1.4s
+Ūminis hepatitas B be delta veiksnio ir be hepatinės komos full           1.2s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  2  unreliable
+Ūminis hepatitas C                                          simple         3.9s
+Vėjaraupiai                                                 full           1.2s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  1  unreliable
+Vėjaraupiai be komplikacijų                                no_ne          2.7s
+Vėjaraupiai su kitomis komplikacijomis                      full           1.1s
+Virusinio hepatito nešiotojas                               full           1.4s
+Virusinis meningitas, nepatikslintas                         full           1.0s
+! Non-convergence message from optimizer: iteration limit reached without convergence (10) 
+Update of regression coefficients in iteration  1  unreliable
+Virusų sukelta žarnyno infekcija, nepatikslinta            no_ne          2.1s
+Visceralinė migruojanti lerva                               simple         3.1s
+Yersinia enterocolitica sukeltas enteritas                   no_ne          2.1s
+ŽIV sukelta liga, sukėlusi kitas patikslintas būkles      no_ne          2.7s
+uv : There were 41 warnings (use warnings() to see them)
+At line:1 char:333
++ ... NG="utf-8"; uv run python src/nvsc_hhh4.py *> logs/nvsc_hhh4.log; Get ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (There were 41 w...() to see them):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+wrote predictions.csv and fits.csv
+R finished in 180s
+shape: (4, 7)
+┌──────────────────┬────────┬──────────────────────┬────────┬─────────┬────────────┬───────────────┐
+│ method           ┆ rmsle  ┆ skill_vs_persistence ┆ mae    ┆ rel_mae ┆ rmsle_zero ┆ rmsle_nonzero │
+│ ---              ┆ ---    ┆ ---                  ┆ ---    ┆ ---     ┆ ---        ┆ ---           │
+│ str              ┆ f64    ┆ f64                  ┆ f64    ┆ f64     ┆ f64        ┆ f64           │
+╞══════════════════╪════════╪══════════════════════╪════════╪═════════╪════════════╪═══════════════╡
+│ hhh4 log-optimal ┆ 0.4106 ┆ -0.1258              ┆ 0.9846 ┆ 1.4923  ┆ 0.2153     ┆ 0.9634        │
+│ hhh4 median      ┆ 0.4588 ┆ -0.2582              ┆ 0.9446 ┆ 1.4317  ┆ 0.1705     ┆ 1.1568        │
+│ hhh4 mean        ┆ 0.4196 ┆ -0.1506              ┆ 0.9915 ┆ 1.5028  ┆ 0.3346     ┆ 0.7580        │
+│ persistence      ┆ 0.3647 ┆ 0.0000               ┆ 0.6598 ┆ 1.0000  ┆ 0.2406     ┆ 0.7745        │
+└──────────────────┴────────┴──────────────────────┴────────┴─────────┴────────────┴───────────────┘
+shape: (4, 3)
+┌─────────────┬───────────┬───────────────┐
+│ status      ┆ diagnoses ┆ n_train_cases │
+│ ---         ┆ ---       ┆ ---           │
+│ str         ┆ u32       ┆ i64           │
+╞═════════════╪═══════════╪═══════════════╡
+│ simple      ┆ 12        ┆ 13590         │
+│ no_ne       ┆ 17        ┆ 728210        │
+│ full        ┆ 62        ┆ 735010        │
+│ persistence ┆ 3         ┆ 0             │
+└─────────────┴───────────┴───────────────┘
+median over fitted diagnoses: exp(ar) 0.230, exp(ne) 0.047, endemic share 0.902
+wrote results_local\nvsc_hhh4\results.csv, results_local\nvsc_hhh4\fits.csv

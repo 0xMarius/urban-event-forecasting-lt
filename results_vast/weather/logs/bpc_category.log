@@ -1,0 +1,116 @@
+Granularity: category (label_col=aukstesnis_ivykio_tipas, min_total=10)
+load_panel: category totals
+ shape: (15, 2)
+┌─────────────────────────────────┬────────┐
+│ category                        ┆ total  │
+│ ---                             ┆ ---    │
+│ str                             ┆ i64    │
+╞═════════════════════════════════╪════════╡
+│ Policijos įvykiai               ┆ 836410 │
+│ BPC-GMP                         ┆ 817478 │
+│ GMP įvykiai                     ┆ 193878 │
+│ PGT įvykiai                     ┆ 49106  │
+│ Konsultacija                    ┆ 28338  │
+│ …                               ┆ …      │
+│ BPC-PGT                         ┆ 1298   │
+│ Testavimo pratybos              ┆ 58     │
+│ Pagalba 112                     ┆ 35     │
+│ POLICIJOS pareigūnų korupcija … ┆ 10     │
+│ 116000                          ┆ 1      │
+└─────────────────────────────────┴────────┘
+load_panel: keeping 14 categories (>= 10 events): ['Aplinkosauga', 'BPC TRUKDANTIS', 'BPC-GMP', 'BPC-PGT', 'GMP įvykiai', 'Konsultacija', 'LAKD', 'PGT įvykiai', 'POLICIJOS pareigūnų korupcija *', 'Pagalba 112', 'Policijos įvykiai', 'SPEC tarnybos', 'Testavimo pratybos', 'eCall']
+load_panel: dropping 2 month(s) with a reporting outage (< 10% of typical total events): [24273, 24274]
+load_panel: 62 municipalities x 14 categories x 20 months = 17360 rows, 1966876 total events
+load_station_weather: 52 stations, 163 months (24160 - 24322)
+municipality_to_station: 50 direct name matches, 10 hand-assigned overrides, 2 non-location label(s) -> national average
+
+=== Correlation analysis: event-category counts vs. national weather ===
+(BPC's panel only spans ~17 months - treat these as exploratory, not reliable estimates.)
+shape: (15, 5)
+┌────────────────────┬───────────────────┬─────┬───────────┬──────────┐
+│ category           ┆ weather_var       ┆ lag ┆ corr      ┆ n_months │
+│ ---                ┆ ---               ┆ --- ┆ ---       ┆ ---      │
+│ str                ┆ str               ┆ i64 ┆ f64       ┆ i64      │
+╞════════════════════╪═══════════════════╪═════╪═══════════╪══════════╡
+│ Aplinkosauga       ┆ santyk_oro_dregme ┆ 1   ┆ -0.80489  ┆ 17       │
+│ Aplinkosauga       ┆ santyk_oro_dregme ┆ 0   ┆ -0.737432 ┆ 17       │
+│ Aplinkosauga       ┆ santyk_oro_dregme ┆ 2   ┆ -0.686679 ┆ 17       │
+│ Aplinkosauga       ┆ oro_temp          ┆ 0   ┆ 0.671376  ┆ 17       │
+│ BPC TRUKDANTIS     ┆ oro_temp          ┆ 3   ┆ -0.664753 ┆ 17       │
+│ …                  ┆ …                 ┆ …   ┆ …         ┆ …        │
+│ BPC TRUKDANTIS     ┆ santyk_oro_dregme ┆ 0   ┆ -0.524822 ┆ 17       │
+│ Testavimo pratybos ┆ santyk_oro_dregme ┆ 2   ┆ 0.506014  ┆ 17       │
+│ Policijos įvykiai  ┆ santyk_oro_dregme ┆ 0   ┆ -0.501267 ┆ 17       │
+│ LAKD               ┆ oro_temp          ┆ 0   ┆ -0.489725 ┆ 17       │
+│ Aplinkosauga       ┆ oro_temp          ┆ 1   ┆ 0.478905  ┆ 17       │
+└────────────────────┴───────────────────┴─────┴───────────┴──────────┘
+/workspace/tp_weather/bpc_weather_correlations_category.png
+time_split: train 5096 rows (< period 24280), test 1092 rows (>= period 24280)
+
+=== Forecast comparison: baseline vs. baseline + weather features ===
+  yesterday-persistence  mae=   15.44  rmse=    72.72  mape=  35.7%  rmsle=0.466
+
+-- baseline (8 continuous features) --
+  XGBoost                mae=   41.69  rmse=   239.77  mape=  33.3%  rmsle=0.461  skill(rmsle)=+0.011
+  epoch   50 | avg train MSE (log1p scale) = 0.4038
+  epoch  100 | avg train MSE (log1p scale) = 0.3331
+  epoch  150 | avg train MSE (log1p scale) = 0.2822
+  epoch  200 | avg train MSE (log1p scale) = 0.2647
+  Embedding MLP (NumPy)  mae=   42.88  rmse=   257.07  mape=  41.3%  rmsle=0.482  skill(rmsle)=-0.034
+  epoch   50 | avg train loss = 0.9577
+  epoch  100 | avg train loss = 0.7843
+  epoch  150 | avg train loss = 0.7255
+  epoch  200 | avg train loss = 0.6755
+  Regularized MLP (NumPy) mae=   95.89  rmse=   853.70  mape=  50.5%  rmsle=0.585  skill(rmsle)=-0.255
+Training TabNet...
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 6.5512  | validation_rmse: 3.30292 |  0:00:00s
+epoch 25 | loss: 0.44018 | validation_rmse: 1.00619 |  0:00:03s
+epoch 50 | loss: 0.33122 | validation_rmse: 0.48566 |  0:00:05s
+epoch 75 | loss: 0.29996 | validation_rmse: 0.89437 |  0:00:08s
+epoch 100| loss: 0.34604 | validation_rmse: 0.83374 |  0:00:11s
+
+Early stopping occurred at epoch 100 with best_epoch = 70 and best_validation_rmse = 0.45904
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+  TabNet                 mae=  105.80  rmse=  1534.23  mape=  39.2%  rmsle=0.487  skill(rmsle)=-0.044
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=3.80357, validation rmse=1.42845
+FT-Transformer epoch 25: loss=0.30408, validation rmse=0.47591
+FT-Transformer epoch 50: loss=0.15204, validation rmse=0.42630
+FT-Transformer epoch 75: loss=0.11382, validation rmse=0.42235
+FT-Transformer: restored epoch 54 (rmse=0.38134)
+  FT-Transformer         mae=   52.49  rmse=   497.07  mape=  32.1%  rmsle=0.404  skill(rmsle)=+0.132
+
+-- + weather (14 continuous features) --
+  XGBoost                mae=   51.79  rmse=   278.81  mape=  38.4%  rmsle=0.555  skill(rmsle)=-0.192
+  epoch   50 | avg train MSE (log1p scale) = 0.4441
+  epoch  100 | avg train MSE (log1p scale) = 0.3622
+  epoch  150 | avg train MSE (log1p scale) = 0.3314
+  epoch  200 | avg train MSE (log1p scale) = 0.3096
+  Embedding MLP (NumPy)  mae=   45.01  rmse=   166.71  mape=  59.7%  rmsle=0.596  skill(rmsle)=-0.279
+  epoch   50 | avg train loss = 1.0534
+  epoch  100 | avg train loss = 0.8654
+  epoch  150 | avg train loss = 0.7415
+  epoch  200 | avg train loss = 0.7165
+  Regularized MLP (NumPy) mae=   88.94  rmse=   733.01  mape=  66.3%  rmsle=0.686  skill(rmsle)=-0.472
+Training TabNet...
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 14.82621| validation_rmse: 3.15476 |  0:00:00s
+epoch 25 | loss: 0.74208 | validation_rmse: 0.72326 |  0:00:02s
+epoch 50 | loss: 0.43557 | validation_rmse: 1.40601 |  0:00:05s
+
+Early stopping occurred at epoch 56 with best_epoch = 26 and best_validation_rmse = 0.69383
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+  TabNet                 mae=   97.51  rmse=   546.96  mape=  73.7%  rmsle=0.753  skill(rmsle)=-0.616
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=3.86724, validation rmse=1.46718
+FT-Transformer epoch 25: loss=0.25547, validation rmse=0.46567
+FT-Transformer epoch 50: loss=0.14095, validation rmse=0.38539
+FT-Transformer epoch 75: loss=0.10301, validation rmse=0.41786
+FT-Transformer: restored epoch 53 (rmse=0.37614)
+  FT-Transformer         mae=   43.25  rmse=   417.77  mape=  32.9%  rmsle=0.416  skill(rmsle)=+0.107
+/workspace/tp_weather/bpc_weather_model_comparison_category.png

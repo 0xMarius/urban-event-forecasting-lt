@@ -1,0 +1,99 @@
+Granularity: part (min_total=500)
+load_panel: 446 distinct part labels, keeping 87 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 87 labels x 84 months = 7308 rows, 7749531 total citations
+load_station_weather: 52 stations, 163 months (24160 - 24322)
+
+=== Correlation analysis: article citation counts vs. national weather ===
+shape: (15, 5)
+┌───────────────┬───────────────────┬─────┬───────────┬──────────┐
+│ label         ┆ weather_var       ┆ lag ┆ corr      ┆ n_months │
+│ ---           ┆ ---               ┆ --- ┆ ---       ┆ ---      │
+│ str           ┆ str               ┆ i64 ┆ f64       ┆ i64      │
+╞═══════════════╪═══════════════════╪═════╪═══════════╪══════════╡
+│ 428 str. 8 d. ┆ oro_temp          ┆ 0   ┆ 0.886113  ┆ 72       │
+│ 428 str. 8 d. ┆ santyk_oro_dregme ┆ 1   ┆ -0.815167 ┆ 72       │
+│ 428 str. 8 d. ┆ santyk_oro_dregme ┆ 2   ┆ -0.768848 ┆ 72       │
+│ 428 str. 7 d. ┆ oro_temp          ┆ 0   ┆ 0.761402  ┆ 72       │
+│ 428 str. 3 d. ┆ oro_temp          ┆ 1   ┆ 0.744008  ┆ 72       │
+│ …             ┆ …                 ┆ …   ┆ …         ┆ …        │
+│ 422 str. 2 d. ┆ oro_temp          ┆ 0   ┆ 0.636377  ┆ 72       │
+│ 428 str. 8 d. ┆ santyk_oro_dregme ┆ 0   ┆ -0.633804 ┆ 72       │
+│ 428 str. 3 d. ┆ santyk_oro_dregme ┆ 2   ┆ -0.633407 ┆ 72       │
+│ 428 str. 3 d. ┆ santyk_oro_dregme ┆ 3   ┆ -0.613042 ┆ 72       │
+│ 432 str. 1 d. ┆ oro_temp          ┆ 0   ┆ 0.593343  ┆ 72       │
+└───────────────┴───────────────────┴─────┴───────────┴──────────┘
+/workspace/tp_weather/ket_weather_correlations_part.png
+time_split: train 5046 rows (< period 24275), test 1218 rows (>= period 24275)
+
+=== Forecast comparison: baseline vs. baseline + weather features ===
+  last-month-persistence   mae=   612.16  rmse=   3069.02  mape=  64.7%  rmsle=0.594
+
+-- baseline (10 continuous features) --
+  XGBoost                  mae=   631.60  rmse=   2899.39  mape=  67.5%  rmsle=0.591  skill(rmsle)=+0.004
+  epoch   50 | avg train MSE (log1p scale) = 0.4308
+  epoch  100 | avg train MSE (log1p scale) = 0.3527
+  epoch  150 | avg train MSE (log1p scale) = 0.3120
+  epoch  200 | avg train MSE (log1p scale) = 0.2850
+  Embedding MLP (NumPy)    mae=  5062.72  rmse=  35717.13  mape= 228.0%  rmsle=1.155  skill(rmsle)=-0.946
+  epoch   50 | avg train loss = 0.9861
+  epoch  100 | avg train loss = 0.8084
+  epoch  150 | avg train loss = 0.7024
+  epoch  200 | avg train loss = 0.6603
+  Regularized MLP (NumPy)  mae=  1460.87  rmse=  11477.35  mape= 243.0%  rmsle=1.217  skill(rmsle)=-1.050
+Training TabNet...
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 17.8543 | validation_rmse: 4.07131 |  0:00:00s
+epoch 25 | loss: 0.66853 | validation_rmse: 1.16308 |  0:00:03s
+epoch 50 | loss: 0.38119 | validation_rmse: 1.06693 |  0:00:05s
+epoch 75 | loss: 0.30105 | validation_rmse: 1.00378 |  0:00:08s
+epoch 100| loss: 0.29589 | validation_rmse: 1.0017  |  0:00:11s
+
+Early stopping occurred at epoch 111 with best_epoch = 81 and best_validation_rmse = 0.89509
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+  TabNet                   mae=574935.92  rmse=15227117.95  mape=1583.6%  rmsle=1.287  skill(rmsle)=-1.168
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=7.92605, validation rmse=2.47426
+FT-Transformer epoch 25: loss=0.37172, validation rmse=1.03496
+FT-Transformer epoch 50: loss=0.18780, validation rmse=0.88100
+FT-Transformer epoch 75: loss=0.13346, validation rmse=0.82095
+FT-Transformer epoch 100: loss=0.10316, validation rmse=0.84535
+FT-Transformer: restored epoch 88 (rmse=0.81871)
+  FT-Transformer           mae=   720.33  rmse=   3900.29  mape= 347.1%  rmsle=1.186  skill(rmsle)=-0.999
+
+-- + weather (16 continuous features) --
+  XGBoost                  mae=   659.68  rmse=   3114.59  mape=  59.3%  rmsle=0.571  skill(rmsle)=+0.037
+  epoch   50 | avg train MSE (log1p scale) = 0.4108
+  epoch  100 | avg train MSE (log1p scale) = 0.3387
+  epoch  150 | avg train MSE (log1p scale) = 0.3110
+  epoch  200 | avg train MSE (log1p scale) = 0.2890
+  Embedding MLP (NumPy)    mae=  2424.65  rmse=  23518.73  mape= 239.7%  rmsle=1.156  skill(rmsle)=-0.947
+  epoch   50 | avg train loss = 1.0621
+  epoch  100 | avg train loss = 0.8624
+  epoch  150 | avg train loss = 0.7774
+  epoch  200 | avg train loss = 0.7190
+  Regularized MLP (NumPy)  mae=  1201.31  rmse=   9335.55  mape= 266.2%  rmsle=1.298  skill(rmsle)=-1.186
+Training TabNet...
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 30.60535| validation_rmse: 4.92598 |  0:00:00s
+epoch 25 | loss: 1.09948 | validation_rmse: 1.38249 |  0:00:02s
+epoch 50 | loss: 0.47647 | validation_rmse: 1.67633 |  0:00:05s
+epoch 75 | loss: 0.32556 | validation_rmse: 1.25645 |  0:00:07s
+epoch 100| loss: 0.28232 | validation_rmse: 1.48301 |  0:00:10s
+
+Early stopping occurred at epoch 115 with best_epoch = 85 and best_validation_rmse = 0.84404
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+  TabNet                   mae= 25011.42  rmse= 361123.43  mape= 136.3%  rmsle=0.853  skill(rmsle)=-0.438
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=8.98408, validation rmse=2.50773
+FT-Transformer epoch 25: loss=0.49723, validation rmse=1.07938
+FT-Transformer epoch 50: loss=0.19934, validation rmse=0.91234
+FT-Transformer epoch 75: loss=0.14993, validation rmse=0.91181
+FT-Transformer epoch 100: loss=0.10055, validation rmse=0.92909
+FT-Transformer: restored epoch 84 (rmse=0.85766)
+  FT-Transformer           mae=   756.35  rmse=   4120.00  mape= 295.7%  rmsle=1.214  skill(rmsle)=-1.044
+/workspace/tp_weather/ket_weather_model_comparison_part.png

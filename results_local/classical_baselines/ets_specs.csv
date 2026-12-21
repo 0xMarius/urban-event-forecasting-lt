@@ -1,0 +1,30 @@
+panel,status,n_series
+bpc_category,"ETS(A,N,N)",671
+bpc_category,constant,196
+bpc_category,"ETS(A,A,N)",1
+bpc_category,pooled alpha for constant series = 0.000,0
+bpc_leaf,constant,5132
+bpc_leaf,"ETS(A,N,N)",4020
+bpc_leaf,"ETS(A,A,N)",24
+bpc_leaf,pooled alpha for constant series = 0.000,0
+ket_article,"ETS(A,N,N)",19
+ket_article,"ETS(A,Ad,N)",6
+ket_article,"ETS(A,N,A)",3
+ket_article,"ETS(A,A,N)",2
+ket_article,"ETS(A,Ad,A)",1
+ket_article,pooled alpha for constant series = 0.633,0
+ket_part,"ETS(A,N,N)",53
+ket_part,"ETS(A,Ad,N)",12
+ket_part,"ETS(A,A,N)",10
+ket_part,"ETS(A,N,A)",9
+ket_part,"ETS(A,Ad,A)",2
+ket_part,"ETS(A,A,A)",1
+ket_part,pooled alpha for constant series = 0.523,0
+nvsc,"ETS(A,N,N)",2733
+nvsc,constant,2058
+nvsc,"ETS(A,A,N)",374
+nvsc,"ETS(A,Ad,N)",272
+nvsc,"ETS(A,N,A)",250
+nvsc,"ETS(A,A,A)",36
+nvsc,"ETS(A,Ad,A)",11
+nvsc,pooled alpha for constant series = 0.000,0

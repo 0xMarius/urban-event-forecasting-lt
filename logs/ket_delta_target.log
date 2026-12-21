@@ -1,0 +1,81 @@
+﻿
+=== KET article ===
+load_panel: 140 distinct article labels, keeping 31 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 31 labels x 84 months = 2604 rows, 7764550 total citations
+time_split: train 1798 rows (< period 24275), test 434 rows (>= period 24275)
+test rows outside their label's train range: 56 / 434
+  seed 0 XGBoost        level rmsle=0.5187 out-of-range=0.4289 [0.2s]
+  seed 0 XGBoost        delta rmsle=0.5253 out-of-range=0.4251 [0.1s]
+  seed 0 Embedding MLP  level rmsle=0.7222 out-of-range=1.0576 [0.3s]
+  seed 0 Embedding MLP  delta rmsle=0.5349 out-of-range=0.5293 [0.3s]
+  seed 1 XGBoost        level rmsle=0.5416 out-of-range=0.4318 [0.1s]
+  seed 1 XGBoost        delta rmsle=0.5119 out-of-range=0.4296 [0.1s]
+  seed 1 Embedding MLP  level rmsle=0.7208 out-of-range=0.9197 [0.3s]
+  seed 1 Embedding MLP  delta rmsle=0.6069 out-of-range=0.4252 [0.3s]
+  seed 2 XGBoost        level rmsle=0.5161 out-of-range=0.4237 [0.1s]
+  seed 2 XGBoost        delta rmsle=0.5068 out-of-range=0.4240 [0.1s]
+  seed 2 Embedding MLP  level rmsle=0.7993 out-of-range=1.0158 [0.3s]
+  seed 2 Embedding MLP  delta rmsle=0.5210 out-of-range=0.4747 [0.3s]
+  seed 3 XGBoost        level rmsle=0.5512 out-of-range=0.4325 [0.1s]
+  seed 3 XGBoost        delta rmsle=0.5111 out-of-range=0.4104 [0.1s]
+  seed 3 Embedding MLP  level rmsle=0.7879 out-of-range=1.0215 [0.3s]
+  seed 3 Embedding MLP  delta rmsle=0.5156 out-of-range=0.4881 [0.3s]
+  seed 4 XGBoost        level rmsle=0.5283 out-of-range=0.4337 [0.1s]
+  seed 4 XGBoost        delta rmsle=0.5307 out-of-range=0.4224 [0.1s]
+  seed 4 Embedding MLP  level rmsle=0.7955 out-of-range=0.8674 [0.3s]
+  seed 4 Embedding MLP  delta rmsle=0.5272 out-of-range=0.4457 [0.3s]
+
+=== KET part ===
+load_panel: 446 distinct part labels, keeping 87 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 87 labels x 84 months = 7308 rows, 7749531 total citations
+time_split: train 5046 rows (< period 24275), test 1218 rows (>= period 24275)
+test rows outside their label's train range: 231 / 1218
+  seed 0 XGBoost        level rmsle=0.6009 out-of-range=0.7670 [0.2s]
+  seed 0 XGBoost        delta rmsle=0.6253 out-of-range=0.7946 [0.2s]
+  seed 0 Embedding MLP  level rmsle=1.1550 out-of-range=1.6409 [0.8s]
+  seed 0 Embedding MLP  delta rmsle=0.6199 out-of-range=0.8162 [0.8s]
+  seed 1 XGBoost        level rmsle=0.5877 out-of-range=0.7577 [0.2s]
+  seed 1 XGBoost        delta rmsle=0.5992 out-of-range=0.7903 [0.2s]
+  seed 1 Embedding MLP  level rmsle=1.1315 out-of-range=1.5280 [0.8s]
+  seed 1 Embedding MLP  delta rmsle=0.6343 out-of-range=0.7944 [0.8s]
+  seed 2 XGBoost        level rmsle=0.5923 out-of-range=0.7599 [0.2s]
+  seed 2 XGBoost        delta rmsle=0.6182 out-of-range=0.7910 [0.2s]
+  seed 2 Embedding MLP  level rmsle=1.1094 out-of-range=1.5811 [0.8s]
+  seed 2 Embedding MLP  delta rmsle=0.6113 out-of-range=0.8119 [0.8s]
+  seed 3 XGBoost        level rmsle=0.5954 out-of-range=0.7883 [0.2s]
+  seed 3 XGBoost        delta rmsle=0.6220 out-of-range=0.8022 [0.2s]
+  seed 3 Embedding MLP  level rmsle=1.0612 out-of-range=1.3827 [0.8s]
+  seed 3 Embedding MLP  delta rmsle=0.6334 out-of-range=0.8090 [0.7s]
+  seed 4 XGBoost        level rmsle=0.5773 out-of-range=0.7651 [0.1s]
+  seed 4 XGBoost        delta rmsle=0.5967 out-of-range=0.7708 [0.2s]
+  seed 4 Embedding MLP  level rmsle=1.1110 out-of-range=1.4494 [0.7s]
+  seed 4 Embedding MLP  delta rmsle=0.6165 out-of-range=0.8090 [0.7s]
+shape: (10, 11)
+┌─────────────┬───────────────┬────────┬─────────┬────────────┬───────────────────────────┬─────────────────────┬─────────────────────────┬───────────┬────────────────┬────────┐
+│ granularity ┆ model         ┆ target ┆ n_seeds ┆ rmsle_mean ┆ skill_vs_persistence_mean ┆ rmsle_in_range_mean ┆ rmsle_out_of_range_mean ┆ rmsle_std ┆ n_out_of_range ┆ n_test │
+│ ---         ┆ ---           ┆ ---    ┆ ---     ┆ ---        ┆ ---                       ┆ ---                 ┆ ---                     ┆ ---       ┆ ---            ┆ ---    │
+│ str         ┆ str           ┆ str    ┆ u32     ┆ f64        ┆ f64                       ┆ f64                 ┆ f64                     ┆ f64       ┆ i64            ┆ i64    │
+╞═════════════╪═══════════════╪════════╪═════════╪════════════╪═══════════════════════════╪═════════════════════╪═════════════════════════╪═══════════╪════════════════╪════════╡
+│ article     ┆ Embedding MLP ┆ delta  ┆ 5       ┆ 0.5411     ┆ -0.1159                   ┆ 0.5501              ┆ 0.4726                  ┆ 0.0375    ┆ 56             ┆ 434    │
+│ article     ┆ Embedding MLP ┆ level  ┆ 5       ┆ 0.7651     ┆ -0.5779                   ┆ 0.7276              ┆ 0.9764                  ┆ 0.0401    ┆ 56             ┆ 434    │
+│ article     ┆ XGBoost       ┆ delta  ┆ 5       ┆ 0.5171     ┆ -0.0665                   ┆ 0.5297              ┆ 0.4223                  ┆ 0.0103    ┆ 56             ┆ 434    │
+│ article     ┆ XGBoost       ┆ level  ┆ 5       ┆ 0.5312     ┆ -0.0954                   ┆ 0.5445              ┆ 0.4301                  ┆ 0.0150    ┆ 56             ┆ 434    │
+│ article     ┆ persistence   ┆ -      ┆ 1       ┆ 0.4849     ┆ 0.0000                    ┆ 0.4900              ┆ 0.4490                  ┆ 0.0000    ┆ 56             ┆ 434    │
+│ part        ┆ Embedding MLP ┆ delta  ┆ 5       ┆ 0.6231     ┆ -0.0497                   ┆ 0.5711              ┆ 0.8081                  ┆ 0.0103    ┆ 231            ┆ 1218   │
+│ part        ┆ Embedding MLP ┆ level  ┆ 5       ┆ 1.1136     ┆ -0.8761                   ┆ 0.9955              ┆ 1.5164                  ┆ 0.0347    ┆ 231            ┆ 1218   │
+│ part        ┆ XGBoost       ┆ delta  ┆ 5       ┆ 0.6123     ┆ -0.0315                   ┆ 0.5627              ┆ 0.7898                  ┆ 0.0133    ┆ 231            ┆ 1218   │
+│ part        ┆ XGBoost       ┆ level  ┆ 5       ┆ 0.5907     ┆ 0.0048                    ┆ 0.5410              ┆ 0.7676                  ┆ 0.0089    ┆ 231            ┆ 1218   │
+│ part        ┆ persistence   ┆ -      ┆ 1       ┆ 0.5936     ┆ 0.0000                    ┆ 0.5433              ┆ 0.7725                  ┆ 0.0000    ┆ 231            ┆ 1218   │
+└─────────────┴───────────────┴────────┴─────────┴────────────┴───────────────────────────┴─────────────────────┴─────────────────────────┴───────────┴────────────────┴────────┘
+wrote results_local\ket_delta\summary.csv
+
+level target vs results_local/seeds/seed_summary.csv (same seeds should match):
+  article  Embedding MLP  here 0.7651 (n=5)  seed_summary 0.7651 (n=5)
+  article  XGBoost        here 0.5312 (n=5)  seed_summary 0.5312 (n=5)
+  article  persistence    here 0.4849 (n=1)  seed_summary 0.4849 (n=5)
+  part     Embedding MLP  here 1.1136 (n=5)  seed_summary 1.1136 (n=5)
+  part     XGBoost        here 0.5907 (n=5)  seed_summary 0.5907 (n=5)
+  part     persistence    here 0.5936 (n=1)  seed_summary 0.5936 (n=5)
+wrote results_local\ket_delta\ket_delta_target.png

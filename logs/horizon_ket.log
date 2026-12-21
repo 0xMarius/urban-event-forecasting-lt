@@ -1,0 +1,226 @@
+[ket h=1] training only missing models: ['TabNet', 'FT-Transformer']
+
+KET forecast (article, horizon 1)
+load_panel: 140 distinct article labels, keeping 31 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 31 labels x 84 months = 2604 rows, 7764550 total citations
+time_split: train 1798 rows (< period 24275), test 434 rows (>= period 24275)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 26.33267| validation_rmse: 4.62272 |  0:00:00s
+epoch 25 | loss: 1.67073 | validation_rmse: 1.7308  |  0:00:03s
+epoch 50 | loss: 0.40516 | validation_rmse: 0.8724  |  0:00:06s
+epoch 75 | loss: 0.29862 | validation_rmse: 0.76351 |  0:00:08s
+epoch 100| loss: 0.25764 | validation_rmse: 0.75949 |  0:00:11s
+epoch 125| loss: 0.27983 | validation_rmse: 0.71779 |  0:00:14s
+
+Early stopping occurred at epoch 143 with best_epoch = 113 and best_validation_rmse = 0.6789
+training FT-Transformer...
+FT-Transformer epoch 1: loss=16.61269, validation rmse=3.27327
+FT-Transformer epoch 25: loss=2.19061, validation rmse=1.85645
+FT-Transformer epoch 50: loss=0.84488, validation rmse=1.37366
+FT-Transformer epoch 75: loss=0.34910, validation rmse=0.98973
+FT-Transformer epoch 100: loss=0.18766, validation rmse=0.81429
+FT-Transformer epoch 125: loss=0.13173, validation rmse=0.81912
+FT-Transformer: restored epoch 108 (rmse=0.72823)
+
+KET forecast (part, horizon 1)
+load_panel: 446 distinct part labels, keeping 87 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 87 labels x 84 months = 7308 rows, 7749531 total citations
+time_split: train 5046 rows (< period 24275), test 1218 rows (>= period 24275)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 17.8543 | validation_rmse: 4.07109 |  0:00:00s
+epoch 25 | loss: 0.58702 | validation_rmse: 1.26801 |  0:00:07s
+epoch 50 | loss: 0.3765  | validation_rmse: 0.93085 |  0:00:13s
+
+Early stopping occurred at epoch 64 with best_epoch = 34 and best_validation_rmse = 0.87472
+training FT-Transformer...
+FT-Transformer epoch 1: loss=7.93282, validation rmse=2.48020
+FT-Transformer epoch 25: loss=0.38458, validation rmse=1.05760
+FT-Transformer epoch 50: loss=0.19063, validation rmse=0.90096
+FT-Transformer epoch 75: loss=0.13740, validation rmse=0.85036
+FT-Transformer epoch 100: loss=0.10654, validation rmse=0.86048
+FT-Transformer: restored epoch 82 (rmse=0.81490)
+[ket h=1] saved results_local\horizon\ket_h1.json
+[ket h=3] training only missing models: ['TabNet', 'FT-Transformer']
+
+KET forecast (article, horizon 3)
+load_panel: 140 distinct article labels, keeping 31 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 31 labels x 84 months = 2604 rows, 7764550 total citations
+time_split: train 1736 rows (< period 24275), test 434 rows (>= period 24275)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 26.38491| validation_rmse: 5.31369 |  0:00:00s
+epoch 25 | loss: 1.71418 | validation_rmse: 1.70681 |  0:00:02s
+epoch 50 | loss: 0.46755 | validation_rmse: 1.08754 |  0:00:05s
+epoch 75 | loss: 0.35473 | validation_rmse: 1.03019 |  0:00:07s
+epoch 100| loss: 0.30621 | validation_rmse: 0.98025 |  0:00:10s
+epoch 125| loss: 0.29749 | validation_rmse: 0.91159 |  0:00:12s
+epoch 150| loss: 0.2685  | validation_rmse: 0.9131  |  0:00:15s
+
+Early stopping occurred at epoch 150 with best_epoch = 120 and best_validation_rmse = 0.89405
+training FT-Transformer...
+FT-Transformer epoch 1: loss=16.70914, validation rmse=3.26530
+FT-Transformer epoch 25: loss=2.23773, validation rmse=1.88027
+FT-Transformer epoch 50: loss=0.92175, validation rmse=1.36591
+FT-Transformer epoch 75: loss=0.37744, validation rmse=1.07729
+FT-Transformer epoch 100: loss=0.19880, validation rmse=0.95743
+FT-Transformer epoch 125: loss=0.12445, validation rmse=0.91770
+FT-Transformer epoch 150: loss=0.10650, validation rmse=0.92091
+FT-Transformer: restored epoch 121 (rmse=0.87189)
+
+KET forecast (part, horizon 3)
+load_panel: 446 distinct part labels, keeping 87 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 87 labels x 84 months = 7308 rows, 7749531 total citations
+time_split: train 4872 rows (< period 24275), test 1218 rows (>= period 24275)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 17.90867| validation_rmse: 4.16228 |  0:00:00s
+epoch 25 | loss: 0.89956 | validation_rmse: 1.15687 |  0:00:06s
+epoch 50 | loss: 0.58436 | validation_rmse: 1.11512 |  0:00:13s
+
+Early stopping occurred at epoch 60 with best_epoch = 30 and best_validation_rmse = 1.06804
+training FT-Transformer...
+FT-Transformer epoch 1: loss=7.97112, validation rmse=2.51158
+FT-Transformer epoch 25: loss=0.38849, validation rmse=1.20114
+FT-Transformer epoch 50: loss=0.18553, validation rmse=1.08849
+FT-Transformer epoch 75: loss=0.12966, validation rmse=1.05968
+FT-Transformer: restored epoch 57 (rmse=1.01971)
+[ket h=3] saved results_local\horizon\ket_h3.json
+[ket h=6] training only missing models: ['TabNet', 'FT-Transformer']
+
+KET forecast (article, horizon 6)
+load_panel: 140 distinct article labels, keeping 31 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 31 labels x 84 months = 2604 rows, 7764550 total citations
+time_split: train 1643 rows (< period 24275), test 434 rows (>= period 24275)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 26.38458| validation_rmse: 4.73703 |  0:00:00s
+epoch 25 | loss: 1.60096 | validation_rmse: 1.4676  |  0:00:02s
+epoch 50 | loss: 0.53741 | validation_rmse: 1.38103 |  0:00:05s
+epoch 75 | loss: 0.37554 | validation_rmse: 1.00397 |  0:00:07s
+epoch 100| loss: 0.31832 | validation_rmse: 0.99361 |  0:00:10s
+epoch 125| loss: 0.3392  | validation_rmse: 0.95392 |  0:00:12s
+epoch 150| loss: 0.2826  | validation_rmse: 0.94842 |  0:00:15s
+epoch 175| loss: 0.2567  | validation_rmse: 0.89231 |  0:00:17s
+epoch 200| loss: 0.26068 | validation_rmse: 0.89161 |  0:00:19s
+epoch 225| loss: 0.25242 | validation_rmse: 0.85166 |  0:00:22s
+epoch 250| loss: 0.22794 | validation_rmse: 0.86713 |  0:00:24s
+
+Early stopping occurred at epoch 257 with best_epoch = 227 and best_validation_rmse = 0.84308
+training FT-Transformer...
+FT-Transformer epoch 1: loss=17.11461, validation rmse=3.37516
+FT-Transformer epoch 25: loss=2.49927, validation rmse=1.97762
+FT-Transformer epoch 50: loss=1.07100, validation rmse=1.46954
+FT-Transformer epoch 75: loss=0.51351, validation rmse=1.15012
+FT-Transformer epoch 100: loss=0.23351, validation rmse=0.97220
+FT-Transformer epoch 125: loss=0.14921, validation rmse=0.82420
+FT-Transformer epoch 150: loss=0.10766, validation rmse=0.80425
+FT-Transformer epoch 175: loss=0.09555, validation rmse=0.81061
+FT-Transformer epoch 200: loss=0.07244, validation rmse=0.81343
+FT-Transformer: restored epoch 170 (rmse=0.76827)
+
+KET forecast (part, horizon 6)
+load_panel: 446 distinct part labels, keeping 87 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 87 labels x 84 months = 7308 rows, 7749531 total citations
+time_split: train 4611 rows (< period 24275), test 1218 rows (>= period 24275)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 18.3025 | validation_rmse: 4.34963 |  0:00:00s
+epoch 25 | loss: 0.96643 | validation_rmse: 1.22739 |  0:00:06s
+epoch 50 | loss: 0.69437 | validation_rmse: 1.32772 |  0:00:12s
+
+Early stopping occurred at epoch 56 with best_epoch = 26 and best_validation_rmse = 1.08274
+training FT-Transformer...
+FT-Transformer epoch 1: loss=8.03156, validation rmse=2.51747
+FT-Transformer epoch 25: loss=0.40754, validation rmse=1.17650
+FT-Transformer epoch 50: loss=0.17931, validation rmse=1.07035
+FT-Transformer epoch 75: loss=0.13060, validation rmse=1.02861
+FT-Transformer epoch 100: loss=0.10542, validation rmse=1.01724
+FT-Transformer epoch 125: loss=0.07395, validation rmse=1.00669
+FT-Transformer epoch 150: loss=0.05607, validation rmse=1.02460
+FT-Transformer epoch 175: loss=0.04692, validation rmse=1.01470
+FT-Transformer: restored epoch 154 (rmse=0.99631)
+[ket h=6] saved results_local\horizon\ket_h6.json
+[ket h=12] training only missing models: ['TabNet', 'FT-Transformer']
+
+KET forecast (article, horizon 12)
+load_panel: 140 distinct article labels, keeping 31 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 31 labels x 84 months = 2604 rows, 7764550 total citations
+time_split: train 1457 rows (< period 24275), test 434 rows (>= period 24275)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 26.26982| validation_rmse: 5.12403 |  0:00:00s
+epoch 25 | loss: 1.36597 | validation_rmse: 1.43545 |  0:00:02s
+epoch 50 | loss: 0.49663 | validation_rmse: 1.08787 |  0:00:04s
+
+Early stopping occurred at epoch 68 with best_epoch = 38 and best_validation_rmse = 1.00669
+training FT-Transformer...
+FT-Transformer epoch 1: loss=18.17574, validation rmse=3.41498
+FT-Transformer epoch 25: loss=2.59223, validation rmse=2.00600
+FT-Transformer epoch 50: loss=1.15281, validation rmse=1.49337
+FT-Transformer epoch 75: loss=0.51678, validation rmse=1.09101
+FT-Transformer epoch 100: loss=0.30610, validation rmse=0.90295
+FT-Transformer epoch 125: loss=0.15168, validation rmse=0.73263
+FT-Transformer epoch 150: loss=0.12081, validation rmse=0.70031
+FT-Transformer epoch 175: loss=0.09986, validation rmse=0.62466
+FT-Transformer epoch 200: loss=0.09860, validation rmse=0.67470
+FT-Transformer epoch 225: loss=0.07046, validation rmse=0.66739
+FT-Transformer: restored epoch 216 (rmse=0.58390)
+
+KET forecast (part, horizon 12)
+load_panel: 446 distinct part labels, keeping 87 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 87 labels x 84 months = 7308 rows, 7749531 total citations
+time_split: train 4089 rows (< period 24275), test 1218 rows (>= period 24275)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 18.9559 | validation_rmse: 4.33136 |  0:00:00s
+epoch 25 | loss: 1.3087  | validation_rmse: 1.58977 |  0:00:05s
+epoch 50 | loss: 0.80068 | validation_rmse: 1.37944 |  0:00:10s
+epoch 75 | loss: 0.6025  | validation_rmse: 1.22866 |  0:00:15s
+epoch 100| loss: 0.52012 | validation_rmse: 1.17444 |  0:00:20s
+epoch 125| loss: 0.37962 | validation_rmse: 2.58544 |  0:00:25s
+
+Early stopping occurred at epoch 148 with best_epoch = 118 and best_validation_rmse = 1.11634
+training FT-Transformer...
+FT-Transformer epoch 1: loss=8.55462, validation rmse=2.57184
+FT-Transformer epoch 25: loss=0.45097, validation rmse=1.28847
+FT-Transformer epoch 50: loss=0.19104, validation rmse=1.11265
+FT-Transformer epoch 75: loss=0.13198, validation rmse=1.08888
+FT-Transformer epoch 100: loss=0.09913, validation rmse=1.05806
+FT-Transformer: restored epoch 87 (rmse=1.05755)
+[ket h=12] saved results_local\horizon\ket_h12.json
+C:\Users\Marius\university\term_paper\results_local\horizon\ket_horizon.png
+results_local\horizon\horizon_results.csv

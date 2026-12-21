@@ -1,0 +1,41 @@
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cpu
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+epoch 0  | loss: 0.21718 | validation_rmse: 0.41836 |  0:00:21s
+epoch 25 | loss: 0.14384 | validation_rmse: 0.79278 |  0:09:15s
+
+Early stopping occurred at epoch 36 with best_epoch = 6 and best_validation_rmse = 0.41124
+[seed=42] fit took 809s
+Predicting on train rows (raw log-space)...
+saved C:\Users\Marius\university\term_paper\cache\nvsc_tabnet_diag.npz
+
+=== log-space prediction quantiles (seed=42) ===
+  log1p(max train count) = 7.923 (max train count = 2759)
+  train (all fit+val rows)           min=     0.067 p50=   0.195 p99=    1.686 p99.9=    3.822 max=    35.045
+  train fit rows only                min=     0.067 p50=   0.195 p99=    1.714 p99.9=    3.894 max=    35.045
+  validation tail rows               min=     0.067 p50=   0.195 p99=    1.321 p99.9=    3.318 max=    12.431
+  test                               min=     0.067 p50=   0.195 p99=    1.484 p99.9=    3.055 max=    30.095
+
+test rows with log pred > log1p(max train count)+1 = 8.923: 26 / 212158
+
+extremes by diagnosis (top 10):
+Traceback (most recent call last):
+  File "C:\Users\Marius\university\term_paper\scripts_tmp\diag_nvsc_tabnet.py", line 226, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Marius\university\term_paper\scripts_tmp\diag_nvsc_tabnet.py", line 163, in main
+    print(over.group_by("diagnosis").agg(
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pl.len().alias("n"), pl.col("raw_log_pred").max().alias("max_logpred")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).sort("n", descending=True).head(10))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Marius\AppData\Local\Python\pythoncore-3.14-64\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 15-69: character maps to <undefined>

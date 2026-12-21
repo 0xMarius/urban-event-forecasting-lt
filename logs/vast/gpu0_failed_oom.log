@@ -1,0 +1,122 @@
+===== nvsc horizons 12:38:44
+[nvsc h=1]
+results_local/horizon/nvsc_h1.json: training only missing models: ['TabM', 'MLP-PLR', 'TabPFN']
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabM...
+TabM epoch 1: loss=0.15125, validation rmse=0.32397
+TabM epoch 25: loss=0.11678, validation rmse=0.34077
+TabM: restored epoch 1 (rmse=0.32397)
+training MLP-PLR...
+MLP-PLR epoch 1: loss=0.14984, validation rmse=0.32805
+MLP-PLR epoch 25: loss=0.13213, validation rmse=0.33775
+MLP-PLR: restored epoch 1 (rmse=0.32805)
+training TabPFN...
+TabPFN v2.5 context: 45872 of 860100 rows, 8 of 150 periods
+[W1220 12:46:01.572279608 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4244635648 bytes (free: 4089184256, total: 25250627584).
+[W1220 12:46:12.674384701 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4244635648 bytes (free: 1853620224, total: 25250627584).
+[W1220 12:46:13.776709025 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4244635648 bytes (free: 3434872832, total: 25250627584).
+[W1220 12:46:13.776858999 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4244635648 bytes (free: 3434872832, total: 25250627584).
+Traceback (most recent call last):
+  File "/workspace/term_paper/horizon_experiment.py", line 281, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/term_paper/horizon_experiment.py", line 266, in main
+    run_dataset(key, hs, run, models)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/horizon_experiment.py", line 84, in run_dataset
+    _merge_missing(result_path(key, h), run, models, horizon=h)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/horizon_experiment.py", line 162, in _merge_missing
+    results = run(horizon, to_train)
+  File "/workspace/term_paper/horizon_experiment.py", line 68, in <lambda>
+    lambda h, m: {"diagnosis-count": run_nvsc(horizon=h, models=m)},
+                                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/main.py", line 242, in run_nvsc
+    preds = _fit_selected({
+        "XGBoost": lambda: nvsc_fit_xgboost(train, test),
+    ...<9 lines>...
+        "TabPFN-4": lambda: nvsc_fit_tabpfn(train, test, muni_ids, diag_ids, version="v4"),
+    }, models)
+  File "/workspace/term_paper/main.py", line 132, in _fit_selected
+    preds[name] = fitters[name]()[0]
+                  ~~~~~~~~~~~~~^^
+  File "/workspace/term_paper/main.py", line 251, in <lambda>
+    "TabPFN": lambda: nvsc_fit_tabpfn(train, test, muni_ids, diag_ids),
+                      ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/src/nvsc_forecast.py", line 540, in fit_tabpfn
+    prediction, model = train_tabpfn(
+                        ~~~~~~~~~~~~^
+        x_train, y_train, x_test, cat_idxs, task="regression", train_times=train["period"].to_numpy(), version=version,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/term_paper/src/tabpfn_model.py", line 180, in train_tabpfn
+    return np.asarray(model.predict(x_test), dtype=np.float64), model
+                      ~~~~~~~~~~~~~^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.14.11-linux-x86_64-gnu/lib/python3.14/contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/tabpfn/regressor.py", line 2057, in predict
+    self._aggregate_cleaned_logits(X),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/tabpfn/regressor.py", line 2408, in _aggregate_cleaned_logits
+    with handle_oom_errors(
+         ~~~~~~~~~~~~~~~~~^
+        self.devices_,
+        ^^^^^^^^^^^^^^
+    ...<2 lines>...
+        n_train_samples=getattr(self, "n_train_samples_", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "/root/.local/share/uv/python/cpython-3.14.11-linux-x86_64-gnu/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/tabpfn/errors.py", line 207, in handle_oom_errors
+    raise TabPFNCUDAOutOfMemoryError(
+    ...<5 lines>...
+    ) from None
+tabpfn.errors.TabPFNCUDAOutOfMemoryError: CUDA out of memory with 212,158 test samples.
+
+This is issue is usually caused by one of the following two reasons:
+
+1) Large test set — split into batches:
+
+    predictions = []
+    for i in range(0, len(X_test), 100):
+        pred = model.predict(X_test[i:i + 100])
+        predictions.append(pred)
+    predictions = np.vstack(predictions)
+
+   Only with fit_mode='fit_with_cache', test rows are chunked
+   automatically — lower the TABPFN_MAX_BATCHED_TEST_ROWS
+   environment variable (currently 32768) to
+   reduce peak memory without changing your code.
+
+   The regressor also decodes at most
+   TABPFN_MAX_REGRESSOR_PREDICT_ROWS test rows at once (currently 65536); lower it too.
+
+2) Large training set — batching won't help.
+   Subsample your training data; see https://docs.priorlabs.ai
+   for further guidance.
+
+Your sizes: 45,872 train / 212,158 test samples, 9 features.
+Not sure which? If model.predict(X_test[:1]) also fails, it's (2).
+
+Original error: CUDA out of memory. Tried to allocate 3.95 GiB. GPU 0 has a total capacity of 23.52 GiB of which 3.20 GiB is free. Including non-PyTorch memory, this process has 20.30 GiB memory in use. Of the allocated memory 17.84 GiB is allocated by PyTorch, and 2.00 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED nvsc horizons
+===== nvsc seeds 12:46:14
+[nvsc seed offset 0]
+results_local/seeds/nvsc_s0.json: training only missing models: ['TabM', 'MLP-PLR', 'TabPFN']
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabM...
+TabM epoch 1: loss=0.15125, validation rmse=0.32397

@@ -1,0 +1,90 @@
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+load_station_weather: 52 stations, 163 months (24160 - 24322)
+municipality_to_station: 50 direct name matches, 10 hand-assigned overrides, 1 non-location label(s) -> national average
+
+=== Correlation analysis: diagnosis case counts vs. national weather ===
+shape: (15, 5)
+┌─────────────────────────────────┬───────────────────┬─────┬───────────┬──────────┐
+│ diagnosis                       ┆ weather_var       ┆ lag ┆ corr      ┆ n_months │
+│ ---                             ┆ ---               ┆ --- ┆ ---       ┆ ---      │
+│ str                             ┆ str               ┆ i64 ┆ f64       ┆ i64      │
+╞═════════════════════════════════╪═══════════════════╪═════╪═══════════╪══════════╡
+│ Erkių platinamas virusinis enc… ┆ oro_temp          ┆ 1   ┆ 0.737704  ┆ 159      │
+│ Laimo (Lyme) liga               ┆ oro_temp          ┆ 1   ┆ 0.732796  ┆ 159      │
+│ Centrinės Europos erkių platin… ┆ oro_temp          ┆ 1   ┆ 0.691223  ┆ 159      │
+│ Centrinės Europos erkių platin… ┆ santyk_oro_dregme ┆ 3   ┆ -0.671348 ┆ 157      │
+│ Laimo (Lyme) liga               ┆ oro_temp          ┆ 2   ┆ 0.66757   ┆ 158      │
+│ …                               ┆ …                 ┆ …   ┆ …         ┆ …        │
+│ Centrinės Europos erkių platin… ┆ santyk_oro_dregme ┆ 2   ┆ -0.613658 ┆ 158      │
+│ Centrinės Europos erkių platin… ┆ oro_temp          ┆ 2   ┆ 0.607428  ┆ 158      │
+│ Laimo (Lyme) liga               ┆ oro_temp          ┆ 0   ┆ 0.60284   ┆ 160      │
+│ Vėjaraupiai be komplikacijų     ┆ oro_temp          ┆ 2   ┆ -0.591797 ┆ 158      │
+│ Centrinės Europos erkių platin… ┆ oro_temp          ┆ 0   ┆ 0.578391  ┆ 160      │
+└─────────────────────────────────┴───────────────────┴─────┴───────────┴──────────┘
+/workspace/tp_weather/nvsc_weather_correlations.png
+time_split: train 300800 rows (< period 24290), test 155100 rows (>= period 24290)
+
+=== Forecast comparison: baseline vs. baseline + weather features ===
+  last-month-persistence   mae=    0.70  rmse=     7.41  mape=  21.6%  rmsle=0.356
+
+-- baseline (7 continuous features) --
+  XGBoost                  mae=    0.84  rmse=    11.83  mape=  19.5%  rmsle=0.331  skill(rmsle)=+0.071
+  epoch   50 | avg train MSE (log1p scale) = 0.1672
+  epoch  100 | avg train MSE (log1p scale) = 0.1646
+  epoch  150 | avg train MSE (log1p scale) = 0.1631
+  epoch  200 | avg train MSE (log1p scale) = 0.1628
+  Embedding MLP (NumPy)    mae=    1.41  rmse=   129.95  mape=  22.2%  rmsle=0.362  skill(rmsle)=-0.016
+  epoch   50 | avg train loss = 0.2190
+  epoch  100 | avg train loss = 0.2159
+  epoch  150 | avg train loss = 0.2131
+  epoch  200 | avg train loss = 0.2102
+  Regularized MLP (NumPy)  mae=    1.06  rmse=    14.91  mape=  23.2%  rmsle=0.408  skill(rmsle)=-0.145
+Training TabNet...
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 0.29667 | validation_rmse: 0.42233 |  0:00:05s
+epoch 25 | loss: 0.18196 | validation_rmse: 0.39547 |  0:02:12s
+epoch 50 | loss: 0.16898 | validation_rmse: 0.38661 |  0:04:21s
+epoch 75 | loss: 0.16331 | validation_rmse: 0.38162 |  0:06:26s
+
+Early stopping occurred at epoch 83 with best_epoch = 53 and best_validation_rmse = 0.37804
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+  TabNet                   mae=    0.89  rmse=    12.38  mape=  21.1%  rmsle=0.346  skill(rmsle)=+0.028
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=0.19241, validation rmse=0.39432
+FT-Transformer epoch 25: loss=0.15036, validation rmse=0.38601
+FT-Transformer: restored epoch 15 (rmse=0.38148)
+  FT-Transformer           mae=    0.86  rmse=    10.46  mape=  22.3%  rmsle=0.366  skill(rmsle)=-0.027
+
+-- + weather (13 continuous features) --
+  XGBoost                  mae=    0.82  rmse=    11.44  mape=  19.5%  rmsle=0.327  skill(rmsle)=+0.081
+  epoch   50 | avg train MSE (log1p scale) = 0.1715
+  epoch  100 | avg train MSE (log1p scale) = 0.1682
+  epoch  150 | avg train MSE (log1p scale) = 0.1660
+  epoch  200 | avg train MSE (log1p scale) = 0.1653
+  Embedding MLP (NumPy)    mae=    1.54  rmse=   151.31  mape=  20.9%  rmsle=0.343  skill(rmsle)=+0.037
+  epoch   50 | avg train loss = 0.2210
+  epoch  100 | avg train loss = 0.2133
+  epoch  150 | avg train loss = 0.2120
+  epoch  200 | avg train loss = 0.2105
+  Regularized MLP (NumPy)  mae=    1.03  rmse=    13.87  mape=  21.2%  rmsle=0.404  skill(rmsle)=-0.134
+Training TabNet...
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 0.23888 | validation_rmse: 0.40842 |  0:00:05s
+epoch 25 | loss: 0.17279 | validation_rmse: 0.38178 |  0:02:16s
+epoch 50 | loss: 0.16511 | validation_rmse: 0.38084 |  0:04:26s
+
+Early stopping occurred at epoch 51 with best_epoch = 21 and best_validation_rmse = 0.37855
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+  TabNet                   mae=    0.85  rmse=    11.10  mape=  20.1%  rmsle=0.344  skill(rmsle)=+0.035
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=0.19740, validation rmse=0.39876
+FT-Transformer epoch 25: loss=0.14832, validation rmse=0.39052
+FT-Transformer: restored epoch 11 (rmse=0.38191)
+  FT-Transformer           mae=    0.83  rmse=    10.01  mape=  20.0%  rmsle=0.366  skill(rmsle)=-0.028
+/workspace/tp_weather/nvsc_weather_model_comparison.png

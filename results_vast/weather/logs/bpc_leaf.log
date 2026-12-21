@@ -1,0 +1,111 @@
+Granularity: leaf (label_col=ivykio_tipo_kodas, min_total=3)
+load_panel: category totals
+ shape: (154, 2)
+┌──────────┬────────┐
+│ category ┆ total  │
+│ ---      ┆ ---    │
+│ str      ┆ i64    │
+╞══════════╪════════╡
+│ 2.1      ┆ 744843 │
+│ 6.1.2    ┆ 189400 │
+│ 6.7.1    ┆ 162404 │
+│ 6.6.1    ┆ 87728  │
+│ 6.5.4    ┆ 83207  │
+│ …        ┆ …      │
+│ 5.3      ┆ 2      │
+│ 6.5      ┆ 1      │
+│ 4.5      ┆ 1      │
+│ 6.4      ┆ 1      │
+│ 12       ┆ 1      │
+└──────────┴────────┘
+load_panel: keeping 148 categories (>= 3 events): ['1', '1.1', '1.2', '1.3', '10', '11', '13', '14', '15', '16', '17', '2', '2.1', '2.2', '3.2', '3.3', '3.4', '3.5', '3.6', '3.7', '3.9', '4', '4.1.1', '4.1.10', '4.1.11', '4.1.12', '4.1.13', '4.1.14', '4.1.15', '4.1.16', '4.1.17', '4.1.2', '4.1.3', '4.1.4', '4.1.5', '4.1.6', '4.1.7', '4.1.8', '4.2.1', '4.3.1', '4.3.10', '4.3.11', '4.3.12', '4.3.13', '4.3.14', '4.3.15', '4.3.16', '4.3.17', '4.3.18', '4.3.19', '4.3.2', '4.3.20', '4.3.21', '4.3.22', '4.3.23', '4.3.24', '4.3.25', '4.3.26', '4.3.27', '4.3.28', '4.3.29', '4.3.3', '4.3.30', '4.3.31', '4.3.4', '4.3.5', '4.3.6', '4.3.7', '4.3.8', '4.3.9', '4.4.1', '4.4.10', '4.4.11', '4.4.12', '4.4.13', '4.4.14', '4.4.15', '4.4.16', '4.4.17', '4.4.18', '4.4.19', '4.4.2', '4.4.20', '4.4.21', '4.4.22', '4.4.23', '4.4.3', '4.4.4', '4.4.5', '4.4.6', '4.4.7', '4.4.8', '4.4.9', '4.5.1', '5.1', '5.2.1', '5.2.2', '5.2.3', '5.2.4', '5.3.1', '5.3.2', '5.3.3', '5.3.4', '5.3.5', '5.3.6', '5.3.7', '5.3.8', '5.4', '5.4.1', '5.4.2', '5.4.3', '5.4.4', '5.4.5', '5.4.6', '5.4.7', '5.5.1', '5.5.2', '6.1', '6.1.1', '6.1.2', '6.1.3', '6.2', '6.2.1', '6.2.2', '6.3.1', '6.3.2', '6.4.1', '6.4.10', '6.4.11', '6.4.2', '6.4.3', '6.4.4', '6.4.5', '6.4.6', '6.4.7', '6.4.8', '6.4.9', '6.5.1', '6.5.2', '6.5.3', '6.5.4', '6.6', '6.6.1', '6.6.2', '6.7', '6.7.1', '6.7.2', '9']
+load_panel: dropping 2 month(s) with a reporting outage (< 10% of typical total events): [24273, 24274]
+load_panel: 62 municipalities x 148 categories x 20 months = 183520 rows, 1966869 total events
+load_station_weather: 52 stations, 163 months (24160 - 24322)
+municipality_to_station: 50 direct name matches, 10 hand-assigned overrides, 2 non-location label(s) -> national average
+
+=== Correlation analysis: event-category counts vs. national weather ===
+(BPC's panel only spans ~17 months - treat these as exploratory, not reliable estimates.)
+shape: (15, 5)
+┌──────────┬───────────────────┬─────┬───────────┬──────────┐
+│ category ┆ weather_var       ┆ lag ┆ corr      ┆ n_months │
+│ ---      ┆ ---               ┆ --- ┆ ---       ┆ ---      │
+│ str      ┆ str               ┆ i64 ┆ f64       ┆ i64      │
+╞══════════╪═══════════════════╪═════╪═══════════╪══════════╡
+│ 1.3      ┆ santyk_oro_dregme ┆ 0   ┆ -0.896637 ┆ 17       │
+│ 5.2.4    ┆ santyk_oro_dregme ┆ 0   ┆ -0.894918 ┆ 17       │
+│ 4.1.2    ┆ oro_temp          ┆ 0   ┆ 0.873671  ┆ 17       │
+│ 4.4.6    ┆ oro_temp          ┆ 0   ┆ 0.87111   ┆ 17       │
+│ 4.1.2    ┆ santyk_oro_dregme ┆ 1   ┆ -0.859585 ┆ 17       │
+│ …        ┆ …                 ┆ …   ┆ …         ┆ …        │
+│ 6.6.2    ┆ oro_temp          ┆ 3   ┆ -0.822167 ┆ 17       │
+│ 5.2.4    ┆ santyk_oro_dregme ┆ 1   ┆ -0.80808  ┆ 17       │
+│ 1.3      ┆ santyk_oro_dregme ┆ 1   ┆ -0.803229 ┆ 17       │
+│ 4.1.2    ┆ santyk_oro_dregme ┆ 0   ┆ -0.799902 ┆ 17       │
+│ 6.4.1    ┆ oro_temp          ┆ 0   ┆ 0.799322  ┆ 17       │
+└──────────┴───────────────────┴─────┴───────────┴──────────┘
+/workspace/tp_weather/bpc_weather_correlations_leaf.png
+time_split: train 53872 rows (< period 24280), test 11544 rows (>= period 24280)
+
+=== Forecast comparison: baseline vs. baseline + weather features ===
+  yesterday-persistence  mae=    2.73  rmse=    19.69  mape=  21.6%  rmsle=0.353
+
+-- baseline (8 continuous features) --
+  XGBoost                mae=    5.96  rmse=   105.28  mape=  19.4%  rmsle=0.327  skill(rmsle)=+0.073
+  epoch   50 | avg train MSE (log1p scale) = 0.1244
+  epoch  100 | avg train MSE (log1p scale) = 0.1143
+  epoch  150 | avg train MSE (log1p scale) = 0.1103
+  epoch  200 | avg train MSE (log1p scale) = 0.1075
+  Embedding MLP (NumPy)  mae=    3.97  rmse=    60.23  mape=  20.5%  rmsle=0.313  skill(rmsle)=+0.113
+  epoch   50 | avg train loss = 0.2997
+  epoch  100 | avg train loss = 0.2591
+  epoch  150 | avg train loss = 0.2574
+  epoch  200 | avg train loss = 0.2533
+  Regularized MLP (NumPy) mae=   15.27  rmse=   501.06  mape=  23.3%  rmsle=0.371  skill(rmsle)=-0.053
+Training TabNet...
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 1.11739 | validation_rmse: 1.00985 |  0:00:01s
+epoch 25 | loss: 0.15174 | validation_rmse: 1.16541 |  0:00:26s
+epoch 50 | loss: 0.13264 | validation_rmse: 1.11415 |  0:00:50s
+
+Early stopping occurred at epoch 63 with best_epoch = 33 and best_validation_rmse = 0.50736
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+  TabNet                 mae=23524.79  rmse=1961503.62  mape= 313.7%  rmsle=0.488  skill(rmsle)=-0.384
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=0.40479, validation rmse=0.40835
+FT-Transformer epoch 25: loss=0.07539, validation rmse=0.35473
+FT-Transformer: restored epoch 13 (rmse=0.29529)
+  FT-Transformer         mae=    3.78  rmse=    74.01  mape=  17.9%  rmsle=0.295  skill(rmsle)=+0.163
+
+-- + weather (14 continuous features) --
+  XGBoost                mae=    7.60  rmse=   115.19  mape=  22.3%  rmsle=0.380  skill(rmsle)=-0.078
+  epoch   50 | avg train MSE (log1p scale) = 0.1365
+  epoch  100 | avg train MSE (log1p scale) = 0.1159
+  epoch  150 | avg train MSE (log1p scale) = 0.1137
+  epoch  200 | avg train MSE (log1p scale) = 0.1082
+  Embedding MLP (NumPy)  mae=   11.15  rmse=   401.12  mape=  39.3%  rmsle=0.404  skill(rmsle)=-0.145
+  epoch   50 | avg train loss = 0.2925
+  epoch  100 | avg train loss = 0.2488
+  epoch  150 | avg train loss = 0.2452
+  epoch  200 | avg train loss = 0.2441
+  Regularized MLP (NumPy) mae=   23.16  rmse=  1014.80  mape=  31.1%  rmsle=0.383  skill(rmsle)=-0.087
+Training TabNet...
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 1.68331 | validation_rmse: 1.10147 |  0:00:00s
+epoch 25 | loss: 0.14908 | validation_rmse: 1.2356  |  0:00:25s
+epoch 50 | loss: 0.13687 | validation_rmse: 0.40783 |  0:00:51s
+epoch 75 | loss: 0.12574 | validation_rmse: 1.32637 |  0:01:16s
+
+Early stopping occurred at epoch 80 with best_epoch = 50 and best_validation_rmse = 0.40783
+/workspace/tp_weather/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+  TabNet                 mae=  806.04  rmse= 50407.10  mape=  38.1%  rmsle=0.397  skill(rmsle)=-0.125
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=0.43845, validation rmse=0.39401
+FT-Transformer epoch 25: loss=0.07517, validation rmse=0.30779
+FT-Transformer: restored epoch 14 (rmse=0.29941)
+  FT-Transformer         mae=    4.43  rmse=    79.78  mape=  21.5%  rmsle=0.296  skill(rmsle)=+0.161
+/workspace/tp_weather/bpc_weather_model_comparison_leaf.png

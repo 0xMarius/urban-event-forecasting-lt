@@ -1,0 +1,71 @@
+[notam h=1] training only missing models: ['TabNet', 'FT-Transformer']
+
+=== NOTAM forecast (horizon 1) ===
+load_panel: 41 recurring zones (>= 30 bookings), 2024-08-12 to 2026-09-27, 31857 zone-days, 10531 positive
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.38749 | validation_auc: 0.92343 |  0:00:01s
+epoch 25 | loss: 0.2169  | validation_auc: 0.94374 |  0:00:27s
+epoch 50 | loss: 0.20074 | validation_auc: 0.94978 |  0:00:54s
+epoch 75 | loss: 0.18287 | validation_auc: 0.95089 |  0:01:20s
+epoch 100| loss: 0.17033 | validation_auc: 0.95256 |  0:01:46s
+
+Early stopping occurred at epoch 118 with best_epoch = 88 and best_validation_auc = 0.95567
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.27754, validation auc=0.93649
+FT-Transformer epoch 25: loss=0.18089, validation auc=0.95991
+FT-Transformer epoch 50: loss=0.13430, validation auc=0.95062
+FT-Transformer: restored epoch 22 (auc=0.96196)
+[notam h=1] saved results_local\horizon\notam_h1.json
+[notam h=3] training only missing models: ['TabNet', 'FT-Transformer']
+
+=== NOTAM forecast (horizon 3) ===
+load_panel: 41 recurring zones (>= 30 bookings), 2024-08-12 to 2026-09-27, 31857 zone-days, 10531 positive
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.45899 | validation_auc: 0.87664 |  0:00:01s
+epoch 25 | loss: 0.27838 | validation_auc: 0.9081  |  0:00:27s
+epoch 50 | loss: 0.24618 | validation_auc: 0.92142 |  0:00:54s
+epoch 75 | loss: 0.22382 | validation_auc: 0.91949 |  0:01:20s
+epoch 100| loss: 0.20486 | validation_auc: 0.91272 |  0:01:46s
+epoch 125| loss: 0.18309 | validation_auc: 0.90733 |  0:02:13s
+
+Early stopping occurred at epoch 125 with best_epoch = 95 and best_validation_auc = 0.92281
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.33985, validation auc=0.89387
+FT-Transformer epoch 25: loss=0.21579, validation auc=0.93426
+FT-Transformer: restored epoch 13 (auc=0.93663)
+[notam h=3] saved results_local\horizon\notam_h3.json
+[notam h=7] training only missing models: ['TabNet', 'FT-Transformer']
+
+=== NOTAM forecast (horizon 7) ===
+load_panel: 41 recurring zones (>= 30 bookings), 2024-08-12 to 2026-09-27, 31857 zone-days, 10531 positive
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.46807 | validation_auc: 0.85426 |  0:00:01s
+epoch 25 | loss: 0.30573 | validation_auc: 0.89496 |  0:00:27s
+epoch 50 | loss: 0.2767  | validation_auc: 0.903   |  0:00:53s
+epoch 75 | loss: 0.24997 | validation_auc: 0.91002 |  0:01:19s
+epoch 100| loss: 0.22697 | validation_auc: 0.90684 |  0:01:46s
+
+Early stopping occurred at epoch 117 with best_epoch = 87 and best_validation_auc = 0.91219
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.35749, validation auc=0.87594
+FT-Transformer epoch 25: loss=0.22956, validation auc=0.91215
+FT-Transformer epoch 50: loss=0.17800, validation auc=0.90523
+FT-Transformer: restored epoch 24 (auc=0.92163)
+[notam h=7] saved results_local\horizon\notam_h7.json
+C:\Users\Marius\university\term_paper\results_local\horizon\notam_horizon.png
+results_local\horizon\horizon_results.csv

@@ -1,0 +1,196 @@
+#+TITLE: Forecasting urban events in Lithuania's regions
+#+SUBTITLE: Term paper
+#+AUTHOR: Marius Marmakas
+#+DATE: Vytautas Magnus University, Faculty of Informatics, Kaunas, 2026
+#+OPTIONS: H:1 toc:nil num:nil ^:{}
+#+STARTUP: beamer
+#+LATEX_CLASS: beamer
+#+LATEX_CLASS_OPTIONS: [presentation,aspectratio=169,10pt]
+#+BEAMER_THEME: Madrid
+#+BEAMER_COLOR_THEME: default
+#+LATEX_HEADER: \usepackage{booktabs}
+#+LATEX_HEADER: \setbeamertemplate{navigation symbols}{}
+#+LATEX_HEADER: \institute{Supervisor: Monika Briedienė}
+
+# Build (from this directory):
+#   emacs --batch slides.org -f org-beamer-export-to-pdf
+# Needs a LaTeX distribution (TeX Live or MiKTeX) with pdflatex/latexmk on PATH.
+# Slide 1 is the title frame generated from the header above; slides 2-22 are the headlines below.
+
+* Motivation
+- Public services react to a steady stream of events:
+  - 112 emergency calls, road-traffic offences
+  - infectious-disease cases, military airspace restrictions
+- Events follow weekly and seasonal patterns and depend on weather, holidays and special events
+- Forecasts allow planning of staffing, patrols and resources instead of only reacting
+- Lithuanian open data are published in machine-readable form by the experimental *"Spinta"* platform (get.data.gov.lt)
+
+* Literature: urban event forecasting
+- *Context matters*: event information reduced taxi-demand error by about 16--21% [1]
+- *Simple baselines are hard to beat*: persistence beat ARIMA, VAR and CNN during big events [2]
+- *Sparsity controls difficulty*: at a 1 km grid most cells are empty; coarser aggregation helps [3]
+- Conclusion: aggregate to a suitable regional level and always compare with several naive baselines
+
+* Literature: deep learning for tabular data
+- Gradient-boosted trees (XGBoost, LightGBM, CatBoost) remain strong, reliable baselines [4], [5]
+- Well-tuned and regularized MLPs are competitive [4], [16]
+- FT-Transformer works on a wide range of tasks; TabNet is often unstable [13], [14]
+- No method wins everywhere: the winner depends on dataset properties [4], [13]
+- Most benchmarks use random splits; forecasting needs *time-ordered* splits [6]
+
+* Research object, aim and tasks
+*Object:* deep learning forecasting of urban event time series from Lithuanian open data
+
+*Aim:* identify deep learning methods for forecasting urban events in Lithuania using open government data ("Spinta")
+
+1. Literature analysis of deep learning methods for tabular data
+2. Experiments: datasets, preprocessing, forecasts, best methods
+3. Visualizations of time series and forecasts
+4. Report with conclusions and recommendations
+
+* Hypotheses
+- *H1.* Deep learning methods for tabular data do not consistently outperform gradient-boosted trees on regional event-count panels
+- *H2.* Learned models beat naive baselines only when the panel has enough history per series and is close to stationary; on short or strongly trending panels, naive baselines stay competitive
+- *H3.* Exogenous weather variables improve forecasts only for plausibly weather-dependent event types, and do not help in general
+
+* Schedule and progress
+#+ATTR_LATEX: :environment tabular :align llll :booktabs t :font \scriptsize
+| Date       | Activity                      | Expected result                            | Status                                       |
+|------------+-------------------------------+--------------------------------------------+----------------------------------------------|
+| 2026-09-30 | Results for dataset 1         | Positive score against baseline            | Done                                         |
+| 2026-10-15 | Results for dataset 2         | Positive score against baseline            | Done                                         |
+| 2026-10-31 | Midterm report written        | Problem, methodology, preliminary results  | Done                                         |
+| 2026-11    | Midterm defense               | Progress and preliminary findings defended | *Now*                                        |
+| 2026-11-30 | Results for dataset 3 or more | Positive score against baseline            | 4 done; KET below baseline                   |
+| 2026-11-30 | Final report written          | All experiments, conclusions, recommendations | In progress                               |
+| 2026-12    | Final defense                 | Final results and conclusions defended     | Planned                                      |
+
+* Datasets
+#+ATTR_LATEX: :environment tabular :align llll :booktabs t :font \small
+| Name  | Content                                                | Granularity          | Period                  |
+|-------+--------------------------------------------------------+----------------------+-------------------------|
+| BPC   | 112 emergency calls per event type and municipality    | month                | 2021-09 -- 2023-06      |
+| KET   | 7.77 M road-traffic offence citations per legal article | month, no location   | 2017-01 -- 2023-12      |
+| NVSC  | Infectious-disease cases per municipality and diagnosis | month                | 2010-01 -- 2026-08      |
+| NOTAM | Activation of military airspace restriction zones      | day, binary          | 2024-08-12 -- 2026-09-27 |
+- Context data: LHMT weather (52 stations, from 2013-04) and air quality (mostly 2002--2017)
+
+* Panel construction and preprocessing
+- One row per series and time step; full grid with missing cells filled with zeros
+- *BPC*: 62 municipalities, 14 categories / 148 leaf codes; reporting outage (Sep--Oct 2022) removed; 20 months
+- *KET*: 31 articles / 87 article parts; 84 months; about fourfold growth 2017--2023 (speed cameras)
+- *NVSC*: 61 municipalities x 94 diagnoses x 199 months = 1,141,066 rows; COVID-19 drop kept
+- *NOTAM*: 41 zones, 31,857 zone-days, 33% positive
+
+* Features
+- All features are *causal*: only information available before the forecast period
+- Lags (1, 2, 12), 3-month rolling mean, previous month's national total
+- Calendar: month (NOTAM: day of week, day of year)
+- Static per-type features: night/weekend share (BPC), offender age and sex (KET), seasonal share (NVSC)
+- KET: linear trend and year-over-year log growth
+- Categorical identifiers: municipality, event type, zone
+
+* Train/test split
+- Chronological split: the last 20% of periods form the test set
+- Neural models: the last 10% of training periods are used for early stopping
+- Rolling one-step-ahead forecast: each test period is predicted from the true previous values
+#+ATTR_LATEX: :width 0.62\textwidth
+[[file:../../figures/splits/nvsc_train_test_split.png]]
+
+* Metrics and baselines
+- Main metric: *RMSLE* $= \sqrt{\mathrm{mean}\left((\log(1+\hat{y}) - \log(1+y))^2\right)}$
+  - treats a given relative error equally for small and large series
+- *Skill* $= 1 - \mathrm{RMSLE}_{\mathrm{model}} / \mathrm{RMSLE}_{\mathrm{persistence}}$
+- NOTAM (binary): *ROC AUC*
+- Baselines: persistence, series mean, seasonal naive (NVSC); NOTAM: yesterday's state, zone rate
+
+* Models
+- *XGBoost*: 300 trees (NOTAM 500), depth 3--4, learning rate 0.05
+- *Embedding MLP*: learned embeddings + one hidden layer of 32 ReLU units (NumPy, SGD)
+- *Regularized MLP*: same + dropout 0.3 and weight decay 10^{-4}
+- *TabNet*: hyperparameters chosen on validation periods; log1p lags for NVSC
+- *FT-Transformer*: reference implementation, default architecture
+- Count targets trained on log1p(count); single seed 42
+
+* Results: test RMSLE
+#+ATTR_LATEX: :environment tabular :align lccccc :booktabs t :font \small
+| Method          | BPC cat.  | BPC leaf  | KET art.  | KET part  | NVSC      |
+|-----------------+-----------+-----------+-----------+-----------+-----------|
+| Persistence     | 0.449     | 0.353     | *0.485*   | 0.594     | 0.365     |
+| Series mean     | 0.406     | 0.302     | 0.855     | 1.998     | 0.625     |
+| Seasonal naive  | --        | --        | --        | --        | 0.491     |
+| XGBoost         | 0.438     | 0.322     | 0.530     | *0.591*   | 0.325     |
+| Embedding MLP   | 0.439     | 0.299     | 0.722     | 1.155     | 0.344     |
+| Regularized MLP | 0.497     | 0.354     | 0.774     | 1.217     | 0.382     |
+| TabNet          | 0.448     | 0.558     | 0.757     | 1.127     | *0.320*   |
+| FT-Transformer  | *0.399*   | *0.297*   | 0.757     | 1.190     | 0.342     |
+Lower is better; best per panel in bold. Differences below about 0.01 are within single-run variation.
+
+* BPC: 112 emergency calls
+- FT-Transformer best (0.399 / 0.297), but the series mean is close (0.406 / 0.302)
+- Only 20 months, 3 test months: the per-series mean is already a good forecast
+- At leaf level, learned embeddings gain about 15--16% over persistence
+#+ATTR_LATEX: :width 0.8\textwidth
+[[file:../../results_vast/gpu/bpc_forecast.png]]
+
+* KET: road-traffic offences
+- Persistence best at article level (0.485); XGBoost ties at part level (0.591 vs 0.594)
+- All neural networks fail (RMSLE 0.72--1.22): they extrapolate beyond the training range
+- Example: about 960,000 citations predicted for a month with 44,311
+#+ATTR_LATEX: :width 0.8\textwidth
+[[file:../../results_vast/gpu/ket_forecast.png]]
+
+* NVSC: infectious diseases
+#+LATEX: \begin{columns}
+#+LATEX: \begin{column}{0.45\textwidth}
+- Longest panel: learned models clearly beat all baselines
+- TabNet 0.320 (+12.3%), XGBoost 0.325 (+10.9%)
+- Seasonal naive worse than persistence
+- TabNet needed tuning and log1p lags (otherwise predictions of about 10^{13})
+#+LATEX: \end{column}
+#+LATEX: \begin{column}{0.55\textwidth}
+#+ATTR_LATEX: :width \linewidth
+[[file:../../results_vast/gpu/nvsc_forecast.png]]
+#+LATEX: \end{column}
+#+LATEX: \end{columns}
+
+* NOTAM: airspace restriction zones
+#+LATEX: \begin{columns}
+#+LATEX: \begin{column}{0.45\textwidth}
+- Daily, dense panel, one-day horizon
+- Yesterday's state: AUC 0.844
+- XGBoost 0.944, Embedding MLP 0.939, FT-Transformer 0.933, TabNet 0.924
+- Zone historical rate alone: 0.747
+#+LATEX: \end{column}
+#+LATEX: \begin{column}{0.55\textwidth}
+#+ATTR_LATEX: :width \linewidth
+[[file:../../results_vast/gpu/notam_forecast.png]]
+#+LATEX: \end{column}
+#+LATEX: \end{columns}
+
+* Effect of weather features
+- Same models, identical rows, with and without monthly temperature, humidity and precipitation
+- *NVSC*: small gains (XGBoost 0.331 $\to$ 0.327, Embedding MLP 0.362 $\to$ 0.343)
+- *KET*: XGBoost improved (0.530 $\to$ 0.513), but is still worse than persistence
+- *BPC*: almost every model got worse (XGBoost category 0.461 $\to$ 0.555)
+  - with so few months, extra features let models fit noise
+
+* Correlation analysis
+- Raw: tick-borne encephalitis and Lyme disease vs. temperature $r \approx 0.7$
+- Deseasonalized: *0 of 1,128* NVSC weather pairs significant: the relation is shared seasonality
+- Air quality: 21 NVSC pairs remain significant (PM_{10}); associations only
+#+ATTR_LATEX: :width 0.75\textwidth
+[[file:../../results_local/exog_correlations/nvsc.png]]
+
+* Hypotheses and limitations
+- *H1 supported*: no deep model consistently beat XGBoost; each failed on at least one panel
+- *H2 supported*: clear gains only on NVSC (199 months) and NOTAM (daily)
+- *H3 partly supported*: weather did not help in general; per-type effects were not measured
+- *Limitations*: single seed, 3-month BPC test, one-step evaluation, limited tuning, monthly data only
+
+* Conclusions and recommendations
+- No method was best on all datasets; XGBoost was never far from the best and never failed badly
+- Use *XGBoost + persistence + series mean* as the default; report skill over the best baseline
+- Use deep learning only for long, dense, near-stationary panels; prefer FT-Transformer over TabNet
+- Detrend or model growth rates before training neural networks on trending series
+- Future work: several seeds, multi-month forecasts, population normalization, TabPFN

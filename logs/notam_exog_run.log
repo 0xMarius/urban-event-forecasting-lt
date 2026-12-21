@@ -1,0 +1,415 @@
+load_panel: 41 recurring zones (>= 30 bookings), 2024-08-12 to 2026-09-27, 31857 zone-days, 10531 positive
+load_notam_coverage: 2319 zone NOTAMs -> 13410 zone-days
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+[h=1] test positives 0.448; NOTAM-covered test rows 0.208
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 base                       auc=0.9429
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +holiday                   auc=0.9438
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM                     auc=0.9529
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM +holiday            auc=0.9539
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM +holiday (strict)   auc=0.9439
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 base                       auc=0.9436
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +holiday                   auc=0.9440
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM                     auc=0.9530
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM +holiday            auc=0.9532
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM +holiday (strict)   auc=0.9442
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 base                       auc=0.9435
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +holiday                   auc=0.9445
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM                     auc=0.9530
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM +holiday            auc=0.9530
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM +holiday (strict)   auc=0.9446
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 base                       auc=0.9440
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +holiday                   auc=0.9437
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM                     auc=0.9531
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM +holiday            auc=0.9537
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM +holiday (strict)   auc=0.9442
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 base                       auc=0.9437
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +holiday                   auc=0.9436
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM                     auc=0.9527
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM +holiday            auc=0.9537
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM +holiday (strict)   auc=0.9440
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+[h=2] test positives 0.448; NOTAM-covered test rows 0.143
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 base                       auc=0.9248
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +holiday                   auc=0.9261
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM                     auc=0.9246
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM +holiday            auc=0.9253
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM +holiday (strict)   auc=0.9239
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 base                       auc=0.9249
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +holiday                   auc=0.9260
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM                     auc=0.9250
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM +holiday            auc=0.9248
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM +holiday (strict)   auc=0.9232
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 base                       auc=0.9244
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +holiday                   auc=0.9253
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM                     auc=0.9248
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM +holiday            auc=0.9248
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM +holiday (strict)   auc=0.9240
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 base                       auc=0.9250
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +holiday                   auc=0.9253
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM                     auc=0.9244
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM +holiday            auc=0.9249
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM +holiday (strict)   auc=0.9240
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 base                       auc=0.9255
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +holiday                   auc=0.9261
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM                     auc=0.9252
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM +holiday            auc=0.9252
+time_split: train 24477 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM +holiday (strict)   auc=0.9251
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+[h=3] test positives 0.448; NOTAM-covered test rows 0.127
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 base                       auc=0.9182
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +holiday                   auc=0.9181
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM                     auc=0.9124
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM +holiday            auc=0.9169
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM +holiday (strict)   auc=0.9163
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 base                       auc=0.9178
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +holiday                   auc=0.9176
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM                     auc=0.9116
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM +holiday            auc=0.9176
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM +holiday (strict)   auc=0.9168
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 base                       auc=0.9181
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +holiday                   auc=0.9178
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM                     auc=0.9103
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM +holiday            auc=0.9167
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM +holiday (strict)   auc=0.9172
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 base                       auc=0.9185
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +holiday                   auc=0.9173
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM                     auc=0.9084
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM +holiday            auc=0.9168
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM +holiday (strict)   auc=0.9166
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 base                       auc=0.9177
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +holiday                   auc=0.9180
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM                     auc=0.9110
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM +holiday            auc=0.9170
+time_split: train 24436 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM +holiday (strict)   auc=0.9168
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+[h=4] test positives 0.448; NOTAM-covered test rows 0.116
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 base                       auc=0.9144
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +holiday                   auc=0.9134
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM                     auc=0.9087
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM +holiday            auc=0.9122
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM +holiday (strict)   auc=0.9139
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 base                       auc=0.9130
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +holiday                   auc=0.9132
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM                     auc=0.9090
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM +holiday            auc=0.9113
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM +holiday (strict)   auc=0.9130
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 base                       auc=0.9133
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +holiday                   auc=0.9141
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM                     auc=0.9094
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM +holiday            auc=0.9127
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM +holiday (strict)   auc=0.9141
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 base                       auc=0.9137
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +holiday                   auc=0.9133
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM                     auc=0.9101
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM +holiday            auc=0.9126
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM +holiday (strict)   auc=0.9131
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 base                       auc=0.9138
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +holiday                   auc=0.9140
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM                     auc=0.9106
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM +holiday            auc=0.9124
+time_split: train 24395 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM +holiday (strict)   auc=0.9146
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+[h=5] test positives 0.448; NOTAM-covered test rows 0.108
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 base                       auc=0.9116
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +holiday                   auc=0.9130
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM                     auc=0.9111
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM +holiday            auc=0.9137
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM +holiday (strict)   auc=0.9139
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 base                       auc=0.9120
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +holiday                   auc=0.9121
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM                     auc=0.9129
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM +holiday            auc=0.9132
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM +holiday (strict)   auc=0.9126
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 base                       auc=0.9128
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +holiday                   auc=0.9123
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM                     auc=0.9126
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM +holiday            auc=0.9134
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM +holiday (strict)   auc=0.9134
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 base                       auc=0.9127
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +holiday                   auc=0.9127
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM                     auc=0.9125
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM +holiday            auc=0.9123
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM +holiday (strict)   auc=0.9120
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 base                       auc=0.9116
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +holiday                   auc=0.9126
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM                     auc=0.9134
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM +holiday            auc=0.9133
+time_split: train 24354 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM +holiday (strict)   auc=0.9142
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+[h=6] test positives 0.448; NOTAM-covered test rows 0.107
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 base                       auc=0.9107
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +holiday                   auc=0.9108
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM                     auc=0.9130
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM +holiday            auc=0.9132
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM +holiday (strict)   auc=0.9138
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 base                       auc=0.9108
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +holiday                   auc=0.9107
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM                     auc=0.9128
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM +holiday            auc=0.9120
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM +holiday (strict)   auc=0.9127
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 base                       auc=0.9118
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +holiday                   auc=0.9117
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM                     auc=0.9119
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM +holiday            auc=0.9121
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM +holiday (strict)   auc=0.9132
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 base                       auc=0.9102
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +holiday                   auc=0.9115
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM                     auc=0.9121
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM +holiday            auc=0.9122
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM +holiday (strict)   auc=0.9123
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 base                       auc=0.9114
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +holiday                   auc=0.9114
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM                     auc=0.9127
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM +holiday            auc=0.9128
+time_split: train 24313 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM +holiday (strict)   auc=0.9129
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+[h=7] test positives 0.448; NOTAM-covered test rows 0.107
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 base                       auc=0.9072
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +holiday                   auc=0.9063
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM                     auc=0.9096
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM +holiday            auc=0.9088
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 0 +NOTAM +holiday (strict)   auc=0.9081
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 base                       auc=0.9082
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +holiday                   auc=0.9083
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM                     auc=0.9118
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM +holiday            auc=0.9122
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 1 +NOTAM +holiday (strict)   auc=0.9106
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 base                       auc=0.9070
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +holiday                   auc=0.9068
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM                     auc=0.9104
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM +holiday            auc=0.9107
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 2 +NOTAM +holiday (strict)   auc=0.9107
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 base                       auc=0.9077
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +holiday                   auc=0.9078
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM                     auc=0.9108
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM +holiday            auc=0.9112
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 3 +NOTAM +holiday (strict)   auc=0.9098
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 base                       auc=0.9075
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +holiday                   auc=0.9085
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM                     auc=0.9107
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM +holiday            auc=0.9102
+time_split: train 24272 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+  seed 4 +NOTAM +holiday (strict)   auc=0.9115
+shape: (42, 7)
+┌─────────┬──────────────────────────┬──────────┬─────────┬───────────┬──────────┬─────────┐
+│ horizon ┆ variant                  ┆ auc_mean ┆ auc_std ┆ gain_mean ┆ gain_std ┆ n_seeds │
+│ ---     ┆ ---                      ┆ ---      ┆ ---     ┆ ---       ┆ ---      ┆ ---     │
+│ i64     ┆ str                      ┆ f64      ┆ f64     ┆ f64       ┆ f64      ┆ u32     │
+╞═════════╪══════════════════════════╪══════════╪═════════╪═══════════╪══════════╪═════════╡
+│ 1       ┆ +NOTAM                   ┆ 0.9530   ┆ 0.0002  ┆ 0.0094    ┆ 0.0004   ┆ 5       │
+│ 1       ┆ +NOTAM +holiday          ┆ 0.9535   ┆ 0.0004  ┆ 0.0100    ┆ 0.0006   ┆ 5       │
+│ 1       ┆ +NOTAM +holiday (strict) ┆ 0.9442   ┆ 0.0003  ┆ 0.0006    ┆ 0.0004   ┆ 5       │
+│ 1       ┆ +holiday                 ┆ 0.9439   ┆ 0.0004  ┆ 0.0004    ┆ 0.0006   ┆ 5       │
+│ 1       ┆ base                     ┆ 0.9435   ┆ 0.0004  ┆ 0.0000    ┆ 0.0000   ┆ 5       │
+│ 1       ┆ yesterday-persistence    ┆ 0.8445   ┆ null    ┆ -0.0984   ┆ null     ┆ 1       │
+│ 2       ┆ +NOTAM                   ┆ 0.9248   ┆ 0.0003  ┆ -0.0001   ┆ 0.0004   ┆ 5       │
+│ 2       ┆ +NOTAM +holiday          ┆ 0.9250   ┆ 0.0002  ┆ 0.0001    ┆ 0.0003   ┆ 5       │
+│ 2       ┆ +NOTAM +holiday (strict) ┆ 0.9240   ┆ 0.0007  ┆ -0.0009   ┆ 0.0005   ┆ 5       │
+│ 2       ┆ +holiday                 ┆ 0.9258   ┆ 0.0004  ┆ 0.0008    ┆ 0.0004   ┆ 5       │
+│ 2       ┆ base                     ┆ 0.9249   ┆ 0.0004  ┆ 0.0000    ┆ 0.0000   ┆ 5       │
+│ 2       ┆ yesterday-persistence    ┆ 0.7795   ┆ null    ┆ -0.1453   ┆ null     ┆ 1       │
+│ 3       ┆ +NOTAM                   ┆ 0.9108   ┆ 0.0015  ┆ -0.0073   ┆ 0.0018   ┆ 5       │
+│ 3       ┆ +NOTAM +holiday          ┆ 0.9170   ┆ 0.0004  ┆ -0.0010   ┆ 0.0006   ┆ 5       │
+│ 3       ┆ +NOTAM +holiday (strict) ┆ 0.9168   ┆ 0.0003  ┆ -0.0013   ┆ 0.0006   ┆ 5       │
+│ 3       ┆ +holiday                 ┆ 0.9177   ┆ 0.0003  ┆ -0.0003   ┆ 0.0006   ┆ 5       │
+│ 3       ┆ base                     ┆ 0.9180   ┆ 0.0004  ┆ 0.0000    ┆ 0.0000   ┆ 5       │
+│ 3       ┆ yesterday-persistence    ┆ 0.7501   ┆ null    ┆ -0.1681   ┆ null     ┆ 1       │
+│ 4       ┆ +NOTAM                   ┆ 0.9095   ┆ 0.0008  ┆ -0.0041   ┆ 0.0010   ┆ 5       │
+│ 4       ┆ +NOTAM +holiday          ┆ 0.9122   ┆ 0.0006  ┆ -0.0014   ┆ 0.0006   ┆ 5       │
+│ 4       ┆ +NOTAM +holiday (strict) ┆ 0.9137   ┆ 0.0007  ┆ 0.0001    ┆ 0.0007   ┆ 5       │
+│ 4       ┆ +holiday                 ┆ 0.9136   ┆ 0.0004  ┆ -0.0000   ┆ 0.0007   ┆ 5       │
+│ 4       ┆ base                     ┆ 0.9136   ┆ 0.0005  ┆ 0.0000    ┆ 0.0000   ┆ 5       │
+│ 4       ┆ yesterday-persistence    ┆ 0.7393   ┆ null    ┆ -0.1751   ┆ null     ┆ 1       │
+│ 5       ┆ +NOTAM                   ┆ 0.9125   ┆ 0.0009  ┆ 0.0004    ┆ 0.0009   ┆ 5       │
+│ 5       ┆ +NOTAM +holiday          ┆ 0.9132   ┆ 0.0005  ┆ 0.0010    ┆ 0.0010   ┆ 5       │
+│ 5       ┆ +NOTAM +holiday (strict) ┆ 0.9132   ┆ 0.0009  ┆ 0.0011    ┆ 0.0014   ┆ 5       │
+│ 5       ┆ +holiday                 ┆ 0.9125   ┆ 0.0004  ┆ 0.0004    ┆ 0.0008   ┆ 5       │
+│ 5       ┆ base                     ┆ 0.9121   ┆ 0.0006  ┆ 0.0000    ┆ 0.0000   ┆ 5       │
+│ 5       ┆ yesterday-persistence    ┆ 0.7479   ┆ null    ┆ -0.1638   ┆ null     ┆ 1       │
+│ 6       ┆ +NOTAM                   ┆ 0.9125   ┆ 0.0005  ┆ 0.0015    ┆ 0.0009   ┆ 5       │
+│ 6       ┆ +NOTAM +holiday          ┆ 0.9125   ┆ 0.0005  ┆ 0.0015    ┆ 0.0008   ┆ 5       │
+│ 6       ┆ +NOTAM +holiday (strict) ┆ 0.9130   ┆ 0.0006  ┆ 0.0020    ┆ 0.0007   ┆ 5       │
+│ 6       ┆ +holiday                 ┆ 0.9112   ┆ 0.0005  ┆ 0.0002    ┆ 0.0006   ┆ 5       │
+│ 6       ┆ base                     ┆ 0.9110   ┆ 0.0006  ┆ 0.0000    ┆ 0.0000   ┆ 5       │
+│ 6       ┆ yesterday-persistence    ┆ 0.7781   ┆ null    ┆ -0.1326   ┆ null     ┆ 1       │
+│ 7       ┆ +NOTAM                   ┆ 0.9107   ┆ 0.0008  ┆ 0.0032    ┆ 0.0005   ┆ 5       │
+│ 7       ┆ +NOTAM +holiday          ┆ 0.9106   ┆ 0.0013  ┆ 0.0031    ┆ 0.0010   ┆ 5       │
+│ 7       ┆ +NOTAM +holiday (strict) ┆ 0.9101   ┆ 0.0013  ┆ 0.0026    ┆ 0.0012   ┆ 5       │
+│ 7       ┆ +holiday                 ┆ 0.9076   ┆ 0.0010  ┆ 0.0000    ┆ 0.0007   ┆ 5       │
+│ 7       ┆ base                     ┆ 0.9075   ┆ 0.0005  ┆ 0.0000    ┆ 0.0000   ┆ 5       │
+│ 7       ┆ yesterday-persistence    ┆ 0.8066   ┆ null    ┆ -0.1006   ┆ null     ┆ 1       │
+└─────────┴──────────────────────────┴──────────┴─────────┴───────────┴──────────┴─────────┘

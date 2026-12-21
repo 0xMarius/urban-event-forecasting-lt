@@ -1,0 +1,121 @@
+[nvsc seed offset 0]
+already done (results_local\seeds\nvsc_s0.json)
+[nvsc seed offset 1]
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.1332
+  epoch  100 | avg train MSE (log1p scale) = 0.1315
+  epoch  150 | avg train MSE (log1p scale) = 0.1306
+  epoch  200 | avg train MSE (log1p scale) = 0.1302
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.18416 | validation_rmse: 0.35015 |  0:00:43s
+epoch 25 | loss: 0.1359  | validation_rmse: 0.3313  |  0:18:36s
+
+Early stopping occurred at epoch 46 with best_epoch = 16 and best_validation_rmse = 0.32335
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.14567, validation rmse=0.32572
+FT-Transformer epoch 25: loss=0.12291, validation rmse=0.34108
+FT-Transformer: restored epoch 1 (rmse=0.32572)
+saved results_local\seeds\nvsc_s1.json
+[nvsc seed offset 2]
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.1332
+  epoch  100 | avg train MSE (log1p scale) = 0.1308
+  epoch  150 | avg train MSE (log1p scale) = 0.1301
+  epoch  200 | avg train MSE (log1p scale) = 0.1296
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.18737 | validation_rmse: 0.34587 |  0:00:41s
+epoch 25 | loss: 0.1366  | validation_rmse: 0.32418 |  0:18:33s
+epoch 50 | loss: 0.13546 | validation_rmse: 0.32613 |  0:38:10s
+
+Early stopping occurred at epoch 53 with best_epoch = 23 and best_validation_rmse = 0.32308
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.14595, validation rmse=0.32663
+FT-Transformer epoch 25: loss=0.12290, validation rmse=0.35882
+FT-Transformer: restored epoch 1 (rmse=0.32663)
+saved results_local\seeds\nvsc_s2.json
+[nvsc seed offset 3]
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.1333
+  epoch  100 | avg train MSE (log1p scale) = 0.1318
+  epoch  150 | avg train MSE (log1p scale) = 0.1305
+  epoch  200 | avg train MSE (log1p scale) = 0.1300
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.17163 | validation_rmse: 0.34101 |  0:00:51s
+epoch 25 | loss: 0.13754 | validation_rmse: 0.32566 |  0:21:49s
+epoch 50 | loss: 0.13469 | validation_rmse: 0.3241  |  0:41:23s
+
+Early stopping occurred at epoch 71 with best_epoch = 41 and best_validation_rmse = 0.32258
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.14670, validation rmse=0.33095
+FT-Transformer epoch 25: loss=0.12302, validation rmse=0.34631
+FT-Transformer: restored epoch 6 (rmse=0.32746)
+saved results_local\seeds\nvsc_s3.json
+[nvsc seed offset 4]
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training XGBoost...
+training Embedding MLP...
+  epoch   50 | avg train MSE (log1p scale) = 0.1336
+  epoch  100 | avg train MSE (log1p scale) = 0.1320
+  epoch  150 | avg train MSE (log1p scale) = 0.1312
+  epoch  200 | avg train MSE (log1p scale) = 0.1306
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.16668 | validation_rmse: 0.33496 |  0:00:44s
+epoch 25 | loss: 0.1384  | validation_rmse: 0.32977 |  0:18:09s
+
+Early stopping occurred at epoch 47 with best_epoch = 17 and best_validation_rmse = 0.32408
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.14637, validation rmse=0.33000
+FT-Transformer epoch 25: loss=0.12291, validation rmse=0.35595
+FT-Transformer: restored epoch 2 (rmse=0.32890)
+saved results_local\seeds\nvsc_s4.json
+nvsc   diagnosis-count  persistence            n=5 0.3647 +- 0.0000  [0.3647, 0.3647]
+nvsc   diagnosis-count  seasonal               n=5 0.4905 +- 0.0000  [0.4905, 0.4905]
+nvsc   diagnosis-count  series-mean            n=5 0.6251 +- 0.0000  [0.6251, 0.6251]
+nvsc   diagnosis-count  XGBoost                n=5 0.3242 +- 0.0005  [0.3239, 0.3250]
+nvsc   diagnosis-count  Embedding MLP          n=5 0.3373 +- 0.0040  [0.3343, 0.3437]
+nvsc   diagnosis-count  Regularized MLP        n=1 0.3824 +- 0.0000  [0.3824, 0.3824]
+nvsc   diagnosis-count  TabNet                 n=5 0.3339 +- 0.0089  [0.3204, 0.3426]
+nvsc   diagnosis-count  FT-Transformer         n=5 0.3465 +- 0.0019  [0.3441, 0.3485]
+results_local\seeds\seed_summary.csv

@@ -1,0 +1,126 @@
+﻿uv : 
+At line:1 char:333
++ ... NG="utf-8"; uv run --extra pretrained python src/pretrained_forecast. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/544 [00:00<?, ?it/s]
+Loading weights:  13%|█▎        | 71/544 [00:00<00:00, 701.42it/s]
+Loading weights:  26%|██▌       | 142/544 [00:00<00:00, 539.13it/s]
+Loading weights:  37%|███▋      | 199/544 [00:00<00:00, 498.91it/s]
+Loading weights:  46%|████▌     | 251/544 [00:00<00:00, 482.77it/s]
+Loading weights:  55%|█████▌    | 301/544 [00:00<00:00, 483.41it/s]
+Loading weights:  64%|██████▍   | 350/544 [00:00<00:00, 465.17it/s]
+Loading weights:  74%|███████▎  | 400/544 [00:00<00:00, 473.68it/s]
+Loading weights:  83%|████████▎ | 452/544 [00:00<00:00, 471.31it/s]
+Loading weights:  92%|█████████▏| 500/544 [00:01<00:00, 468.80it/s]
+Loading weights: 100%|██████████| 544/544 [00:01<00:00, 470.14it/s]
+amazon/chronos-3 on cuda
+
+=== bpc_category ===
+load_panel: category totals
+ shape: (15, 2)
+┌─────────────────────────────────┬────────┐
+│ category                        ┆ total  │
+│ ---                             ┆ ---    │
+│ str                             ┆ i64    │
+╞═════════════════════════════════╪════════╡
+│ Policijos įvykiai               ┆ 836410 │
+│ BPC-GMP                         ┆ 817478 │
+│ GMP įvykiai                     ┆ 193878 │
+│ PGT įvykiai                     ┆ 49106  │
+│ Konsultacija                    ┆ 28338  │
+│ …                               ┆ …      │
+│ BPC-PGT                         ┆ 1298   │
+│ Testavimo pratybos              ┆ 58     │
+│ Pagalba 112                     ┆ 35     │
+│ POLICIJOS pareigūnų korupcija … ┆ 10     │
+│ 116000                          ┆ 1      │
+└─────────────────────────────────┴────────┘
+load_panel: keeping 14 categories (>= 10 events): ['Aplinkosauga', 'BPC TRUKDANTIS', 'BPC-GMP', 'BPC-PGT', 'GMP įvykiai', 'Konsultacija', 'LAKD', 'PGT įvykiai', 'POLICIJOS pareigūnų korupcija *', 'Pagalba 112', 'Policijos įvykiai', 'SPEC tarnybos', 'Testavimo pratybos', 'eCall']
+load_panel: dropping 2 month(s) with a reporting outage (< 10% of typical total events): [24273, 24274]
+load_panel: 62 municipalities x 14 categories x 20 months = 17360 rows, 1966876 total events
+time_split: train 12152 rows (< period 24280), test 2604 rows (>= period 24280)
+  univariate rmsle=0.3993 (persistence 0.4491) [13s]
+  cross      rmsle=0.3950 (persistence 0.4491) [8s]
+
+=== bpc_leaf ===
+load_panel: category totals
+ shape: (154, 2)
+┌──────────┬────────┐
+│ category ┆ total  │
+│ ---      ┆ ---    │
+│ str      ┆ i64    │
+╞══════════╪════════╡
+│ 2.1      ┆ 744843 │
+│ 6.1.2    ┆ 189400 │
+│ 6.7.1    ┆ 162404 │
+│ 6.6.1    ┆ 87728  │
+│ 6.5.4    ┆ 83207  │
+│ …        ┆ …      │
+│ 5.2.5    ┆ 2      │
+│ 12       ┆ 1      │
+│ 6.5      ┆ 1      │
+│ 6.4      ┆ 1      │
+│ 4.5      ┆ 1      │
+└──────────┴────────┘
+load_panel: keeping 148 categories (>= 3 events): ['1', '1.1', '1.2', '1.3', '10', '11', '13', '14', '15', '16', '17', '2', '2.1', '2.2', '3.2', '3.3', '3.4', '3.5', '3.6', '3.7', '3.9', '4', '4.1.1', '4.1.10', '4.1.11', '4.1.12', '4.1.13', '4.1.14', '4.1.15', '4.1.16', '4.1.17', '4.1.2', '4.1.3', '4.1.4', '4.1.5', '4.1.6', '4.1.7', '4.1.8', '4.2.1', '4.3.1', '4.3.10', '4.3.11', '4.3.12', '4.3.13', '4.3.14', '4.3.15', '4.3.16', '4.3.17', '4.3.18', '4.3.19', '4.3.2', '4.3.20', '4.3.21', '4.3.22', '4.3.23', '4.3.24', '4.3.25', '4.3.26', '4.3.27', '4.3.28', '4.3.29', '4.3.3', '4.3.30', '4.3.31', '4.3.4', '4.3.5', '4.3.6', '4.3.7', '4.3.8', '4.3.9', '4.4.1', '4.4.10', '4.4.11', '4.4.12', '4.4.13', '4.4.14', '4.4.15', '4.4.16', '4.4.17', '4.4.18', '4.4.19', '4.4.2', '4.4.20', '4.4.21', '4.4.22', '4.4.23', '4.4.3', '4.4.4', '4.4.5', '4.4.6', '4.4.7', '4.4.8', '4.4.9', '4.5.1', '5.1', '5.2.1', '5.2.2', '5.2.3', '5.2.4', '5.3.1', '5.3.2', '5.3.3', '5.3.4', '5.3.5', '5.3.6', '5.3.7', '5.3.8', '5.4', '5.4.1', '5.4.2', '5.4.3', '5.4.4', '5.4.5', '5.4.6', '5.4.7', '5.5.1', '5.5.2', '6.1', '6.1.1', '6.1.2', '6.1.3', '6.2', '6.2.1', '6.2.2', '6.3.1', '6.3.2', '6.4.1', '6.4.10', '6.4.11', '6.4.2', '6.4.3', '6.4.4', '6.4.5', '6.4.6', '6.4.7', '6.4.8', '6.4.9', '6.5.1', '6.5.2', '6.5.3', '6.5.4', '6.6', '6.6.1', '6.6.2', '6.7', '6.7.1', '6.7.2', '9']
+load_panel: dropping 2 month(s) with a reporting outage (< 10% of typical total events): [24273, 24274]
+load_panel: 62 municipalities x 148 categories x 20 months = 183520 rows, 1966869 total events
+time_split: train 128464 rows (< period 24280), test 27528 rows (>= period 24280)
+  univariate rmsle=0.3161 (persistence 0.3529) [112s]
+  cross      rmsle=0.3118 (persistence 0.3529) [99s]
+
+=== ket_article ===
+load_panel: 140 distinct article labels, keeping 31 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 31 labels x 84 months = 2604 rows, 7764550 total citations
+time_split: train 1798 rows (< period 24275), test 434 rows (>= period 24275)
+  univariate rmsle=0.3989 (persistence 0.4849) [1s]
+  cross      rmsle=0.4018 (persistence 0.4849) [2s]
+
+=== ket_part ===
+load_panel: 446 distinct part labels, keeping 87 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 87 labels x 84 months = 7308 rows, 7749531 total citations
+time_split: train 5046 rows (< period 24275), test 1218 rows (>= period 24275)
+  univariate rmsle=0.5850 (persistence 0.5936) [3s]
+  cross      rmsle=0.5949 (persistence 0.5936) [4s]
+
+=== nvsc ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+  univariate rmsle=0.3353 (persistence 0.3647) [445s]
+  cross      rmsle=0.3378 (persistence 0.3647) [600s]
+shape: (10, 11)
+┌──────────────┬─────────────┬────────────┬──────────┬───┬─────────────┬────────┬─────────┬────────┐
+│ panel        ┆ model       ┆ variant    ┆ rmsle    ┆ … ┆ persistence ┆ n_test ┆ seconds ┆ device │
+│ ---          ┆ ---         ┆ ---        ┆ ---      ┆   ┆ _rmsle      ┆ ---    ┆ ---     ┆ ---    │
+│ str          ┆ str         ┆ str        ┆ f64      ┆   ┆ ---         ┆ i64    ┆ f64     ┆ str    │
+│              ┆             ┆            ┆          ┆   ┆ f64         ┆        ┆         ┆        │
+╞══════════════╪═════════════╪════════════╪══════════╪═══╪═════════════╪════════╪═════════╪════════╡
+│ bpc_category ┆ amazon/chro ┆ univariate ┆ 0.399271 ┆ … ┆ 0.449109    ┆ 2604   ┆ 13.2    ┆ cuda   │
+│              ┆ nos-3       ┆            ┆          ┆   ┆             ┆        ┆         ┆        │
+│ bpc_category ┆ amazon/chro ┆ cross      ┆ 0.394995 ┆ … ┆ 0.449109    ┆ 2604   ┆ 8.2     ┆ cuda   │
+│              ┆ nos-3       ┆            ┆          ┆   ┆             ┆        ┆         ┆        │
+│ bpc_leaf     ┆ amazon/chro ┆ univariate ┆ 0.316067 ┆ … ┆ 0.352856    ┆ 27528  ┆ 111.6   ┆ cuda   │
+│              ┆ nos-3       ┆            ┆          ┆   ┆             ┆        ┆         ┆        │
+│ bpc_leaf     ┆ amazon/chro ┆ cross      ┆ 0.311813 ┆ … ┆ 0.352856    ┆ 27528  ┆ 99.2    ┆ cuda   │
+│              ┆ nos-3       ┆            ┆          ┆   ┆             ┆        ┆         ┆        │
+│ ket_article  ┆ amazon/chro ┆ univariate ┆ 0.398891 ┆ … ┆ 0.484917    ┆ 434    ┆ 1.2     ┆ cuda   │
+│              ┆ nos-3       ┆            ┆          ┆   ┆             ┆        ┆         ┆        │
+│ ket_article  ┆ amazon/chro ┆ cross      ┆ 0.401777 ┆ … ┆ 0.484917    ┆ 434    ┆ 1.6     ┆ cuda   │
+│              ┆ nos-3       ┆            ┆          ┆   ┆             ┆        ┆         ┆        │
+│ ket_part     ┆ amazon/chro ┆ univariate ┆ 0.585033 ┆ … ┆ 0.59359     ┆ 1218   ┆ 2.9     ┆ cuda   │
+│              ┆ nos-3       ┆            ┆          ┆   ┆             ┆        ┆         ┆        │
+│ ket_part     ┆ amazon/chro ┆ cross      ┆ 0.594919 ┆ … ┆ 0.59359     ┆ 1218   ┆ 3.9     ┆ cuda   │
+│              ┆ nos-3       ┆            ┆          ┆   ┆             ┆        ┆         ┆        │
+│ nvsc         ┆ amazon/chro ┆ univariate ┆ 0.335284 ┆ … ┆ 0.364689    ┆ 212158 ┆ 445.1   ┆ cuda   │
+│              ┆ nos-3       ┆            ┆          ┆   ┆             ┆        ┆         ┆        │
+│ nvsc         ┆ amazon/chro ┆ cross      ┆ 0.337782 ┆ … ┆ 0.364689    ┆ 212158 ┆ 599.6   ┆ cuda   │
+│              ┆ nos-3       ┆            ┆          ┆   ┆             ┆        ┆         ┆        │
+└──────────────┴─────────────┴────────────┴──────────┴───┴─────────────┴────────┴─────────┴────────┘
+wrote results_local\pretrained\pretrained_forecast.png

@@ -1,0 +1,254 @@
+
+=== BPC forecast (category) ===
+load_panel: category totals
+ shape: (15, 2)
+┌─────────────────────────────────┬────────┐
+│ category                        ┆ total  │
+│ ---                             ┆ ---    │
+│ str                             ┆ i64    │
+╞═════════════════════════════════╪════════╡
+│ Policijos įvykiai               ┆ 836410 │
+│ BPC-GMP                         ┆ 817478 │
+│ GMP įvykiai                     ┆ 193878 │
+│ PGT įvykiai                     ┆ 49106  │
+│ Konsultacija                    ┆ 28338  │
+│ …                               ┆ …      │
+│ BPC-PGT                         ┆ 1298   │
+│ Testavimo pratybos              ┆ 58     │
+│ Pagalba 112                     ┆ 35     │
+│ POLICIJOS pareigūnų korupcija … ┆ 10     │
+│ 116000                          ┆ 1      │
+└─────────────────────────────────┴────────┘
+load_panel: keeping 14 categories (>= 10 events): ['Aplinkosauga', 'BPC TRUKDANTIS', 'BPC-GMP', 'BPC-PGT', 'GMP įvykiai', 'Konsultacija', 'LAKD', 'PGT įvykiai', 'POLICIJOS pareigūnų korupcija *', 'Pagalba 112', 'Policijos įvykiai', 'SPEC tarnybos', 'Testavimo pratybos', 'eCall']
+load_panel: dropping 2 month(s) with a reporting outage (< 10% of typical total events): [24273, 24274]
+load_panel: 62 municipalities x 14 categories x 20 months = 17360 rows, 1966876 total events
+time_split: train 12152 rows (< period 24280), test 2604 rows (>= period 24280)
+  epoch   50 | avg train MSE (log1p scale) = 0.3015
+  epoch  100 | avg train MSE (log1p scale) = 0.2506
+  epoch  150 | avg train MSE (log1p scale) = 0.2259
+  epoch  200 | avg train MSE (log1p scale) = 0.2146
+  epoch   50 | avg train loss = 0.6979
+  epoch  100 | avg train loss = 0.6094
+  epoch  150 | avg train loss = 0.5638
+  epoch  200 | avg train loss = 0.5265
+Training TabNet...
+/workspace/term_paper/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 5.03583 | validation_rmse: 2.22065 |  0:00:01s
+epoch 25 | loss: 0.51114 | validation_rmse: 2.00777 |  0:00:08s
+epoch 50 | loss: 0.31083 | validation_rmse: 0.78688 |  0:00:15s
+epoch 75 | loss: 0.26098 | validation_rmse: 0.61192 |  0:00:23s
+epoch 100| loss: 0.23422 | validation_rmse: 0.6709  |  0:00:31s
+
+Early stopping occurred at epoch 110 with best_epoch = 80 and best_validation_rmse = 0.39707
+/workspace/term_paper/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=2.02134, validation rmse=0.85190
+FT-Transformer epoch 25: loss=0.16550, validation rmse=0.39036
+FT-Transformer epoch 50: loss=0.10952, validation rmse=0.45533
+FT-Transformer: restored epoch 36 (rmse=0.37259)
+
+=== BPC forecast (leaf) ===
+load_panel: category totals
+ shape: (154, 2)
+┌──────────┬────────┐
+│ category ┆ total  │
+│ ---      ┆ ---    │
+│ str      ┆ i64    │
+╞══════════╪════════╡
+│ 2.1      ┆ 744843 │
+│ 6.1.2    ┆ 189400 │
+│ 6.7.1    ┆ 162404 │
+│ 6.6.1    ┆ 87728  │
+│ 6.5.4    ┆ 83207  │
+│ …        ┆ …      │
+│ 5.3      ┆ 2      │
+│ 12       ┆ 1      │
+│ 6.4      ┆ 1      │
+│ 4.5      ┆ 1      │
+│ 6.5      ┆ 1      │
+└──────────┴────────┘
+load_panel: keeping 148 categories (>= 3 events): ['1', '1.1', '1.2', '1.3', '10', '11', '13', '14', '15', '16', '17', '2', '2.1', '2.2', '3.2', '3.3', '3.4', '3.5', '3.6', '3.7', '3.9', '4', '4.1.1', '4.1.10', '4.1.11', '4.1.12', '4.1.13', '4.1.14', '4.1.15', '4.1.16', '4.1.17', '4.1.2', '4.1.3', '4.1.4', '4.1.5', '4.1.6', '4.1.7', '4.1.8', '4.2.1', '4.3.1', '4.3.10', '4.3.11', '4.3.12', '4.3.13', '4.3.14', '4.3.15', '4.3.16', '4.3.17', '4.3.18', '4.3.19', '4.3.2', '4.3.20', '4.3.21', '4.3.22', '4.3.23', '4.3.24', '4.3.25', '4.3.26', '4.3.27', '4.3.28', '4.3.29', '4.3.3', '4.3.30', '4.3.31', '4.3.4', '4.3.5', '4.3.6', '4.3.7', '4.3.8', '4.3.9', '4.4.1', '4.4.10', '4.4.11', '4.4.12', '4.4.13', '4.4.14', '4.4.15', '4.4.16', '4.4.17', '4.4.18', '4.4.19', '4.4.2', '4.4.20', '4.4.21', '4.4.22', '4.4.23', '4.4.3', '4.4.4', '4.4.5', '4.4.6', '4.4.7', '4.4.8', '4.4.9', '4.5.1', '5.1', '5.2.1', '5.2.2', '5.2.3', '5.2.4', '5.3.1', '5.3.2', '5.3.3', '5.3.4', '5.3.5', '5.3.6', '5.3.7', '5.3.8', '5.4', '5.4.1', '5.4.2', '5.4.3', '5.4.4', '5.4.5', '5.4.6', '5.4.7', '5.5.1', '5.5.2', '6.1', '6.1.1', '6.1.2', '6.1.3', '6.2', '6.2.1', '6.2.2', '6.3.1', '6.3.2', '6.4.1', '6.4.10', '6.4.11', '6.4.2', '6.4.3', '6.4.4', '6.4.5', '6.4.6', '6.4.7', '6.4.8', '6.4.9', '6.5.1', '6.5.2', '6.5.3', '6.5.4', '6.6', '6.6.1', '6.6.2', '6.7', '6.7.1', '6.7.2', '9']
+load_panel: dropping 2 month(s) with a reporting outage (< 10% of typical total events): [24273, 24274]
+load_panel: 62 municipalities x 148 categories x 20 months = 183520 rows, 1966869 total events
+time_split: train 128464 rows (< period 24280), test 27528 rows (>= period 24280)
+  epoch   50 | avg train MSE (log1p scale) = 0.1113
+  epoch  100 | avg train MSE (log1p scale) = 0.1075
+  epoch  150 | avg train MSE (log1p scale) = 0.1013
+  epoch  200 | avg train MSE (log1p scale) = 0.0986
+  epoch   50 | avg train loss = 0.2407
+  epoch  100 | avg train loss = 0.2309
+  epoch  150 | avg train loss = 0.2269
+  epoch  200 | avg train loss = 0.2280
+Training TabNet...
+/workspace/term_paper/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 0.53176 | validation_rmse: 0.52929 |  0:00:03s
+epoch 25 | loss: 0.13542 | validation_rmse: 1.16024 |  0:01:31s
+
+Early stopping occurred at epoch 30 with best_epoch = 0 and best_validation_rmse = 0.52929
+/workspace/term_paper/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=0.21426, validation rmse=0.34332
+FT-Transformer epoch 25: loss=0.06931, validation rmse=0.32674
+FT-Transformer: restored epoch 4 (rmse=0.29914)
+/workspace/term_paper/bpc_forecast.png
+
+=== KET forecast (article) ===
+load_panel: 140 distinct article labels, keeping 31 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 31 labels x 84 months = 2604 rows, 7764550 total citations
+time_split: train 1798 rows (< period 24275), test 434 rows (>= period 24275)
+  epoch   50 | avg train MSE (log1p scale) = 0.3372
+  epoch  100 | avg train MSE (log1p scale) = 0.3125
+  epoch  150 | avg train MSE (log1p scale) = 0.3258
+  epoch  200 | avg train MSE (log1p scale) = 0.2820
+  epoch   50 | avg train loss = 1.0643
+  epoch  100 | avg train loss = 0.7896
+  epoch  150 | avg train loss = 0.7308
+  epoch  200 | avg train loss = 0.6334
+Training TabNet...
+/workspace/term_paper/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 26.33268| validation_rmse: 4.62272 |  0:00:00s
+epoch 25 | loss: 1.60942 | validation_rmse: 1.54495 |  0:00:01s
+epoch 50 | loss: 0.49994 | validation_rmse: 0.86778 |  0:00:02s
+epoch 75 | loss: 0.33838 | validation_rmse: 0.76139 |  0:00:03s
+
+Early stopping occurred at epoch 98 with best_epoch = 68 and best_validation_rmse = 0.71976
+/workspace/term_paper/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=16.59047, validation rmse=3.26971
+FT-Transformer epoch 25: loss=2.17119, validation rmse=1.84987
+FT-Transformer epoch 50: loss=0.82919, validation rmse=1.35756
+FT-Transformer epoch 75: loss=0.35907, validation rmse=1.02558
+FT-Transformer epoch 100: loss=0.18528, validation rmse=0.87057
+FT-Transformer epoch 125: loss=0.13844, validation rmse=0.82273
+FT-Transformer epoch 150: loss=0.10786, validation rmse=0.80476
+FT-Transformer epoch 175: loss=0.09351, validation rmse=0.83318
+FT-Transformer: restored epoch 145 (rmse=0.72480)
+
+=== KET forecast (part) ===
+load_panel: 446 distinct part labels, keeping 87 (>= 500 citations overall)
+load_panel: dropping 1 incomplete/outage month(s) (< 10% of typical total citations): [24289]
+load_panel: 87 labels x 84 months = 7308 rows, 7749531 total citations
+time_split: train 5046 rows (< period 24275), test 1218 rows (>= period 24275)
+  epoch   50 | avg train MSE (log1p scale) = 0.4308
+  epoch  100 | avg train MSE (log1p scale) = 0.3527
+  epoch  150 | avg train MSE (log1p scale) = 0.3120
+  epoch  200 | avg train MSE (log1p scale) = 0.2850
+  epoch   50 | avg train loss = 0.9861
+  epoch  100 | avg train loss = 0.8084
+  epoch  150 | avg train loss = 0.7024
+  epoch  200 | avg train loss = 0.6603
+Training TabNet...
+/workspace/term_paper/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 17.8543 | validation_rmse: 4.07113 |  0:00:00s
+epoch 25 | loss: 0.59066 | validation_rmse: 1.1364  |  0:00:03s
+epoch 50 | loss: 0.36639 | validation_rmse: 0.97545 |  0:00:07s
+epoch 75 | loss: 0.30523 | validation_rmse: 0.9094  |  0:00:10s
+epoch 100| loss: 0.29091 | validation_rmse: 0.91797 |  0:00:14s
+epoch 125| loss: 0.26831 | validation_rmse: 0.86878 |  0:00:18s
+epoch 150| loss: 0.25    | validation_rmse: 1.16911 |  0:00:21s
+epoch 175| loss: 0.24803 | validation_rmse: 0.92625 |  0:00:25s
+
+Early stopping occurred at epoch 186 with best_epoch = 156 and best_validation_rmse = 0.84581
+/workspace/term_paper/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=7.94150, validation rmse=2.47731
+FT-Transformer epoch 25: loss=0.37361, validation rmse=1.04413
+FT-Transformer epoch 50: loss=0.18067, validation rmse=0.90550
+FT-Transformer epoch 75: loss=0.13859, validation rmse=0.86500
+FT-Transformer epoch 100: loss=0.10477, validation rmse=0.87409
+FT-Transformer epoch 125: loss=0.08569, validation rmse=0.84705
+FT-Transformer: restored epoch 109 (rmse=0.81911)
+/workspace/term_paper/ket_forecast.png
+
+=== NOTAM forecast ===
+load_panel: 41 recurring zones (>= 30 bookings), 2024-08-12 to 2026-09-27, 31857 zone-days, 10531 positive
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+Training embedding MLP...
+  epoch   10 | avg train BCE = 0.2581
+  epoch   20 | avg train BCE = 0.2529
+  epoch   30 | avg train BCE = 0.2502
+  epoch   40 | avg train BCE = 0.2484
+  epoch   50 | avg train BCE = 0.2467
+  epoch   60 | avg train BCE = 0.2451
+  epoch   70 | avg train BCE = 0.2434
+  epoch   80 | avg train BCE = 0.2418
+  epoch   90 | avg train BCE = 0.2400
+  epoch  100 | avg train BCE = 0.2382
+  epoch  110 | avg train BCE = 0.2363
+  epoch  120 | avg train BCE = 0.2345
+  epoch  130 | avg train BCE = 0.2328
+  epoch  140 | avg train BCE = 0.2310
+  epoch  150 | avg train BCE = 0.2292
+  epoch  160 | avg train BCE = 0.2277
+  epoch  170 | avg train BCE = 0.2262
+  epoch  180 | avg train BCE = 0.2249
+  epoch  190 | avg train BCE = 0.2236
+  epoch  200 | avg train BCE = 0.2225
+  epoch  210 | avg train BCE = 0.2214
+  epoch  220 | avg train BCE = 0.2206
+  epoch  230 | avg train BCE = 0.2199
+  epoch  240 | avg train BCE = 0.2192
+  epoch  250 | avg train BCE = 0.2187
+Training regularized MLP...
+  epoch   50 | avg train loss = 0.2612
+  epoch  100 | avg train loss = 0.2558
+  epoch  150 | avg train loss = 0.2520
+  epoch  200 | avg train loss = 0.2479
+  epoch  250 | avg train loss = 0.2458
+Training TabNet...
+/workspace/term_paper/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 0.39035 | validation_auc: 0.91838 |  0:00:00s
+epoch 25 | loss: 0.21713 | validation_auc: 0.94978 |  0:00:16s
+epoch 50 | loss: 0.1986  | validation_auc: 0.94919 |  0:00:30s
+epoch 75 | loss: 0.18024 | validation_auc: 0.94808 |  0:00:41s
+epoch 100| loss: 0.17141 | validation_auc: 0.94415 |  0:00:55s
+
+Early stopping occurred at epoch 123 with best_epoch = 93 and best_validation_auc = 0.95147
+/workspace/term_paper/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=0.27750, validation auc=0.93640
+FT-Transformer epoch 25: loss=0.17935, validation auc=0.96137
+FT-Transformer epoch 50: loss=0.13592, validation auc=0.94980
+FT-Transformer: restored epoch 29 (auc=0.96251)
+/workspace/term_paper/notam_forecast.png
+
+=== NVSC forecast ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+  epoch   50 | avg train MSE (log1p scale) = 0.1332
+  epoch  100 | avg train MSE (log1p scale) = 0.1316
+  epoch  150 | avg train MSE (log1p scale) = 0.1304
+  epoch  200 | avg train MSE (log1p scale) = 0.1299
+  epoch   50 | avg train loss = 0.1682
+  epoch  100 | avg train loss = 0.1689
+  epoch  150 | avg train loss = 0.1683
+  epoch  200 | avg train loss = 0.1682
+Training TabNet...
+/workspace/term_paper/.venv/lib/python3.14/site-packages/pytorch_tabnet/abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+epoch 0  | loss: 0.19805 | validation_rmse: 0.3531  |  0:00:24s
+epoch 25 | loss: 0.13645 | validation_rmse: 0.32221 |  0:10:03s
+epoch 50 | loss: 0.13568 | validation_rmse: 0.32882 |  0:19:42s
+
+Early stopping occurred at epoch 53 with best_epoch = 23 and best_validation_rmse = 0.32192
+/workspace/term_paper/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+Training FT-Transformer...
+FT-Transformer epoch 1: loss=0.14599, validation rmse=0.33108
+FT-Transformer epoch 25: loss=0.12312, validation rmse=0.35074
+FT-Transformer: restored epoch 3 (rmse=0.32756)
+saved /workspace/term_paper/cache/nvsc_predictions.npz
+/workspace/term_paper/nvsc_forecast.png

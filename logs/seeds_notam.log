@@ -1,0 +1,232 @@
+[notam seed offset 0]
+already done (results_local\seeds\notam_s0.json)
+[notam seed offset 1]
+
+=== NOTAM forecast (horizon 1) ===
+load_panel: 41 recurring zones (>= 30 bookings), 2024-08-12 to 2026-09-27, 31857 zone-days, 10531 positive
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+training XGBoost...
+training Embedding MLP...
+  epoch   10 | avg train BCE = 0.2569
+  epoch   20 | avg train BCE = 0.2527
+  epoch   30 | avg train BCE = 0.2507
+  epoch   40 | avg train BCE = 0.2490
+  epoch   50 | avg train BCE = 0.2475
+  epoch   60 | avg train BCE = 0.2460
+  epoch   70 | avg train BCE = 0.2444
+  epoch   80 | avg train BCE = 0.2429
+  epoch   90 | avg train BCE = 0.2413
+  epoch  100 | avg train BCE = 0.2396
+  epoch  110 | avg train BCE = 0.2378
+  epoch  120 | avg train BCE = 0.2359
+  epoch  130 | avg train BCE = 0.2340
+  epoch  140 | avg train BCE = 0.2321
+  epoch  150 | avg train BCE = 0.2302
+  epoch  160 | avg train BCE = 0.2287
+  epoch  170 | avg train BCE = 0.2272
+  epoch  180 | avg train BCE = 0.2259
+  epoch  190 | avg train BCE = 0.2248
+  epoch  200 | avg train BCE = 0.2237
+  epoch  210 | avg train BCE = 0.2230
+  epoch  220 | avg train BCE = 0.2221
+  epoch  230 | avg train BCE = 0.2213
+  epoch  240 | avg train BCE = 0.2206
+  epoch  250 | avg train BCE = 0.2200
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.2608
+  epoch  100 | avg train loss = 0.2570
+  epoch  150 | avg train loss = 0.2511
+  epoch  200 | avg train loss = 0.2462
+  epoch  250 | avg train loss = 0.2421
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.40237 | validation_auc: 0.92151 |  0:00:01s
+epoch 25 | loss: 0.22062 | validation_auc: 0.94851 |  0:00:29s
+epoch 50 | loss: 0.19559 | validation_auc: 0.95602 |  0:00:58s
+epoch 75 | loss: 0.17593 | validation_auc: 0.9541  |  0:01:26s
+
+Early stopping occurred at epoch 94 with best_epoch = 64 and best_validation_auc = 0.95721
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.27342, validation auc=0.93646
+FT-Transformer epoch 25: loss=0.18176, validation auc=0.96021
+FT-Transformer epoch 50: loss=0.13546, validation auc=0.95213
+FT-Transformer: restored epoch 26 (auc=0.96113)
+saved results_local\seeds\notam_s1.json
+[notam seed offset 2]
+
+=== NOTAM forecast (horizon 1) ===
+load_panel: 41 recurring zones (>= 30 bookings), 2024-08-12 to 2026-09-27, 31857 zone-days, 10531 positive
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+training XGBoost...
+training Embedding MLP...
+  epoch   10 | avg train BCE = 0.2565
+  epoch   20 | avg train BCE = 0.2528
+  epoch   30 | avg train BCE = 0.2507
+  epoch   40 | avg train BCE = 0.2489
+  epoch   50 | avg train BCE = 0.2473
+  epoch   60 | avg train BCE = 0.2456
+  epoch   70 | avg train BCE = 0.2438
+  epoch   80 | avg train BCE = 0.2418
+  epoch   90 | avg train BCE = 0.2397
+  epoch  100 | avg train BCE = 0.2375
+  epoch  110 | avg train BCE = 0.2353
+  epoch  120 | avg train BCE = 0.2334
+  epoch  130 | avg train BCE = 0.2317
+  epoch  140 | avg train BCE = 0.2301
+  epoch  150 | avg train BCE = 0.2287
+  epoch  160 | avg train BCE = 0.2273
+  epoch  170 | avg train BCE = 0.2261
+  epoch  180 | avg train BCE = 0.2249
+  epoch  190 | avg train BCE = 0.2237
+  epoch  200 | avg train BCE = 0.2226
+  epoch  210 | avg train BCE = 0.2214
+  epoch  220 | avg train BCE = 0.2203
+  epoch  230 | avg train BCE = 0.2193
+  epoch  240 | avg train BCE = 0.2184
+  epoch  250 | avg train BCE = 0.2176
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.2620
+  epoch  100 | avg train loss = 0.2562
+  epoch  150 | avg train loss = 0.2490
+  epoch  200 | avg train loss = 0.2443
+  epoch  250 | avg train loss = 0.2384
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.35969 | validation_auc: 0.91253 |  0:00:01s
+epoch 25 | loss: 0.21875 | validation_auc: 0.94426 |  0:00:31s
+epoch 50 | loss: 0.1949  | validation_auc: 0.94201 |  0:01:01s
+epoch 75 | loss: 0.17971 | validation_auc: 0.94153 |  0:01:31s
+epoch 100| loss: 0.16117 | validation_auc: 0.94292 |  0:02:01s
+
+Early stopping occurred at epoch 100 with best_epoch = 70 and best_validation_auc = 0.94777
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.27642, validation auc=0.93591
+FT-Transformer epoch 25: loss=0.18194, validation auc=0.95848
+FT-Transformer: restored epoch 18 (auc=0.96177)
+saved results_local\seeds\notam_s2.json
+[notam seed offset 3]
+
+=== NOTAM forecast (horizon 1) ===
+load_panel: 41 recurring zones (>= 30 bookings), 2024-08-12 to 2026-09-27, 31857 zone-days, 10531 positive
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+training XGBoost...
+training Embedding MLP...
+  epoch   10 | avg train BCE = 0.2543
+  epoch   20 | avg train BCE = 0.2518
+  epoch   30 | avg train BCE = 0.2500
+  epoch   40 | avg train BCE = 0.2486
+  epoch   50 | avg train BCE = 0.2473
+  epoch   60 | avg train BCE = 0.2462
+  epoch   70 | avg train BCE = 0.2450
+  epoch   80 | avg train BCE = 0.2438
+  epoch   90 | avg train BCE = 0.2425
+  epoch  100 | avg train BCE = 0.2410
+  epoch  110 | avg train BCE = 0.2395
+  epoch  120 | avg train BCE = 0.2378
+  epoch  130 | avg train BCE = 0.2360
+  epoch  140 | avg train BCE = 0.2341
+  epoch  150 | avg train BCE = 0.2323
+  epoch  160 | avg train BCE = 0.2305
+  epoch  170 | avg train BCE = 0.2287
+  epoch  180 | avg train BCE = 0.2271
+  epoch  190 | avg train BCE = 0.2256
+  epoch  200 | avg train BCE = 0.2243
+  epoch  210 | avg train BCE = 0.2230
+  epoch  220 | avg train BCE = 0.2219
+  epoch  230 | avg train BCE = 0.2209
+  epoch  240 | avg train BCE = 0.2200
+  epoch  250 | avg train BCE = 0.2192
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.2650
+  epoch  100 | avg train loss = 0.2594
+  epoch  150 | avg train loss = 0.2538
+  epoch  200 | avg train loss = 0.2492
+  epoch  250 | avg train loss = 0.2433
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.3727  | validation_auc: 0.91973 |  0:00:01s
+epoch 25 | loss: 0.21996 | validation_auc: 0.94786 |  0:00:31s
+epoch 50 | loss: 0.19859 | validation_auc: 0.95333 |  0:01:01s
+epoch 75 | loss: 0.18702 | validation_auc: 0.9514  |  0:01:31s
+
+Early stopping occurred at epoch 79 with best_epoch = 49 and best_validation_auc = 0.95716
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.27771, validation auc=0.93851
+FT-Transformer epoch 25: loss=0.17872, validation auc=0.95928
+FT-Transformer epoch 50: loss=0.13292, validation auc=0.95212
+FT-Transformer: restored epoch 22 (auc=0.96180)
+saved results_local\seeds\notam_s3.json
+[notam seed offset 4]
+
+=== NOTAM forecast (horizon 1) ===
+load_panel: 41 recurring zones (>= 30 bookings), 2024-08-12 to 2026-09-27, 31857 zone-days, 10531 positive
+time_split: train 24518 rows (< 2026-05-02), test 6109 rows (>= 2026-05-02)
+training XGBoost...
+training Embedding MLP...
+  epoch   10 | avg train BCE = 0.2549
+  epoch   20 | avg train BCE = 0.2516
+  epoch   30 | avg train BCE = 0.2498
+  epoch   40 | avg train BCE = 0.2484
+  epoch   50 | avg train BCE = 0.2469
+  epoch   60 | avg train BCE = 0.2453
+  epoch   70 | avg train BCE = 0.2435
+  epoch   80 | avg train BCE = 0.2415
+  epoch   90 | avg train BCE = 0.2394
+  epoch  100 | avg train BCE = 0.2372
+  epoch  110 | avg train BCE = 0.2349
+  epoch  120 | avg train BCE = 0.2326
+  epoch  130 | avg train BCE = 0.2301
+  epoch  140 | avg train BCE = 0.2280
+  epoch  150 | avg train BCE = 0.2261
+  epoch  160 | avg train BCE = 0.2244
+  epoch  170 | avg train BCE = 0.2232
+  epoch  180 | avg train BCE = 0.2221
+  epoch  190 | avg train BCE = 0.2212
+  epoch  200 | avg train BCE = 0.2205
+  epoch  210 | avg train BCE = 0.2199
+  epoch  220 | avg train BCE = 0.2194
+  epoch  230 | avg train BCE = 0.2190
+  epoch  240 | avg train BCE = 0.2186
+  epoch  250 | avg train BCE = 0.2182
+training Regularized MLP...
+  epoch   50 | avg train loss = 0.2633
+  epoch  100 | avg train loss = 0.2574
+  epoch  150 | avg train loss = 0.2529
+  epoch  200 | avg train loss = 0.2504
+  epoch  250 | avg train loss = 0.2455
+training TabNet...
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cuda
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+epoch 0  | loss: 0.37385 | validation_auc: 0.9198  |  0:00:01s
+epoch 25 | loss: 0.2354  | validation_auc: 0.94322 |  0:00:31s
+epoch 50 | loss: 0.21923 | validation_auc: 0.9447  |  0:01:01s
+epoch 75 | loss: 0.20561 | validation_auc: 0.94747 |  0:01:31s
+epoch 100| loss: 0.19906 | validation_auc: 0.9476  |  0:02:00s
+
+Early stopping occurred at epoch 120 with best_epoch = 90 and best_validation_auc = 0.95137
+training FT-Transformer...
+FT-Transformer epoch 1: loss=0.27241, validation auc=0.93760
+FT-Transformer epoch 25: loss=0.17958, validation auc=0.95888
+FT-Transformer epoch 50: loss=0.13673, validation auc=0.95529
+FT-Transformer: restored epoch 29 (auc=0.96114)
+saved results_local\seeds\notam_s4.json
+notam  zone-activation  always-inactive        n=5 0.5000 +- 0.0000  [0.5000, 0.5000]
+notam  zone-activation  yesterday-persistence  n=5 0.8445 +- 0.0000  [0.8445, 0.8445]
+notam  zone-activation  zone-rate              n=5 0.7466 +- 0.0000  [0.7466, 0.7466]
+notam  zone-activation  XGBoost                n=5 0.9435 +- 0.0004  [0.9429, 0.9440]
+notam  zone-activation  Embedding MLP          n=5 0.9358 +- 0.0020  [0.9342, 0.9391]
+notam  zone-activation  Regularized MLP        n=5 0.9332 +- 0.0017  [0.9316, 0.9356]
+notam  zone-activation  TabNet                 n=5 0.9284 +- 0.0024  [0.9248, 0.9313]
+notam  zone-activation  FT-Transformer         n=5 0.9359 +- 0.0020  [0.9332, 0.9386]
+results_local\seeds\seed_summary.csv

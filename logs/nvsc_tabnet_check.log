@@ -1,0 +1,16 @@
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\abstract_model.py:82: UserWarning: Device used : cpu
+  warnings.warn(f"Device used : {self.device}")
+C:\Users\Marius\university\term_paper\.venv\Lib\site-packages\pytorch_tabnet\callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+epoch 0  | loss: 0.18527 | validation_rmse: 0.34437 |  0:00:21s
+epoch 25 | loss: 0.13678 | validation_rmse: 0.32584 |  0:09:14s
+
+Early stopping occurred at epoch 46 with best_epoch = 16 and best_validation_rmse = 0.32464
+predicted counts: min=0.000 p50=0.023 p99=13.87 p99.9=106.17 max=776.94
+log1p(max pred) = 6.657  (log1p(max train count) = 7.923)
+best_epoch=16  best validation_rmse=0.32464
+RMSLE vs test counts = 0.3371  (previous TabNet 0.4349, XGBoost 0.3251)

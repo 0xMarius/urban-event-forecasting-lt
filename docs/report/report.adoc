@@ -1,0 +1,931 @@
+= Forecasting urban events in Lithuania's regions
+Marius Marmakas
+:toc:
+:toclevels: 2
+:sectnums:
+:figure-caption: Figure
+:table-caption: Table
+:imagesdir: ../..
+
+// =============================================================================
+// PROOFREADING NOTES (AsciiDoc comments: they are not exported to Word)
+// - Main comparison numbers: 5-seed local run (results_local/seeds/seed_summary.csv,
+//   per-seed results_local/seeds/<dataset>_s<k>.json, charts results_local/seeds/*_seeds.png),
+//   produced by `uv run python horizon_experiment.py --seeds 5`.
+// - Weather numbers: single-seed Vast.ai run (results_vast/weather/logs/*.log).
+// - Correlation counts come from results_local/exog_correlations/*.csv.
+// - Supervisor feedback of 2026-12-21 applied: chapter titles in capitals, Lithuanian
+//   summary, glossary, no bold paragraph titles, related-work and method-summary tables,
+//   bordered tables (apply_template.py), tasks as in the topic proposal, one final chapter
+//   with results, conclusions and future work, appendices (code, AI declaration, topic).
+// - Fill in the defence date in both abstract tables ("(defence date)").
+// - In Word/ONLYOFFICE: update fields (F9) for the table of contents and page count.
+// =============================================================================
+
+// Cover page: taken from the VDU template by docs/report/apply_template.py
+// (run by build_docx.sh), so it is not written here. Page breaks before chapters
+// come from the template's Heading 1 style. ABSTRACT, SANTRAUKA, the glossary and
+// the appendices are unnumbered (pagebreak.lua).
+
+[discrete]
+== ABSTRACT
+
+[cols="1,2",frame=none,grid=none]
+|===
+|Author |Marius Marmakas
+|Title |Forecasting urban events in Lithuania's regions
+|Supervisor |Lekt. Monika Briedienė
+|Presented at |Vytautas Magnus University, Faculty of Informatics, Kaunas, (defence date)
+|Number of pages |(filled in by Word)
+|Number of appendices |(counted by the build)
+|===
+
+This term paper identifies deep learning methods for forecasting urban and public-sector events in Lithuania from open government data, and examines whether they improve forecasts compared with simple baselines and gradient-boosted trees.
+
+Four open government datasets from the experimental "Spinta" platform (get.data.gov.lt) were turned into time-ordered panels: 112 emergency calls (BPC), road-traffic offence citations (KET), infectious-disease cases (NVSC) and daily activation of military airspace restriction zones (NOTAM).
+
+On each panel, naive baselines, two gradient-boosted tree models, six neural networks and three versions of the pretrained tabular foundation model TabPFN were trained on the same lag and calendar features with five random seeds, evaluated on the most recent 20% of the time range, and compared at forecast horizons of up to 12 months.
+
+No method was best on every dataset. On the two large panels, XGBoost was best at every horizon (11.1% better than persistence on the infectious-disease panel; ROC AUC 0.944 against 0.844 on the airspace panel). On the short 112 call panels and the trending traffic offence article panel, only TabPFN-3.5 and TabPFN-4 clearly beat the naive baselines in every run; the other neural networks were at best tied with the baselines and failed on the trending panel. Monthly weather features did not improve the forecasts consistently.
+
+The results support gradient-boosted trees and naive baselines as the default for long panels, and pretrained tabular foundation models for short panels with few rows.
+
+Keywords: time series forecasting, tabular deep learning, tabular foundation models, open government data, TabPFN, XGBoost.
+
+[discrete]
+== SANTRAUKA
+
+[cols="1,2",frame=none,grid=none]
+|===
+|Autorius |Marius Marmakas
+|Pavadinimas |Miesto įvykių prognozavimas Lietuvos regionuose
+|Vadovas |lekt. Monika Briedienė
+|Pristatyta |Vytauto Didžiojo universitetas, Informatikos fakultetas, Kaunas, (gynimo data)
+|Puslapių skaičius |(užpildo Word)
+|Priedų skaičius |(suskaičiuojama)
+|===
+
+Šiame kursiniame darbe ieškoma giliojo mokymosi metodų, tinkamų miesto ir viešojo sektoriaus įvykiams Lietuvoje prognozuoti iš atvirųjų valdžios duomenų, ir tiriama, ar jie prognozuoja tiksliau nei paprasti baziniai metodai ir gradientinio stiprinimo sprendimų medžiai.
+
+Keturi eksperimentinės platformos „Spinta“ (get.data.gov.lt) atvirųjų duomenų rinkiniai paversti laiko tvarka išdėstytomis panelėmis: 112 pagalbos skambučiai (BPC), Kelių eismo taisyklių pažeidimai (KET), užkrečiamųjų ligų atvejai (NVSC) ir kasdienis karinių oro erdvės apribojimo zonų aktyvavimas (NOTAM).
+
+Kiekvienoje panelėje su tais pačiais vėlinimų ir kalendoriaus požymiais buvo apmokyti naivūs baziniai metodai, du gradientinio stiprinimo medžių modeliai, šeši neuroniniai tinklai ir trys iš anksto apmokyto lentelinių duomenų bazinio modelio TabPFN versijos. Kiekvienas modelis paleistas su penkiomis atsitiktinėmis sėklomis, įvertintas su naujausiais 20 % laikotarpio duomenų ir palygintas prognozuojant iki 12 mėnesių į priekį.
+
+Nė vienas metodas nebuvo geriausias visuose duomenų rinkiniuose. Dviejose didelėse panelėse XGBoost buvo geriausias visais prognozės horizontais (užkrečiamųjų ligų panelėje 11,1 % tikslesnis už paskutinės reikšmės kartojimą; oro erdvės panelėje ROC AUC 0,944, palyginti su 0,844). Trumpose 112 skambučių panelėse ir augančioje KET straipsnių panelėje naivius bazinius metodus visuose paleidimuose aiškiai lenkė tik TabPFN-3.5 ir TabPFN-4; kiti neuroniniai tinklai geriausiu atveju jiems prilygo, o augančioje panelėje jiems nepavyko. Mėnesiniai orų požymiai prognozių nuosekliai nepagerino.
+
+Rezultatai rodo, kad ilgoms panelėms numatytuoju pasirinkimu verta laikyti gradientinio stiprinimo medžius ir naivius bazinius metodus, o trumpoms panelėms su nedaug eilučių – iš anksto apmokytus lentelinių duomenų bazinius modelius.
+
+Raktiniai žodžiai: laiko eilučių prognozavimas, gilusis mokymasis lenteliniams duomenims, lentelinių duomenų baziniai modeliai, atvirieji valdžios duomenys, TabPFN, XGBoost.
+
+[discrete]
+== GLOSSARY OF TERMS AND ABBREVIATIONS
+
+[cols="1,3",options="header"]
+|===
+|Term or abbreviation |Meaning
+
+|AI |Artificial intelligence.
+|BPC |Bendrasis pagalbos centras (Emergency Response Centre); in this work, the panel of 112 emergency calls.
+|CatBoost |A gradient-boosted decision tree library that encodes categorical features with ordered target statistics.
+|Context (TabPFN) |The labelled training rows that TabPFN receives in one forward pass instead of being trained on them.
+|DL |Deep learning.
+|Embedding |A learned vector that represents a category (for example a municipality) or a numerical value inside a neural network.
+|FT-Transformer |Feature Tokenizer Transformer: a Transformer that turns every feature of a table row into a token.
+|GBDT |Gradient-boosted decision trees.
+|GPU |Graphics processing unit.
+|Horizon |How many periods ahead a forecast is made.
+|KET |Kelių eismo taisyklės (Road Traffic Rules); in this work, the panel of road-traffic offence citations.
+|Lag |The value of a series a given number of periods earlier.
+|LHMT |Lietuvos hidrometeorologijos tarnyba (Lithuanian Hydrometeorological Service).
+|MAE |Mean absolute error.
+|MLP |Multilayer perceptron, a fully connected neural network.
+|MLP-PLR |An MLP whose numerical features first pass through periodic embeddings, a linear layer and a ReLU.
+|NOTAM |Notice to Airmen; in this work, the panel of military airspace restriction zone activations.
+|NVSC |Nacionalinis visuomenės sveikatos centras (National Public Health Centre); in this work, the panel of infectious-disease cases.
+|Panel |A table with one row per series and time period.
+|Persistence |A naive forecast that repeats the value of the previous period.
+|ReLU |Rectified linear unit, the activation function max(0, x).
+|RMSE |Root mean squared error.
+|RMSLE |Root mean squared logarithmic error, the main metric of this work.
+|ROC AUC |Area under the receiver operating characteristic curve: the probability that a randomly chosen positive case receives a higher predicted score than a randomly chosen negative one.
+|Seed |The number that initializes the random number generator of a run.
+|Series mean |A naive forecast equal to the mean of a series over the training period.
+|Skill |The relative improvement of a method's RMSLE over persistence, in percent.
+|Spinta |The experimental platform that serves Lithuanian open government data at get.data.gov.lt.
+|TabM |An ensemble of weight-sharing MLPs packed into one model.
+|TabNet |A neural network that selects features with sequential attention masks.
+|TabPFN |Tabular Prior-data Fitted Network, a Transformer pretrained on synthetic data that predicts by in-context learning.
+|XGBoost |Extreme Gradient Boosting, a gradient-boosted decision tree library.
+|===
+
+== INTRODUCTION
+
+Urban environments produce a steady stream of events that public services have to respond to: emergency calls to the 112 line, road traffic offences, infectious-disease cases and restrictions of airspace for military training. These events are not spread evenly over time or space. They follow weekly and seasonal patterns, and they are affected by weather, public holidays and planned or unplanned events. If the number of such events in a region can be forecast in advance, emergency services, police, public health centres and municipalities can plan staffing, patrols and resources instead of only reacting. In Lithuania, many of these records are published as open government data. The experimental project "Spinta" makes them available in a structured, machine-readable form, so it is possible to build and test forecasting models on real data from Lithuania's regions.
+
+Once aggregated, each of these data sources becomes a time series of counts, for example the number of 112 calls of a given type per municipality per month. Forecasting urban event counts is well studied, and the literature shows two things that shape this research.
+
+First, urban demand is strongly driven by context, and routine patterns alone are often not enough: information about special events greatly reduced the error of taxi demand forecasts in New York <<rodrigues2019,[1]>>, and when routines broke during an earthquake, a typhoon and large events in Tokyo, forecasts based on historical averages failed while copying the latest observation stayed a strong baseline <<jiang2019,[2]>>.
+
+Second, event data at fine spatial resolution are sparse, and a coarser level of aggregation makes forecasting noticeably easier <<wu2020,[3]>>. Event data in Lithuania should therefore be aggregated at a suitable regional level and always compared against simple baselines.
+
+The data used here are tabular: each observation is described by past counts (lags), calendar features, identifiers of the region and event type and, where available, external variables such as weather. Large benchmarks and surveys of tabular deep learning find that no method wins everywhere and that gradient-boosted decision trees remain a strong default <<ye2025,[4]>>, <<somvanshi2026,[5]>>, while most benchmarks ignore that real data change over time <<jiang2025,[6]>>. It is therefore not obvious in advance whether, or which, deep learning methods improve forecasts of urban event counts in Lithuania compared with simpler statistical and tree-based approaches.
+
+The research object of this work is deep learning methods for forecasting time series of urban events built from Lithuanian open government data. The aim of the work is to identify deep learning methods for forecasting urban events in Lithuania's territory using open government data from the experimental project "Spinta". To achieve this aim, the following tasks were set:
+
+. Analyse the literature on deep learning methods for tabular data.
+. Carry out experiments with deep learning methods:
+.. retrieve a subset of datasets relevant in today's context of Lithuania, such as 112 emergency calls, traffic offences, infectious diseases and airspace restrictions;
+.. generate time series relevant to this context from the datasets through preprocessing;
+.. generate forecasts of the data using deep learning methods, together with naive baselines and gradient-boosted trees for comparison, and with and without exogenous weather features, after checking how the event counts correlate with weather and air quality;
+.. find the optimal methods based on forecast accuracy measures.
+. Create visualisations of the time series and of the resulting forecasts.
+. Write a report discussing the research problem, experiments, conclusions and recommendations.
+
+Based on the literature, three hypotheses are tested. The first hypothesis (H1) is that deep learning methods for tabular data do not consistently outperform gradient-boosted trees on regional event-count panels. The second hypothesis (H2) is that learned models, both trees and neural networks, beat naive baselines only when the panel has enough history per series and is close to stationary, while on short or strongly trending panels naive baselines stay competitive. The third hypothesis (H3) is that adding exogenous weather variables improves forecasts only for event types that are plausibly weather-dependent, and does not help in general.
+
+The work uses literature analysis, construction of time-ordered panels from open data, a comparison of naive baselines, gradient-boosted trees, neural networks and the tabular foundation model TabPFN on a chronological hold-out set at several forecast horizons, and correlation analysis with weather and air-quality variables.
+
+<<sec-literature,Chapter 2>> reviews the literature. <<sec-methods,Chapter 3>> describes the datasets, preprocessing, models and evaluation protocol. <<sec-results,Chapter 4>> presents the experiments and their results, and <<sec-discussion,Chapter 5>> discusses them together with the hypotheses and the limitations. <<sec-conclusions,Chapter 6>> summarizes the results of each task, the conclusions and the plans for further work. The appendices give the link to the source code, the declaration on the use of artificial intelligence tools and the topic formalization document.
+
+[[sec-literature]]
+== LITERATURE ANALYSIS
+
+=== Forecasting urban events
+
+Urban event forecasting covers tasks such as taxi demand, crowd density, crime, traffic flow and emergency calls. Three findings from this literature are relevant here.
+
+The first finding is that context and exogenous inputs matter. A scheduled-event indicator reduced the error of taxi demand forecasts by about 16-21% <<rodrigues2019,[1]>>, traffic events mined from Twitter improved traffic-flow forecasts <<essien2021,[7]>>, human mobility features improved crime forecasts <<albors2026,[8]>>, and disaster knowledge improved traffic forecasts under extreme weather <<tang2025,[9]>>. These studies motivate testing weather as an exogenous input for Lithuanian event counts.
+
+The second finding is that simple baselines are hard to beat. In DeepUrbanEvent <<jiang2019,[2]>>, <<jiang2022,[10]>>, persistence ("copy the last frame") beat ARIMA, VAR and a plain CNN, while baselines that rely on routine failed under non-recurrent events. A fair study must therefore include more than one naive baseline, because which baseline is strongest depends on the horizon and on whether the series is stationary.
+
+The third finding is that sparsity and the level of aggregation control how difficult the task is. In crime forecasting, most 1 km grid cells are empty and even the best model reaches a macro-F1 of only about 0.29-0.36, while at 2 km the task becomes much easier <<wu2020,[3]>>. Cortez et al. <<cortez2018,[11]>> likewise forecast emergency events for spatial clusters of regions rather than for single regions.
+
+<<tab-related,Table 1>> summarizes the reviewed studies of urban event forecasting.
+
+[[tab-related]]
+.Reviewed studies of urban event forecasting
+[cols="2,3,3,3,3",options="header"]
+|===
+|Source |Task |Data |Methods |Main result
+
+|Rodrigues et al., 2019 <<rodrigues2019,[1]>>
+|Next-day taxi demand near event venues
+|New York taxi trips in two areas, weather, descriptions of scheduled events
+|Fully connected network and LSTM with a text CNN; SVR and Gaussian process baselines
+|An event indicator reduced error by about 16-21%, event text reduced it further; LSTM was not better in one of two areas
+
+|Jiang et al., 2019, 2022 <<jiang2019,[2]>>, <<jiang2022,[10]>>
+|Crowd density and flow 30-60 minutes ahead during big events
+|GPS logs of about 1.6 million users in Greater Tokyo, 500 m grid
+|Multitask ConvLSTM encoder-decoder; persistence, historical average, ARIMA, VAR and CNN baselines
+|ConvLSTM was best; persistence beat ARIMA, VAR and CNN, while routine-based baselines failed
+
+|Wu et al., 2020 <<wu2020,[3]>>
+|Next-day crime occurrence per category and grid cell
+|Crime reports from New York and Chicago, 1 km and 2 km grids
+|Spatio-temporal Transformer; ARIMA, SVR and recurrent network baselines
+|Macro-F1 about 0.29-0.36 at 1 km and 0.52-0.55 at 2 km; sparsity was the main difficulty
+
+|Essien et al., 2021 <<essien2021,[7]>>
+|Multi-step urban traffic flow
+|Road network of Greater Manchester: traffic counts, weather and tweets
+|Bidirectional LSTM stacked autoencoder; statistical and machine learning baselines
+|Traffic events mined from tweets improved accuracy over the baselines
+
+|Albors Zumel et al., 2026 <<albors2026,[8]>>
+|Crime occurrence 12 hours ahead in 0.2 km^2^ cells
+|Crime, sociodemographic and human mobility data of four US cities, 2019-2023
+|ConvLSTM; logistic regression, random forest and LSTM baselines
+|Mobility and sociodemographic features together gave the best recall, precision and F1 in all four cities
+
+|Tang et al., 2025 <<tang2025,[9]>>
+|Road traffic speed during tropical cyclones
+|Road network of Shenzhen with hazard and environment attributes
+|Graph convolutional network with GRU and attention, extended with disaster knowledge
+|Disaster information improved accuracy by 12-32%
+
+|Cortez et al., 2018 <<cortez2018,[11]>>
+|Number and occurrence of emergency events
+|Emergency event records of the Guatemalan national police
+|LSTM on spatial clusters of regions; time series and machine learning baselines
+|LSTM outperformed the time series and machine learning methods
+|===
+
+=== Deep learning methods for tabular data
+
+The datasets in this work are panels of counts with lag, calendar and categorical features, so each forecast is a regression (or classification) on a row of a table. The tabular deep learning literature therefore applies directly. The main method families are summarized below, following the surveys <<somvanshi2026,[5]>>, <<jiang2025,[6]>>, <<ren2025,[12]>> and the benchmarks <<ye2025,[4]>>, <<rabbani2024,[13]>>, <<gorishniy2021,[14]>>.
+
+Gradient-boosted decision trees (GBDT), such as XGBoost <<chen2016,[15]>>, LightGBM and CatBoost, handle mixed numerical and categorical features, are robust to outliers and skew, train quickly on a CPU and learn irregular, step-like functions well. In the TALENT benchmark of 300 datasets, CatBoost, LightGBM and XGBoost remained strong, reliable and statistically robust baselines <<ye2025,[4]>>.
+
+Multilayer perceptrons (MLP) with categorical embeddings are the simplest deep baseline. A vanilla MLP is usually weak, but a well-tuned and regularized MLP is competitive <<ye2025,[4]>>, and a "regularization cocktail" of dropout, weight decay and other techniques can beat XGBoost <<kadra2021,[16]>>. Embedding numerical features as well, for example with periodic functions as in MLP-PLR, improves MLPs further <<gorishniy2022,[17]>>.
+
+Attention-based models are the third family. TabNet <<arik2021,[18]>> uses sequential attention to select features at each decision step, and FT-Transformer <<gorishniy2021,[14]>> turns every feature into a token and applies a Transformer. Gorishniy et al. found that FT-Transformer performs well on a wider range of tasks than other deep models, but concluded that, compared with GBDT, there is still no universally superior solution <<gorishniy2021,[14]>>. TabNet, in contrast, is repeatedly reported as unstable and weaker than tuned GBDTs. It had the lowest F1 score on 19 of 28 datasets in one benchmark <<rabbani2024,[13]>> and was among the methods that underperformed in TALENT <<ye2025,[4]>>.
+
+Other families include hybrid tree-neural models (NODE, GrowNet), retrieval-based models (TabR, ModernNCA), MLP ensembles (TabM), graph neural networks for tabular data <<li2025,[19]>> and pretrained foundation models (TabPFN, TabICL). In TALENT, TabPFN v2 and TabICL consistently ranked among the best-performing methods and in many cases significantly outperformed tuned tree ensembles and deep models <<ye2025,[4]>>. They have size limits, however: TabPFN v2 is designed for fewer than 10,000 rows and 500 features <<jiang2025,[6]>>. Later versions raise this limit considerably (<<sec-architectures,Section 2.3>>).
+
+Across the reviewed sources, no tabular method wins everywhere, and which method wins depends on dataset properties such as size, the mix of categorical and numerical features and sparsity <<ye2025,[4]>>, <<rabbani2024,[13]>>. Gradient-boosted trees were also found better than deep learning methods for regression on ten datasets <<hwang2023,[20]>>, which matters here because most panels in this work are regression tasks. This work therefore compares models from each family on the same features; <<sec-architectures,Section 2.3>> describes their architectures.
+
+[[sec-architectures]]
+=== Architectures of the compared models
+
+The models differ in how they turn one row of features into a prediction. This section describes the architecture of each model compared in this work.
+
+A gradient-boosted decision tree model predicts with a sum of many small regression trees. Trees are added one at a time, and each new tree is fitted to the negative gradient of the loss with respect to the current predictions, so it corrects the errors of the ensemble built so far. A tree splits the feature space into axis-aligned regions with a constant prediction in each, which is why GBDTs model step-like functions and feature interactions without any feature scaling.
+
+XGBoost <<chen2016,[15]>> minimizes a regularized objective: the loss plus a penalty on the number of leaves and on the squared leaf weights. Each tree is built from a second-order (gradient and Hessian) approximation of the loss, which gives a closed-form weight for each leaf and a gain score for each candidate split. This work uses the histogram method, which bins each feature once before training. Categorical identifiers must be encoded as numbers; with an integer encoding, one category is isolated by several consecutive splits.
+
+CatBoost <<prokhorenkova2018,[21]>> changes two things. First, each categorical value is replaced by an ordered target statistic: the smoothed mean target of the rows with the same category that come earlier in a random permutation, so a row's own target never leaks into its encoding. Second, ordered boosting computes the gradient for a row with a model that has not been fitted on that row, which removes the prediction shift of standard boosting. Its base learners are oblivious trees, which use the same split condition for all nodes at one depth; such balanced trees act as a regularizer and are fast to evaluate.
+
+A multilayer perceptron passes the feature vector through fully connected layers, each a linear map followed by a nonlinearity such as ReLU. In the MLPs used here, categorical identifiers are mapped to learned embedding vectors that are concatenated with the continuous features, so categories that behave similarly can end up with similar vectors. The regularized MLP keeps this architecture and adds dropout, which randomly zeroes hidden units during training, and weight decay, which shrinks the weights. Kadra et al. show that a combination of many such regularization methods, chosen for each dataset, makes plain MLPs competitive with GBDTs <<kadra2021,[16]>>; the regularized MLP in this work uses only the two described above.
+
+MLP-PLR <<gorishniy2022,[17]>> changes how numerical features enter the network. Gorishniy et al. found that the way numerical features are embedded can improve deep models substantially, and that with such embeddings even a simple MLP can compete with attention-based models. Instead of feeding a raw scalar _x_, each numerical feature is first mapped to a vector. A periodic embedding passes the value through sine and cosine functions with trainable frequencies, followed by a linear layer and a ReLU (hence P-L-R). This lets an MLP represent functions of one feature that change quickly, which plain MLPs fit poorly. The same paper also proposes a second embedding, piecewise-linear encoding, which splits the range of a feature into bins (for example at its quantiles) and encodes where the value lies within them.
+
+TabM <<gorishniy2025,[22]>> is an ensemble of MLPs packed into one model. Following BatchEnsemble <<wen2020,[23]>>, the _k_ members share one weight matrix _W_ per layer, and each member has its own rank-one adapters: two learned vectors that multiply the layer's input and output element by element, so each member in effect uses its own weight matrix. All members are trained at the same time, by default each on its own random selection of training rows, and their predictions are averaged. Sharing most weights keeps the cost close to that of one MLP, while averaging reduces the variance of the prediction. TabM can also be combined with piecewise-linear embeddings of the numerical features, the variant used in this work. In the authors' benchmark of 46 datasets, TabM had the best performance among tabular deep learning models while being more efficient than attention- and retrieval-based models <<gorishniy2025,[22]>>.
+
+Attention-based models let the network decide, for each row, which features to use or how to combine them, instead of treating the feature vector as one fixed input. TabNet <<arik2021,[18]>> processes a row in several sequential decision steps. At each step an attentive transformer computes a sparse mask over the features with the sparsemax function, so that only a few features are used; a prior term, controlled by a relaxation parameter, discourages reusing features that earlier steps already selected. The outputs of all steps are summed into the prediction. Because the masks show which features each step used, TabNet is interpretable.
+
+FT-Transformer <<gorishniy2021,[14]>> applies a standard Transformer encoder <<vaswani2017,[24]>> to table rows. A feature tokenizer turns every feature into a _d_-dimensional token: a numerical feature x~j~ becomes x~j~W~j~ + b~j~, and a categorical feature becomes a learned embedding of its category plus a bias. In each Transformer layer, multi-head self-attention lets every token combine information from all other features, and the prediction is read from a special [CLS] token. Attention between all pairs of features costs time quadratic in the number of features.
+
+The tabular foundation model TabPFN <<hollmann2025,[25]>> is not trained on the target dataset. A Transformer is pretrained once on about 100 million synthetic datasets generated from random structural causal models, and learns to predict the targets of test rows given a set of labelled training rows. On a new dataset, the training rows are passed as context, and one forward pass predicts all test rows; this is called in-context learning. Each cell of the table has its own representation, and each layer applies attention in two directions: across the features of a row, then across the rows for each feature. Test rows attend to the training rows but not to each other, so they can be predicted in any batches. For regression, the mean of the predicted distribution is used as the point prediction. Attention across rows compares every pair of rows, so memory and time grow quadratically with the number of training rows, which limits the context size. The original model targets datasets of up to 10,000 rows and 500 features <<hollmann2025,[25]>>.
+
+Later versions of TabPFN keep the in-context approach and raise these limits. TabPFN-2.5 <<grinsztajn2025,[26]>> is built for up to 50,000 training rows and 2,000 features. TabPFN-3.5 <<jaeger2026,[27]>> changes how cells are encoded, doubles the width of the Transformer (220 million parameters) and is recommended for up to 1,000,000 training rows and 6,000 features. TabPFN-4 <<priorlabs2026,[28]>> uses a sub-quadratic architecture, whose cost grows more slowly than the square of the number of rows, and accepts up to 10 million rows of context; at the time of writing it is available only through Prior Labs' API.
+
+The families therefore differ in two ways: how features enter the model (raw values for trees, embeddings for MLPs, tokens for FT-Transformer, per-cell representations for TabPFN), and whether the model is fitted to each dataset (GBDTs, MLPs, TabNet, FT-Transformer) or only conditioned on it (TabPFN). <<tab-methods,Table 2>> summarizes the compared methods, including the naive baselines described in <<sec-baselines,Section 3.6>>.
+
+[[tab-methods]]
+.Summary of the compared methods
+[cols="3,2,3,3,3,3",options="header"]
+|===
+|Method |Family |Main idea |Advantages |Disadvantages |Limitations
+
+|Persistence, series mean, seasonal naive
+|Naive baselines
+|Repeat the last value, the training mean or the value of a year earlier
+|No training; robust; hard to beat on short or non-stationary series
+|Use no features and learn no patterns
+|Persistence degrades with the horizon; the series mean fails under a trend
+
+|XGBoost
+|GBDT
+|Trees added one at a time, each fitted to the gradient of a regularized loss
+|Fast on a CPU; robust to skew and outliers; no feature scaling; strong default
+|Categories need an integer encoding; piecewise-constant predictions
+|Cannot predict outside the range of the training targets
+
+|CatBoost
+|GBDT
+|Ordered target statistics for categories, ordered boosting, oblivious trees
+|Handles categorical features natively; good results with default settings
+|Target statistics use random permutations, not time order
+|Same extrapolation limit as other trees
+
+|Embedding MLP
+|MLP
+|Learned category embeddings and fully connected layers
+|Simple; shares information between similar categories
+|Weaker than GBDTs on irregular functions; needs scaled inputs
+|Linear output can extrapolate far beyond the training range
+
+|Regularized MLP
+|MLP
+|MLP with dropout and weight decay
+|Less overfitting on small data
+|Too strong regularization underfits
+|Regularization strength must be tuned per dataset
+
+|MLP-PLR
+|MLP with numerical embeddings
+|Periodic embeddings of numerical features before the MLP
+|Fits quickly changing functions of one feature; competitive with attention models
+|More parameters and settings than a plain MLP
+|Same extrapolation risk as other MLPs
+
+|TabM
+|MLP ensemble
+|_k_ weight-sharing MLPs trained together and averaged
+|Lower variance at a cost close to one MLP; best deep model in its authors' benchmark
+|More memory than one MLP
+|Needs a validation set for early stopping
+
+|TabNet
+|Attention
+|Sequential sparse feature masks over several decision steps
+|Interpretable feature selection
+|Unstable; sensitive to hyperparameters
+|Needs extensive tuning
+
+|FT-Transformer
+|Attention (Transformer)
+|Every feature is a token; self-attention across features
+|Models feature interactions; works well on many tasks
+|Slow to train; needs a GPU
+|Cost grows quadratically with the number of features
+
+|TabPFN-2.5, 3.5, 4
+|Pretrained foundation model
+|Transformer pretrained on synthetic data predicts from training rows given as context
+|No training or tuning; strongest on small tables
+|Large GPU memory; cost grows with the context size
+|Context size limit (local versions); TabPFN-4 only as a hosted service
+|===
+
+=== Evaluation of models on temporal data
+
+Most tabular benchmarks use random train/validation/test splits and assume that rows are independent and identically distributed <<somvanshi2026,[5]>>, <<jiang2025,[6]>>. This assumption does not hold for forecasting: a random split lets a model learn the exact period it is tested on, and lag features leak information between neighbouring rows. Jiang et al. <<jiang2025,[6]>> report that most tabular methods degrade under temporal distribution shift and that time-based splits are needed, and Ren et al. <<ren2025,[12]>> list the modelling of temporal dependencies as an open direction for tabular representation learning. Statistical comparisons of methods are also rarely made in the deep learning literature <<rabbani2024,[13]>>.
+
+=== Summary and choice of methods
+
+The literature leads to the following design decisions:
+
+. Use time-ordered splits only, never random cross-validation.
+. Include several naive baselines (persistence, series mean, same month last year), because which baseline is strongest depends on the data.
+. Use XGBoost as the main non-deep baseline, as recommended for small and medium tabular data.
+. Compare four deep learning models that represent the main families and are available in maintained implementations: an embedding MLP, a regularized MLP (dropout and weight decay), TabNet and FT-Transformer.
+. Add newer models that recent benchmarks rank highly: CatBoost as a second GBDT, TabM and MLP-PLR as improved MLPs, and the foundation model TabPFN in three versions (2.5, 3.5 and 4).
+. Aggregate events to a level where series are not dominated by zeros (municipality and month, or zone and day), and test two granularities where the data allow it.
+. Test weather as an exogenous input, and analyse how weather and air quality correlate with event counts, accounting for seasonality.
+
+Sequence models such as LSTM and spatial models such as ConvLSTM were not used. The available panels are either monthly with at most about 200 time steps per series, or daily with horizons of at most seven days. The reviewed studies do not show a consistent advantage of recurrent models on such short lag windows <<rodrigues2019,[1]>>.
+
+[[sec-methods]]
+== DATA AND METHODS
+
+=== Data source
+
+All event data were downloaded from the Lithuanian open data portal get.data.gov.lt, which is served by the "Spinta" platform. Four event datasets that contain both a time and a location or event-type column, and two context datasets, were selected (<<tab-datasets,Table 3>>).
+
+[[tab-datasets]]
+.Datasets used in this work
+[cols="2,4,3,3",options="header"]
+|===
+|Name |Spinta table(s) |Content |Period used
+
+|BPC
+|`gov/bpc/pagalbos_skambuciai/IvykiuSavivaldybes`, `IvykiuKlasifikatorius`, `IvykiuLaikas`
+|112 emergency calls per event type, municipality and month
+|2021-09 to 2023-06
+
+|KET
+|`gov/ird/anr/KetPazeidejas`
+|7.77 million road-traffic offence citations with offence article, age, sex and citizenship (no location)
+|2017-01 to 2023-12
+
+|NVSC
+|`gov/nvsc/uzkreciamos_ligos/atvejai/Bendrieji`
+|Infectious-disease case counts per municipality, diagnosis and month
+|2010-01 to 2026-08
+
+|NOTAM
+|`gov/on/zonos/Apribojimas`
+|Reservations of military danger and training airspace zones
+|2024-08-12 to 2026-09-27
+
+|Weather
+|`gov/lhmt/stebejimai/Matavimas` (LHMT automated weather stations)
+|Hourly air temperature, relative humidity and precipitation from 52 stations
+|2013-04 to 2026-10
+
+|Air quality
+|`gov/aaa/oro_stociu_matavimai` (table `Averages`)
+|Hourly SO~2~, NO~2~, PM~10~ and O~3~ concentrations
+|Mostly 2002-2017, few records after 2017
+|===
+
+The datasets were chosen to cover different structures: BPC and NVSC have two categorical axes (municipality and event type), KET has only one (offence article), and NOTAM is a daily binary target. They also differ in series length, from about 20 months (BPC) to about 200 months (NVSC).
+
+=== Panel construction and preprocessing
+
+Each dataset was converted into a panel: one row per series and time step, where a series is a combination of categorical identifiers. All combinations were expanded to a full grid, and missing cells were filled with zero events, so that lag features always refer to the previous calendar period.
+
+For BPC, the `IvykiuSavivaldybes` table already contains monthly counts per event type and municipality. Event types were mapped through the classifier table either to their top-level category (`category` granularity, 14 categories with at least 10 events) or kept as leaf codes (`leaf` granularity, 148 codes with at least 3 events). The panel has 62 location labels: the 60 municipalities and two labels for calls with a non-standard or unknown location. Two months (September and October 2022) had a nationwide total below 10% of the median month: one month reported zero events everywhere and the next only about 4% of a normal month. This is a reporting outage rather than real behaviour, so these months were removed instead of being treated as zeros. The final panel has 20 months: 17,360 rows at category level and 183,520 rows at leaf level.
+
+The BPC hour-and-weekday table `IvykiuLaikas` cannot be joined to the monthly counts, because it has no location or date, so it was used to compute three static features per event type: the share of calls at night (22:00-06:00), the share at weekends and the entropy of the hour-of-day distribution.
+
+The KET citations were aggregated to counts per label and month. Labels are either the offence article (`article` granularity, 31 articles with at least 500 citations) or the article combined with its part (`part` granularity, 87 labels). The final month (January 2024) was a partial download and was removed by the same 10% rule. The panel has 84 months (2,604 and 7,308 rows). Annual citations grew roughly fourfold from 2017 to 2023, most likely because of the rollout of automated speed cameras, so this panel has a strong upward trend. Static per-article features were computed from the offender columns: mean age (ages outside 14-100 removed as invalid), share of women and share of foreign citizens.
+
+For NVSC, case counts were summed per municipality, diagnosis and month. Records before 2010 were removed as sparse and erroneous. Diagnoses with at least 500 cases were kept (94 of 391). The panel has 60 municipalities, one national label for cases without a municipality and 199 months, giving 1,141,066 rows and 1,720,881 cases. Two months with less than 10% of the cases of a typical month were removed: February 2021, which is almost empty in the published data, and the most recent month (September 2026), which is not yet fully reported. The drop in cases in 2020-2021 caused by COVID-19 restrictions was kept, because it is a real external shock and not a data error.
+
+The NOTAM airspace reservations were converted into a zone-by-day panel with a binary target: whether the zone was reserved on that day. The 41 zones with at least 30 bookings were kept, which gives 31,857 zone-days, of which 10,531 (33%) are positive.
+
+=== Features
+
+All features are causal: they use only information available before the forecast period. The only exception is the same-month weather in the weather experiment (<<sec-exogenous,Section 3.8>>). Lags and rolling means were computed separately for each series with shifted windows, so the current target never enters its own features. <<tab-features,Table 4>> lists the features of each dataset.
+
+[[tab-features]]
+.Features per dataset
+[cols="1,5",options="header"]
+|===
+|Dataset |Features
+
+|BPC
+|month; lag 1 and lag 2; 3-month rolling mean (`rate3`); nationwide total in the previous month (`total_lag1`); night share, weekend share and hour entropy of the event type; municipality and event-type identifiers
+
+|KET
+|month; lag 1 and lag 12; `rate3`; `total_lag1`; linear time index (`trend`); year-over-year log growth `log1p(lag1) - log1p(lag12)`; mean offender age, share of women and share of foreign citizens per label; label identifier
+
+|NVSC
+|month; lag 1, lag 2 and lag 12; `rate3`; `total_lag1`; month-of-year share of the diagnosis' cases (estimated on the training period only); municipality and diagnosis identifiers
+
+|NOTAM
+|day of week, month and day of year; zone active 1 and 7 days ago; 7-day and 30-day rolling activation rate; number of zones active on the previous day; zone identifier
+|===
+
+A 12-month lag was not used for BPC, because the panel has fewer than two years and the lag would remove more than half of each series as warm-up. The KET trend and growth features were added after an earlier experiment showed that the models could not infer the growth trend from lags alone.
+
+=== Train/test split and evaluation protocol
+
+Each panel was split chronologically: the last 20% of distinct time periods form the test set and all earlier periods form the training set (<<tab-split,Table 5>>). The table also shows how differently the panels are structured. The counts refer to the periods that remain after the warm-up months needed for the lag features. The neural models with early stopping (TabNet, FT-Transformer, TabM and MLP-PLR) additionally use the last 10% of training periods as a validation set, keeping whole periods together. CatBoost runs a fixed number of iterations and TabPFN has no training loop, so neither uses a validation set. The test set is used only for the final predictions.
+
+[[tab-split]]
+.Panel structure and training/test periods
+[cols="2,2,2,2,2,3,2,2",options="header"]
+|===
+|Panel |Series |Periods (train + test) |Training rows |Test rows |Test period |Zero share |Median non-zero count
+
+|BPC category |868 |14 + 3 months |12,152 |2,604 |2023-04 to 2023-06 |44% |16
+|BPC leaf |9,176 |14 + 3 months |128,464 |27,528 |2023-04 to 2023-06 |72% |7
+|KET article |31 |58 + 14 months |1,798 |434 |2022-11 to 2023-12 |3% |127
+|KET part |87 |58 + 14 months |5,046 |1,218 |2022-11 to 2023-12 |11% |58
+|NVSC |5,734 |150 + 37 months |860,100 |212,158 |2023-08 to 2026-08 |90% |4
+|NOTAM |41 |598 + 149 days |24,518 |6,109 |2026-05-02 to 2026-09-27 |66% |n/a
+|===
+
+Because the lag features of each test row are filled with the actual preceding observations, the evaluation is a rolling one-step-ahead forecast: every test month (or day) is predicted from the true values of the previous periods. This corresponds to a service that updates its forecast each month when new data arrive. It is not a forecast of the whole test horizon from one fixed origin, which would be harder.
+
+A second experiment measures how accuracy changes when the forecast is made further ahead: 1, 2 and 3 months for BPC, 1, 3, 6 and 12 months for KET and NVSC, and 1, 3 and 7 days for NOTAM. For horizon _h_, every model is trained directly on features known _h_ periods before the target: the lag features, rolling rates and totals are taken at the forecast origin _t_ - _h_, and persistence predicts the latest value known at the origin. The test target periods are the same at every horizon, and horizon 1 is the main comparison. Because of the computing cost, the longer horizons were run with one seed only.
+
+<<fig-split-nvsc,Figure 1>> shows the split for the NVSC panel, including the COVID-19 drop in the training period.
+
+[[fig-split-nvsc]]
+.Total monthly NVSC cases with the train/test split
+image::figures/splits/nvsc_train_test_split.png[NVSC train/test split,width=90%]
+
+=== Metrics
+
+The count panels are very skewed. In the BPC category panel, the median cell has 1 event (0 at leaf level), while the largest Vilnius series exceed 10,000 events per month. Plain RMSE is then dominated by a few large series. The main metric is therefore the root mean squared logarithmic error:
+
+`RMSLE = sqrt( mean( (log(1 + y_pred) - log(1 + y))^2 ) )`
+
+Because RMSLE works on a logarithmic scale, a given relative error counts roughly the same for small and large series, and the metric matches the log1p scale on which the count models are fitted. MAE, RMSE and MAPE were also computed but are not reported, because the few largest series dominate them. To compare a model with a baseline, the skill score is used:
+
+`skill = 1 - RMSLE_model / RMSLE_persistence`
+
+A positive skill means that the model is better than persistence. For the binary NOTAM target, the main metric is the ROC AUC, the probability that a randomly chosen active zone-day receives a higher predicted score than a randomly chosen inactive one.
+
+[[sec-baselines]]
+=== Baselines
+
+Three naive baselines are used for the count panels. Persistence predicts the value of the previous period (last month). The series mean predicts the mean of the series over the training period. The seasonal naive baseline, computed only for NVSC, predicts the value of the same month one year earlier. For NOTAM, the baselines are "always inactive" (AUC 0.5), yesterday's state of the zone and the zone's historical activation rate.
+
+=== Models
+
+All models receive the same features. Count models are fitted to `log1p(count)` (with squared error, except TabPFN, which is not trained), and predictions are converted back with `expm1` and clipped at zero. The NOTAM models are trained with binary cross-entropy and output probabilities. The hyperparameters are summarized in <<tab-models,Table 6>>.
+
+XGBoost <<chen2016,[15]>> was trained with the identifiers as integer features. GBDTs can separate categories over several splits even with an ordinal encoding.
+
+Embedding MLP. A network with a learned embedding table for each categorical axis, concatenated with the standardized continuous features, one hidden layer of 32 ReLU units and a linear output. It was implemented from scratch in NumPy and trained with mini-batch SGD.
+
+Regularized MLP. The same architecture with inverted dropout (rate 0.3) on the hidden layer and decoupled weight decay (10^-4^), following the idea of regularization cocktails <<kadra2021,[16]>>.
+
+TabNet <<arik2021,[18]>> (library `pytorch-tabnet`) with categorical embeddings for the identifiers. TabNet's default hyperparameters were unstable on these panels, so the library defaults and seven variants of `n_d`, `n_a`, `n_steps`, `gamma`, `lambda_sparse` and the learning rate were evaluated on the validation periods only, and the best setting per dataset was used. For NVSC, the count-valued lag features are passed through `log1p` before standardization. Without this step, TabNet produced extreme predictions (around 10^13^ cases) on a few test rows.
+
+FT-Transformer <<gorishniy2021,[14]>> uses the authors' reference implementation (`rtdl-revisiting-models`) with the default architecture from the original paper.
+
+CatBoost <<prokhorenkova2018,[21]>> uses the package defaults without early stopping. The identifiers are declared as categorical features, so CatBoost encodes them with ordered target statistics. These statistics use random permutations of the rows rather than time order, because the package default was kept.
+
+TabM <<gorishniy2025,[22]>> and MLP-PLR <<gorishniy2022,[17]>> use the authors' packages (`tabm`, `rtdl-num-embeddings`) with their default architectures, and the same validation split, early stopping, batch size and epoch limit as FT-Transformer.
+
+TabPFN <<hollmann2025,[25]>> was run in three versions, each reported as a separate method. TabPFN-2.5 <<grinsztajn2025,[26]>> and TabPFN-3.5 <<jaeger2026,[27]>> ran locally with their released weights. TabPFN-4 <<priorlabs2026,[28]>> ran on Prior Labs' hosted service, because its weights were not public; the training and test rows were uploaded to the service, which is acceptable because the data are public. TabPFN is not trained: the training rows are the context of one forward pass, and the package defaults were used. The identifiers are passed as categorical features. When the training set is larger than the context used for a version, only the most recent whole periods that fit are used:
+
+* TabPFN-2.5: at most 50,000 rows, the size it was built for. This covers all rows of KET, NOTAM and BPC category, but only 5 of 14 training months for BPC leaf and 8 of 150 for NVSC.
+* TabPFN-3.5: all rows, except for NVSC, where the context was capped at 120,000 rows (the last 20 of 150 months) to fit the memory of a 24 GB GPU. All 128,464 BPC leaf rows fitted in about 19 GB.
+* TabPFN-4: all rows. On NVSC, one full-history run uses well over 1.5 million of the 5 million service tokens available per day, so TabPFN-4 was run only once per horizon, with the first seed, at horizons 1, 3 and 6. These runs are reported separately and are not part of the five-seed tables.
+
+[[tab-models]]
+.Model hyperparameters
+[cols="1,4",options="header"]
+|===
+|Model |Settings
+
+|XGBoost
+|300 trees (NOTAM 500), maximum depth 3 (BPC) or 4 (others), learning rate 0.05, subsample 0.8, column subsample 0.8, histogram method
+
+|Embedding MLP
+|Identifier embeddings of 3-8 dimensions; 1 hidden layer of 32 ReLU units, SGD with learning rate 0.02 (NOTAM 0.05), batch 256, 200 epochs (NOTAM 256)
+
+|Regularized MLP
+|As above, plus dropout 0.3 and weight decay 10^-4^
+
+|TabNet
+|Up to 300 epochs, early stopping patience 30 on validation RMSE (regression) or AUC (classification), batch 2048, virtual batch 128; per-dataset settings in the text
+
+|FT-Transformer
+|3 Transformer blocks, token size 192, 8 attention heads, ReGLU feed-forward, attention dropout 0.2, feed-forward dropout 0.1; AdamW, learning rate 10^-4^, weight decay 10^-5^, gradient clipping 1; batch 256, up to 300 epochs, patience 30
+
+|CatBoost
+|1,000 iterations, depth 6, automatic learning rate, identifiers as categorical features, no early stopping
+
+|TabM
+|32 ensemble members, 2 blocks of width 512, dropout 0.1, piecewise-linear embeddings (48 bins, 16 dimensions), one-hot identifiers; AdamW, learning rate 0.002, weight decay 0.0003, gradient clipping 1; batch, epochs and patience as FT-Transformer
+
+|MLP-PLR
+|2 blocks of width 256, dropout 0.1, periodic embeddings (24 dimensions, 48 frequencies), 24-dimensional identifier embeddings; optimizer and training as TabM
+
+|TabPFN-2.5, 3.5, 4
+|Package defaults; identifiers as categorical features; context of the most recent whole periods, up to 50,000 rows (2.5), 1,000,000 rows (3.5; 120,000 for NVSC) or all rows (4)
+|===
+
+Except for the TabNet grid, hyperparameters were not tuned for each dataset.
+
+[[sec-models-seeds]]
+Repeated runs. Each model was trained five times with different random seeds (the base seed 42 plus 0-4). The seed changes the weight initialization, the order of the mini-batches, the row and column subsampling of XGBoost, the row permutations of CatBoost and the randomized preprocessing of the TabPFN ensemble members. The results report the mean and standard deviation over the five runs. On NVSC, the regularized MLP was trained only once, because one NVSC run of all models takes about an hour and this model was clearly worse than the others. TabPFN-4 was run on NVSC only once per horizon (see above).
+
+[[sec-exogenous]]
+=== Exogenous variables
+
+For the weather features, each municipality was mapped to a weather station. For 50 of the 60 municipalities, a station with the same name exists. The remaining 10 were assigned to the nearest station by hand, and the labels without a municipality use the average of all stations. Hourly readings were aggregated to monthly mean temperature, mean relative humidity and total precipitation. The KET panel has no location, so the national average was used. For each model, two variants were trained on identical rows: the baseline features and the baseline features plus the three weather variables at lags 0 and 1. Lag 0 is the observed weather of the target month itself, which is not known when a real forecast is made, so this variant gives an optimistic estimate of what weather can add. Because weather data start in April 2013 and the panels were restricted to months with weather, the row sets and splits differ from the main comparison. The baseline numbers of this experiment are therefore not identical to <<tab-results,Table 7>>.
+
+To find which external variables are related to the event counts, lagged Pearson correlations (lags 0-3 months) were computed between the national monthly count of each event type and each weather and air-quality variable. Correlations were computed both on raw series and on deseasonalized series, where the month-of-year mean and a linear trend were removed from both variables. The raw correlation of two seasonal series mostly measures their shared seasonality, while the deseasonalized correlation measures whether unusual months of one variable coincide with unusual months of the other. P-values were adjusted for multiple testing with the Benjamini-Hochberg procedure <<benjamini1995,[29]>>, and pairs with fewer than 24 overlapping months (12 for the short BPC panel) were skipped.
+
+=== Implementation
+
+The software was written in Python 3.14 with `polars` for data processing, `xgboost`, `catboost`, `pytorch-tabnet`, PyTorch with the authors' packages for FT-Transformer, TabM and MLP-PLR, `tabpfn` for TabPFN-2.5 and 3.5, `tabpfn-client` for TabPFN-4, `scikit-learn` and `matplotlib`. The experiments ran on a workstation GPU and on rented GPU servers. The source code and the commands for reproducing the results are in the project repository (<<app-code,Appendix A>>).
+
+[[sec-results]]
+== EXPERIMENTS
+
+Every model was trained five times with different random seeds. Tables 7 to 9 report the mean over the five runs, with the standard deviation after ±, called the run-to-run variation below; a difference between two methods is treated as real only when it is clearly larger. The horizon and weather experiments are single runs, and so are the NVSC runs of the regularized MLP and of TabPFN-4, which is reported in the text and in <<tab-horizons,Table 10>> only.
+
+The best naive baseline is the best of the baselines in <<sec-baselines,Section 3.6>> on a given panel, and skill is the improvement in RMSLE over persistence, in percent. The original models are XGBoost, the embedding MLP, the regularized MLP, TabNet and FT-Transformer; the others are called the newer models. BPC and KET are called the small panels, and NVSC and NOTAM the large ones.
+
+=== Comparison of methods
+
+<<tab-results,Table 7>> gives the test-set RMSLE of all methods on the five count panels and <<tab-notam,Table 8>> the NOTAM results.
+
+[[tab-results]]
+.Test RMSLE by method, mean ± standard deviation over five seeds (lower is better; best mean per panel in bold)
+[cols="2,1,1,1,1,1",options="header"]
+|===
+|Method |BPC category |BPC leaf |KET article |KET part |NVSC
+
+|Persistence |0.449 |0.353 |0.485 |0.594 |0.365
+|Series mean |0.406 |0.302 |0.855 |1.998 |0.625
+|XGBoost |0.435 ± 0.006 |0.323 ± 0.002 |0.531 ± 0.015 |*0.591 ± 0.009* |*0.324 ± 0.001*
+|Embedding MLP |0.432 ± 0.019 |0.299 ± 0.003 |0.765 ± 0.040 |1.114 ± 0.035 |0.337 ± 0.004
+|Regularized MLP |0.516 ± 0.012 |0.352 ± 0.001 |1.138 ± 0.648 |1.226 ± 0.038 |0.382 (one run)
+|TabNet |0.712 ± 0.134 |0.870 ± 0.207 |0.788 ± 0.070 |1.295 ± 0.153 |0.334 ± 0.009
+|FT-Transformer |0.395 ± 0.019 |0.303 ± 0.010 |0.808 ± 0.050 |1.137 ± 0.055 |0.346 ± 0.002
+|CatBoost |0.415 ± 0.013 |0.323 ± 0.010 |0.508 ± 0.011 |0.598 ± 0.004 |0.371 ± 0.003
+|TabM |0.470 ± 0.012 |0.330 ± 0.030 |0.781 ± 0.301 |0.784 ± 0.073 |0.351 ± 0.007
+|MLP-PLR |0.396 ± 0.027 |0.310 ± 0.016 |0.788 ± 0.049 |1.264 ± 0.052 |0.358 ± 0.005
+|TabPFN-2.5 |0.387 ± 0.003 |0.382 ± 0.007 |0.541 ± 0.011 |0.638 ± 0.006 |0.412 ± 0.003
+|TabPFN-3.5 |*0.361 ± 0.004* |0.289 ± 0.001 |0.469 ± 0.004 |0.594 ± 0.004 |0.415 ± 0.001
+|TabPFN-4 |0.380 ± 0.007 |*0.284 ± 0.001* |*0.461 ± 0.002* |0.592 ± 0.003 |n/a
+|===
+
+[[tab-notam]]
+.NOTAM zone-activation results (ROC AUC, higher is better; mean ± standard deviation over five seeds)
+[cols="3,1",options="header"]
+|===
+|Method |ROC AUC
+|Yesterday's state |0.8445
+|Zone historical rate |0.7466
+|XGBoost |*0.9435 ± 0.0004*
+|Embedding MLP |0.9358 ± 0.0020
+|Regularized MLP |0.9332 ± 0.0017
+|TabNet |0.9284 ± 0.0024
+|FT-Transformer |0.9359 ± 0.0020
+|CatBoost |0.9405 ± 0.0002
+|TabM |0.9345 ± 0.0028
+|MLP-PLR |0.9341 ± 0.0024
+|TabPFN-2.5 |0.9427 ± 0.0010
+|TabPFN-3.5 |0.9339 ± 0.0008
+|TabPFN-4 |0.9420 ± 0.0006
+|===
+
+==== BPC: 112 emergency calls
+
+Among the original models, FT-Transformer had the lowest error at category level (<<fig-bpc,Figure 2>>, left), but its margin over the series-mean baseline was smaller than the run-to-run variation, so the two are best described as close. XGBoost and the embedding MLP were only slightly better than persistence. At leaf level, the embedding MLP, FT-Transformer and the series mean were practically tied, ahead of XGBoost. TabNet was by far the least stable model on this panel: depending only on the seed, its error changed by up to 80%.
+
+The newer models changed this result. TabPFN-3.5 was best at category level and TabPFN-4 at leaf level, each in all five runs, about 20% better than persistence and clearly ahead of the series mean. TabPFN-2.5 did well at category level but was worse than persistence at leaf level, where its context was shortened. MLP-PLR performed about as well as FT-Transformer, CatBoost was better than XGBoost at category level, and TabM was the weakest newer model there.
+
+[[fig-bpc]]
+.BPC test RMSLE by method at category and leaf granularity (mean of five seeds; error bars show one standard deviation)
+image::results_local/seeds/bpc_seeds.png[BPC results,width=100%]
+
+==== KET: road-traffic offences
+
+On the KET panels (<<fig-ket,Figure 3>>), persistence was the best or close to the best forecast among the original models. At article level, no original model beat it in any run, and XGBoost came closest. At part level, XGBoost and persistence were tied. The series mean was very poor, because the strong growth trend makes the historical average much lower than recent values.
+
+All four original neural networks were much worse than persistence on both KET panels, and the regularized MLP failed badly in one run. Because of the growth trend, the lag and total features in the test period are larger than any value seen in training, and the networks extrapolate beyond it (Section 5.2). The trend and growth features reduced this problem but did not remove it.
+
+Among the newer models, TabPFN-4 and TabPFN-3.5 were the only methods that beat persistence at article level, in every run, by about 5% and 3%. CatBoost came closer to persistence than XGBoost but did not beat it. At part level, XGBoost, TabPFN-4, TabPFN-3.5 and persistence were tied. TabM and MLP-PLR failed like the other neural networks, and TabM's error at article level more than doubled between its best and worst seed.
+
+[[fig-ket]]
+.KET test RMSLE by method at article and part granularity (mean of five seeds; error bars show one standard deviation)
+image::results_local/seeds/ket_seeds.png[KET results,width=100%]
+
+==== NVSC: infectious diseases
+
+NVSC is the longest and largest panel, and here all original learned models except the regularized MLP clearly beat every naive baseline (<<fig-nvsc,Figure 4>>). XGBoost was best, about 11% better than persistence, with almost the same result in every run. TabNet and the embedding MLP followed, with FT-Transformer behind them. TabNet varied much more between runs: its best run beat XGBoost but the other four did not, so a single run can make TabNet look like the best model on this panel. The seasonal naive baseline (same month last year, RMSLE 0.490) was worse than persistence, even though many diagnoses are strongly seasonal. Most municipality-diagnosis cells are zero or close to zero, and for them short-term continuity matters more than last year's value.
+
+The newer models did not change the ranking. TabM and MLP-PLR beat persistence but stayed behind TabNet and the embedding MLP, and CatBoost was slightly worse than persistence. The two local TabPFN versions, with their shortened context, were clearly worse than persistence. TabPFN-4, with the whole history, was about 9% better than persistence in its single run and second only to XGBoost in that run.
+
+[[fig-nvsc]]
+.NVSC test RMSLE by method (mean of five seeds; the regularized MLP was run once; error bars show one standard deviation)
+image::results_local/seeds/nvsc_seeds.png[NVSC results,width=75%]
+
+==== NOTAM: airspace restriction zones
+
+The NOTAM panel is daily and dense, with a one-day horizon. Yesterday's state was already a strong baseline, because exercises often last several consecutive days. All learned models clearly improved on it (<<fig-notam,Figure 5>>), and the differences between them were small. XGBoost had the best mean and the highest AUC in three of the five runs; TabPFN-2.5 was highest in the other two, by a very small margin. TabPFN-4 and CatBoost were close behind, and the remaining models were about 0.01 lower. The zone's historical activation rate alone was a weak forecast, which shows that the day-to-day lag features carry most of the signal.
+
+[[fig-notam]]
+.NOTAM test ROC AUC by method (mean of five seeds; error bars show one standard deviation)
+image::results_local/seeds/notam_seeds.png[NOTAM results,width=75%]
+
+=== Summary across datasets
+
+<<tab-best,Table 9>> lists the best baseline, the best original model and the best model overall on each panel.
+
+[[tab-best]]
+.Best baseline, best original model and best model overall per panel (mean over five seeds)
+[cols="2,2,2,2,2",options="header"]
+|===
+|Panel |Best naive baseline |Best original model |Best model overall |Best model better than best baseline?
+
+|BPC category |Series mean 0.406 |FT-Transformer 0.395 ± 0.019 |TabPFN-3.5 0.361 ± 0.004 |Yes (all 5 runs)
+|BPC leaf |Series mean 0.302 |Embedding MLP 0.299 ± 0.003 |TabPFN-4 0.284 ± 0.001 |Yes (all 5 runs)
+|KET article |Persistence 0.485 |XGBoost 0.531 ± 0.015 |TabPFN-4 0.461 ± 0.002 |Yes (all 5 runs)
+|KET part |Persistence 0.594 |XGBoost 0.591 ± 0.009 |XGBoost 0.591 ± 0.009 |No (tie)
+|NVSC |Persistence 0.365 |XGBoost 0.324 ± 0.001 |XGBoost 0.324 ± 0.001 |Yes (all 5 runs)
+|NOTAM |Yesterday AUC 0.844 |XGBoost AUC 0.9435 ± 0.0004 |XGBoost AUC 0.9435 ± 0.0004 |Yes (all 5 runs)
+|===
+
+No single method was best everywhere. On BPC and KET article, only TabPFN-3.5 and TabPFN-4 clearly beat the best naive baseline, while the original models were at most tied with it; on the two large panels, XGBoost remained the best. XGBoost never failed badly, while every deep model run with five seeds on all panels failed on at least one of them. The regularized MLP was worse than the plain embedding MLP on every panel, probably because its regularization was too strong for such small networks.
+
+=== Longer forecast horizons
+
+<<tab-horizons,Table 10>> shows how the best learned model compares with the best naive baseline when the forecast is made further ahead (one run per horizon).
+
+[[tab-horizons]]
+.Test error by forecast horizon: best naive baseline, best learned model and the number of learned models that beat the baseline (RMSLE, lower is better; NOTAM ROC AUC, higher is better; one run)
+[cols="2,1,2,2,1",options="header"]
+|===
+|Panel |Horizon |Best naive baseline |Best learned model |Models better than baseline
+
+|BPC category |1 month |Series mean 0.406 |TabPFN-3.5 0.358 |5 of 11
+| |2 months |Series mean 0.405 |TabPFN-3.5 0.366 |4 of 11
+| |3 months |Series mean 0.392 |TabPFN-4 0.372 |3 of 11
+|BPC leaf |1 month |Series mean 0.302 |TabPFN-4 0.284 |5 of 11
+| |2 months |Series mean 0.300 |CatBoost 0.284 |5 of 11
+| |3 months |Series mean 0.295 |CatBoost 0.292 |1 of 11
+|KET article |1 month |Persistence 0.485 |TabPFN-4 0.460 |2 of 11
+| |3 months |Persistence 0.595 |TabPFN-3.5 0.637 |0 of 11
+| |6 months |Persistence 0.740 |TabPFN-3.5 0.682 |1 of 11
+| |12 months |Series mean 0.837 |TabPFN-3.5 0.723 |6 of 11
+|KET part |1 month |Persistence 0.594 |TabPFN-4 0.589 |2 of 11
+| |3 months |Persistence 0.842 |TabPFN-3.5 0.845 |0 of 11
+| |6 months |Persistence 1.242 |CatBoost 1.052 |5 of 11
+| |12 months |Persistence 1.693 |TabPFN-4 1.264 |7 of 11
+|NVSC |1 month |Persistence 0.365 |XGBoost 0.324 |7 of 11
+| |3 months |Persistence 0.430 |XGBoost 0.365 |10 of 11
+| |6 months |Persistence 0.483 |XGBoost 0.392 |11 of 11
+| |12 months |Persistence 0.491 |XGBoost 0.425 |10 of 10
+|NOTAM |1 day |Yesterday 0.844 |XGBoost 0.943 |11 of 11
+| |3 days |Yesterday 0.750 |XGBoost 0.918 |11 of 11
+| |7 days |Yesterday 0.807 |XGBoost 0.907 |11 of 11
+|===
+
+Persistence degrades fastest as the horizon grows, so on the panels where it is the best baseline the advantage of learned models usually grows too: on NVSC, XGBoost was 11% better than persistence one month ahead and 19% six months ahead, and at twelve months more than half of the models beat the best baseline on both KET panels. KET at three months is the exception, where persistence beat every model on both panels. On NVSC, TabPFN-4 beat persistence at every horizon it was run (RMSLE 0.332, 0.379 and 0.410 at one, three and six months) but stayed behind XGBoost; it was not run at twelve months. On the small panels, TabPFN-3.5 and TabPFN-4 were the best learned models at most horizons, and on NVSC and NOTAM, XGBoost was best at every horizon. On BPC, where the series mean is the best baseline, the lead of the best learned model shrank with the horizon, from 12% to 5% at category level and from 6% to 1% at leaf level.
+
+=== Effect of weather features
+
+<<tab-weather,Table 11>> compares each model with and without the weather features on identical rows. As a single run, its small differences should not be read as real.
+
+[[tab-weather]]
+.Test RMSLE without / with weather features (identical rows within each panel)
+[cols="2,1,1,1,1,1",options="header"]
+|===
+|Model |BPC category |BPC leaf |KET article |KET part |NVSC
+
+|Persistence |0.466 |0.353 |0.485 |0.594 |0.356
+|XGBoost |0.461 / 0.555 |0.327 / 0.380 |0.530 / 0.513 |0.591 / 0.571 |0.331 / 0.327
+|Embedding MLP |0.482 / 0.596 |0.313 / 0.404 |0.722 / 0.786 |1.155 / 1.156 |0.362 / 0.343
+|Regularized MLP |0.585 / 0.686 |0.371 / 0.383 |0.774 / 0.809 |1.217 / 1.298 |0.408 / 0.404
+|TabNet |0.487 / 0.753 |0.488 / 0.397 |0.671 / 0.812 |1.287 / 0.853 |0.346 / 0.344
+|FT-Transformer |0.404 / 0.416 |0.295 / 0.296 |0.787 / 0.866 |1.186 / 1.214 |0.366 / 0.366
+|===
+
+The weather features did not give a consistent improvement, even though the lag-0 features contain the observed weather of the target month. They slightly improved some models on NVSC and helped XGBoost on KET, which was still worse than persistence at article level, while most neural networks got worse on KET and almost every model got worse on BPC, where the six extra features probably let the models fit noise in so few training months. The large change in TabNet on KET part reflects how unstable its baseline result was there, not a real benefit of weather.
+
+=== Correlation analysis
+
+<<tab-corr,Table 12>> summarizes the lagged correlation analysis.
+
+[[tab-corr]]
+.Number of (event type, variable, lag) combinations with Benjamini-Hochberg q < 0.05
+[cols="2,1,1,1,1,1",options="header"]
+|===
+|Panel |Weather, raw |Weather, deseasonalized |Air quality, raw |Air quality, deseasonalized |Overlapping months
+
+|NVSC |139 / 1,128 |0 / 1,128 |81 / 1,504 |21 / 1,504 |weather 157-160, air 88-130
+|KET article |17 / 372 |3 / 372 |6 / 496 |21 / 496 |weather 72, air 30-41
+|KET part |67 / 1,044 |2 / 1,044 |21 / 1,392 |52 / 1,392 |weather 72, air 30-41
+|BPC category |1 / 168 |24 / 168 |n/a |n/a |17
+|BPC leaf |36 / 1,776 |255 / 1,776 |n/a |n/a |17
+|===
+
+On raw series, weather is strongly correlated with several seasonal diseases. For example, tick-borne encephalitis and Lyme disease correlate with the previous month's temperature with r of about 0.7 (<<fig-corr,Figure 6>>, left). After seasonality and trend are removed, none of the 1,128 NVSC weather pairs remain significant. In other words, the relation is almost entirely shared seasonality, which the month feature and the seasonal share already capture. This is consistent with weather features barely helping the NVSC forecasts.
+
+Air quality behaves differently: 21 NVSC pairs remain significant after deseasonalizing (<<fig-corr,Figure 6>>, right). The strongest is the diagnosis "Stebėjimas dėl kitų įtariamų ligų ir būklių" (observation for other suspected diseases and conditions) against PM~10~ three months earlier (r = 0.77, 130 months). These are associations only: many tests were run, monthly series are autocorrelated, and the air-quality overlap with KET is short. Air-quality data overlap with the BPC period in only about six months, so BPC has no air-quality correlations.
+
+The deseasonalized BPC results should not be trusted: with only 17 overlapping months, removing 12 monthly means and a linear trend leaves about 4 degrees of freedom, which explains why more BPC pairs are "significant" after deseasonalizing than before.
+
+[[fig-corr]]
+.Strongest NVSC correlations with exogenous variables, raw (left) and deseasonalized (right); * marks q < 0.05
+image::results_local/exog_correlations/nvsc.png[NVSC correlations,width=100%]
+
+[[sec-discussion]]
+== DISCUSSION
+
+=== Hypotheses
+
+The first hypothesis, that deep learning does not consistently beat gradient-boosted trees, is supported, with a qualification. No deep model beat the GBDTs on every panel, and every deep model trained from scratch was at most tied with a naive baseline on the small panels and failed badly on at least one panel. This agrees with the large tabular benchmarks <<ye2025,[4]>>, <<somvanshi2026,[5]>>, <<rabbani2024,[13]>>, including the finding that TabNet is the least reliable of these models <<gorishniy2021,[14]>>, <<rabbani2024,[13]>>. The qualification concerns the pretrained foundation models: TabPFN-3.5 and TabPFN-4 beat XGBoost clearly and in every run on BPC and KET article, which matches the reports that foundation models are strongest on small tables <<jiang2025,[6]>>, <<hollmann2025,[25]>>. On the same rows, the pretrained models succeeded where the models trained from scratch did not.
+
+The second hypothesis, that learned models need long, stationary panels, is partly supported. For the models trained from scratch, both trees and neural networks, the hypothesis held. They clearly beat the naive baselines only on NVSC (about 200 months, seasonal, with a sharp drop in 2020-2021 but no steady trend) and NOTAM (about 770 days per zone). On the short BPC panel, the best of them was only as good as the series mean, and on the trending KET panel they did not clearly beat persistence. Which baseline was strongest also depended on the data: the series mean on the short BPC panel, which has no clear trend, and persistence on the trending KET and sparse NVSC panels. This is consistent with <<jiang2019,[2]>> and <<rodrigues2019,[1]>>. TabPFN-3.5 and TabPFN-4 contradict the hypothesis: they clearly beat the naive baselines on the short BPC panel (14 training months) and on the trending KET article panel. A model that brings prior knowledge from pretraining appears to need less history from the panel itself. The horizon experiment adds that the advantage of learned models grows with the horizon where persistence is the best baseline and shrinks where the series mean is (Section 4.3).
+
+The third hypothesis, that weather helps only for weather-dependent events, is partly supported. Weather features gave small gains for some models on NVSC and KET and harmed most models on BPC, even though they included the observed weather of the target month. The deseasonalized correlation analysis shows that most of the apparent weather-disease relation is shared seasonality. The hypothesis is supported in that weather did not help in general. It could not be confirmed that weather helps for specific weather-dependent event types, because the features were added to all series at once and no per-type gain was measured.
+
+=== Why the neural networks failed on some panels
+
+Three failure modes were observed. The first is extrapolation under a trend. Neural networks with a linear output can predict values far outside the training range when the input features are outside it, while trees saturate at the edge of the training range. On KET, the embedding MLP once predicted more than 20 times the actual number of citations. On a panel that grows fourfold in six years, this matters more than any difference in model capacity. Removing the trend before training, or forecasting growth rates instead of levels, would probably be needed before neural models can be fairly compared on such data.
+
+The second failure mode is instability. TabNet produced extreme outliers on NVSC with default settings and on BPC leaf in the weather experiment, and its results changed a lot between closely related configurations and between random seeds: on BPC leaf, its RMSLE ranged from 0.640 to 1.145 over five seeds, while no other model on that panel varied by more than 0.07. This matches earlier reports that TabNet needs extensive tuning and is unreliable as a default <<rabbani2024,[13]>>, <<somvanshi2026,[5]>>. TabM and the regularized MLP were also unstable on KET article.
+
+The third failure mode is a limited context, which affects only TabPFN. The local versions could hold only part of the longer panels (Section 3.7), and these runs were worse than persistence, while TabPFN-3.5 and TabPFN-4 with the full BPC leaf history were the two best models on that panel, and a single TabPFN-4 run with the whole NVSC history came second only to XGBoost. The shortened history, rather than the model family, therefore most likely caused these failures. On BPC leaf, where both newer versions saw the full history, their results were close (0.289 and 0.284), so the newer architecture explains only a small part of the difference.
+
+Neither of the first two failure modes appeared for TabPFN-3.5 and TabPFN-4. On the trending KET panel their errors show no sign of the extreme predictions seen with the MLPs, and on every panel where they were run with five seeds, their standard deviation was at most 0.007 RMSLE.
+
+=== Dataset structure and controlled comparisons
+
+The four datasets differ in several properties at once (<<tab-split,Table 5>>): the length of the history, the number of series, sparsity and the size of typical counts. With only four datasets, a change in the ranking of methods cannot be attributed to any one of these properties. The two comparisons that keep the data fixed and change only the aggregation level, BPC category against leaf and KET article against part, showed that a finer level did not by itself favour the deep models: in both, the margin of the best model over the best naive baseline was smaller at the finer level.
+
+[[sec-limitations]]
+=== Limitations
+
+Five runs per model show the run-to-run variation, but they are too few for formal significance tests. The weather experiment, the TabNet grid and the longer horizons are single runs. The BPC test set covers only three months (April-June 2023), so the BPC results describe one season.
+
+The evaluation is rolling: test lags use actual values known at the forecast origin. Longer horizons were evaluated with direct models, but forecasts of a whole test period from one fixed origin were not. Tuning was limited: only TabNet was tuned, and only on a small grid, while all newer models used their default settings. Tuned MLPs or GBDTs might change the ranking, as reported in <<ye2025,[4]>>.
+
+Because of the cost of the hosted service, TabPFN-4 was run on NVSC only once per horizon and not at twelve months, so its NVSC results have no estimate of run-to-run variation. TabPFN-4 is a hosted model that its provider can change, so its runs (20 and 21 December 2026) cannot be repeated exactly later.
+
+Only NOTAM has daily data. For BPC, KET and NVSC, the open data are published monthly, so weekly and holiday effects cannot be modelled. Counts were not normalized by population. This matters little for forecast accuracy, because each series' own lags carry its level, but differences between municipalities mostly reflect their size, so the forecasts cannot be read as differences in risk. Finally, weather was aggregated to monthly means from one station per municipality, the weather experiment used the observed weather of the target month rather than a forecast, KET has only national weather, and air-quality data have large gaps. The correlation analysis does not account for autocorrelation, and its BPC part is not reliable (<<sec-results,Chapter 4>>).
+
+[[sec-conclusions]]
+== RESULTS AND CONCLUSIONS
+
+=== Results of the work
+
+Each result answers the task with the same number in the introduction.
+
+. The literature analysis (<<sec-literature,Chapter 2>>, <<tab-methods,Table 2>>) showed that no deep learning method for tabular data is best everywhere: gradient-boosted trees remain the strongest default for small and medium tables, tuned MLPs, TabM and FT-Transformer are the strongest deep models trained from scratch, TabNet is unreliable, and TabPFN is strongest on small tables but limited by its context size.
+. Experiments:
+.. four datasets were retrieved from "Spinta": 112 emergency calls (BPC), road-traffic offences (KET), infectious diseases (NVSC) and airspace restrictions (NOTAM), together with weather and air-quality data (<<tab-datasets,Table 3>>);
+.. preprocessing turned them into six panels of monthly or daily time series, from 2,604 to 1,141,066 rows (<<tab-split,Table 5>>);
+.. weather and air quality were found to correlate with the event counts mostly through shared seasonality (<<tab-corr,Table 12>>); forecasts were then generated with naive baselines, two gradient-boosted tree models, six neural networks and three TabPFN versions, with five seeds each, in single runs at horizons of up to 12 months (7 days for NOTAM) and with and without weather features;
+.. the optimal methods were TabPFN-3.5 on BPC category, TabPFN-4 on BPC leaf and KET article, and XGBoost on KET part, NVSC and NOTAM (<<tab-best,Table 9>>), and they mostly stayed the best at longer horizons (<<tab-horizons,Table 10>>). Deep learning beat the best naive baseline on five of the six panels, and weather features did not improve the forecasts consistently (<<tab-weather,Table 11>>).
+. Visualisations were created of the time series with their training and test periods (<<fig-split-nvsc,Figure 1>>; the repository has the same chart for every panel), of the forecast errors of all methods on each dataset (Figures 2-5) and of the correlations with exogenous variables (<<fig-corr,Figure 6>>). The repository (<<app-code,Appendix A>>) also contains charts of the forecasts by month, municipality and event type, by forecast horizon, and maps.
+. The report presents the research problem, the experiments, the conclusions and the recommendations.
+
+=== Conclusions
+
+. The aim of the work was achieved. Of the deep learning methods, the pretrained tabular foundation models TabPFN-3.5 and TabPFN-4 are suitable for forecasting urban events from Lithuanian open data: they were the best methods on three of the six panels and never failed badly when they saw the whole history. No single method is best everywhere; the best method depends on the length and the trend of the panel.
+. On the short BPC panels and the trending KET article panel, only TabPFN-3.5 and TabPFN-4 clearly beat the naive baselines, in every run (TabPFN-3.5 was 11% better than the series mean on BPC category), while the best original model was within run-to-run variation of a naive baseline.
+. On the long NVSC panel and the daily NOTAM panel, the gradient-boosted tree model XGBoost remained best (11.1% better than persistence on NVSC). Foundation models need the whole history in their context: the local TabPFN versions, which saw only the last 8 or 20 of 150 months of NVSC, were worse than persistence, while a single TabPFN-4 run with the full history came second.
+. Neural networks trained from scratch are not reliable for these data: all of them failed on the trending KET panel, and TabNet's error changed by up to 80% between seeds on BPC. XGBoost never failed badly.
+. The advantage of learned models over persistence usually grows with the forecast horizon, on NVSC from 11% one month ahead to 19% six months ahead, while the best method per panel changes little.
+. Monthly weather features do not improve the forecasts consistently, even with the observed weather of the target month, and harm most models on the short BPC panel. The first hypothesis is therefore supported with a qualification for pretrained models, and the second and third hypotheses are partly supported (<<sec-discussion,Chapter 5>>).
+
+=== Recommendations and further work
+
+For forecasting monthly regional event counts from Lithuanian open data, XGBoost (or another GBDT) together with persistence and series-mean baselines should be the default on long panels, and skill should always be reported over the best naive baseline, not only over one. On short panels with few rows, a pretrained tabular foundation model such as TabPFN-3.5 or TabPFN-4 should also be tried, with the whole training history in its context. Deep learning models trained from scratch should be used only when the panel is long and the series have no strong trend; FT-Transformer and the embedding MLP are better first choices than TabNet. For trending series, the trend should be removed or growth rates modelled before neural networks are trained, or their outputs bounded. Exogenous variables should be treated as hypotheses: deseasonalized correlations should be checked first, and only variables that remain significant should be added and evaluated with several seeds. Data publishers could make these datasets more useful for forecasting by publishing finer time resolution (weekly or daily) for 112 calls and traffic offences, adding a location to the traffic offence table and documenting reporting outages.
+
+Further work is planned in five directions: statistical tests over more seeds; repeated NVSC TabPFN-4 runs with more seeds and at twelve months; evaluation of forecasts of a whole test period from one fixed origin; normalization of counts by population, so that forecasts can be compared as risks between municipalities; and tuning of the newer models on time-ordered validation sets.
+
+== REFERENCES
+
+[[rodrigues2019]][1] F. Rodrigues, I. Markou, and F. C. Pereira, "Combining time-series and textual data for taxi demand prediction in event areas: A deep learning approach," _Information Fusion_, vol. 49, pp. 120-129, 2019. Available: https://doi.org/10.1016/j.inffus.2018.07.007
+
+[[jiang2019]][2] R. Jiang, X. Song, D. Huang, X. Song, T. Xia, Z. Cai, Z. Wang, K.-S. Kim, and R. Shibasaki, "DeepUrbanEvent: A system for predicting citywide crowd dynamics at big events," in _Proc. KDD '19_, 2019, pp. 2114-2122. Available: https://doi.org/10.1145/3292500.3330654
+
+[[wu2020]][3] X. Wu, C. Huang, C. Zhang, and N. V. Chawla, "Hierarchically structured transformer networks for fine-grained spatial event forecasting," in _Proc. WWW '20_, 2020, pp. 2320-2330. Available: https://doi.org/10.1145/3366423.3380296
+
+[[ye2025]][4] H.-J. Ye, S.-Y. Liu, H.-R. Cai, Q.-L. Zhou, and D.-C. Zhan, "A closer look at deep learning methods on tabular datasets," arXiv:2407.00956, 2025.
+
+[[somvanshi2026]][5] S. Somvanshi, S. Das, S. Javed, G. Antariksa, and A. Hossain, "A survey on tabular data: From tree-based methods to tabular deep learning," _ACM Computing Surveys_, 2026. Available: https://doi.org/10.1145/3807777
+
+[[jiang2025]][6] J.-P. Jiang, S.-Y. Liu, H.-R. Cai, Q. Zhou, and H.-J. Ye, "Representation learning for tabular data: A comprehensive survey," arXiv:2504.16109, 2025.
+
+[[essien2021]][7] A. Essien, I. Petrounias, P. Sampaio, and S. Sampaio, "A deep-learning model for urban traffic flow prediction with traffic events mined from twitter," _World Wide Web_, vol. 24, pp. 1345-1368, 2021. Available: https://doi.org/10.1007/s11280-020-00800-3
+
+[[albors2026]][8] A. Albors Zumel, M. Tizzoni, and G. M. Campedelli, "Deep learning for crime forecasting: The role of mobility at fine-grained spatiotemporal scales," _Journal of Quantitative Criminology_, vol. 42, pp. 511-568, 2026. Available: https://doi.org/10.1007/s10940-025-09629-3
+
+[[tang2025]][9] J. Tang, Y. Zhu, S. Yang, and C. Jaeger, "Predicting urban traffic under extreme weather by deep learning method with disaster knowledge," _Applied Sciences_, vol. 15, art. 9848, 2025. Available: https://doi.org/10.3390/app15179848
+
+[[jiang2022]][10] R. Jiang, Z. Cai, Z. Wang, C. Yang, Z. Fan, Q. Chen, X. Song, and R. Shibasaki, "Predicting citywide crowd dynamics at big events: A deep learning system," _ACM Transactions on Intelligent Systems and Technology_, vol. 13, no. 2, art. 21, 2022. Available: https://doi.org/10.1145/3472300
+
+[[cortez2018]][11] B. Cortez, B. Carrera, Y.-J. Kim, and J.-Y. Jung, "An architecture for emergency event prediction using LSTM recurrent neural networks," _Expert Systems with Applications_, vol. 97, pp. 315-324, 2018. Available: https://doi.org/10.1016/j.eswa.2017.12.037
+
+[[ren2025]][12] W. Ren, T. Zhao, Y. Huang, and V. Honavar, "Deep learning within tabular data: Foundations, challenges, advances and future directions," arXiv:2501.03540, 2025.
+
+[[rabbani2024]][13] S. B. Rabbani, I. V. Medri, and M. D. Samad, "Attention versus contrastive learning of tabular data - a data-centric benchmarking," arXiv:2401.04266, 2024.
+
+[[gorishniy2021]][14] Y. Gorishniy, I. Rubachev, V. Khrulkov, and A. Babenko, "Revisiting deep learning models for tabular data," in _Advances in Neural Information Processing Systems 34 (NeurIPS 2021)_, 2021, pp. 18932-18943.
+
+[[chen2016]][15] T. Chen and C. Guestrin, "XGBoost: A scalable tree boosting system," in _Proc. KDD '16_, 2016, pp. 785-794. Available: https://doi.org/10.1145/2939672.2939785
+
+[[kadra2021]][16] A. Kadra, M. Lindauer, F. Hutter, and J. Grabocka, "Well-tuned simple nets excel on tabular datasets," in _Advances in Neural Information Processing Systems 34 (NeurIPS 2021)_, 2021, pp. 23928-23941.
+
+[[gorishniy2022]][17] Y. Gorishniy, I. Rubachev, and A. Babenko, "On embeddings for numerical features in tabular deep learning," in _Advances in Neural Information Processing Systems 35 (NeurIPS 2022)_, 2022. Available: https://arxiv.org/abs/2203.05556
+
+[[arik2021]][18] S. Ö. Arik and T. Pfister, "TabNet: Attentive interpretable tabular learning," in _Proc. AAAI Conference on Artificial Intelligence_, vol. 35, no. 8, 2021, pp. 6679-6687.
+
+[[li2025]][19] C.-T. Li, Y.-C. Tsai, C.-Y. Chen, and J. C. Liao, "Graph neural networks for tabular data learning: A survey with taxonomy and directions," _ACM Computing Surveys_, vol. 58, no. 1, art. 16, 2025. Available: https://doi.org/10.1145/3744918
+
+[[hwang2023]][20] Y. Hwang and J. Song, "Recent deep learning methods for tabular data," _Communications for Statistical Applications and Methods_, vol. 30, no. 2, pp. 215-226, 2023. Available: https://doi.org/10.29220/CSAM.2023.30.2.215
+
+[[prokhorenkova2018]][21] L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush, and A. Gulin, "CatBoost: Unbiased boosting with categorical features," in _Advances in Neural Information Processing Systems 31 (NeurIPS 2018)_, 2018, pp. 6638-6648.
+
+[[gorishniy2025]][22] Y. Gorishniy, A. Kotelnikov, and A. Babenko, "TabM: Advancing tabular deep learning with parameter-efficient ensembling," in _Proc. International Conference on Learning Representations (ICLR)_, 2025. Available: https://arxiv.org/abs/2410.24210
+
+[[wen2020]][23] Y. Wen, D. Tran, and J. Ba, "BatchEnsemble: An alternative approach to efficient ensemble and lifelong learning," in _Proc. International Conference on Learning Representations (ICLR)_, 2020. Available: https://arxiv.org/abs/2002.06715
+
+[[vaswani2017]][24] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, "Attention is all you need," in _Advances in Neural Information Processing Systems 30 (NIPS 2017)_, 2017, pp. 5998-6008.
+
+[[hollmann2025]][25] N. Hollmann, S. Müller, L. Purucker, A. Krishnakumar, M. Körfer, S. B. Hoo, R. T. Schirrmeister, and F. Hutter, "Accurate predictions on small data with a tabular foundation model," _Nature_, vol. 637, no. 8045, pp. 319-326, 2025. Available: https://doi.org/10.1038/s41586-024-08328-6
+
+[[grinsztajn2025]][26] L. Grinsztajn et al. (Prior Labs Team), "TabPFN-2.5: Advancing the state of the art in tabular foundation models," arXiv:2511.08667, 2025.
+
+[[jaeger2026]][27] B. Jäger et al. (Prior Labs Team), "TabPFN-3.5: Technical report," arXiv:2609.17895, 2026.
+
+[[priorlabs2026]][28] Prior Labs, "Introducing TabPFN-4," 1 Dec. 2026. Available: https://priorlabs.ai/blog-posts/tabpfn-4
+
+[[benjamini1995]][29] Y. Benjamini and Y. Hochberg, "Controlling the false discovery rate: A practical and powerful approach to multiple testing," _Journal of the Royal Statistical Society: Series B_, vol. 57, no. 1, pp. 289-300, 1995.
+
+[[app-code]]
+[discrete]
+== APPENDIX A. SOURCE CODE
+
+The source code of the forecasting software, the experiment results and the sources of this report and the slides are in the project repository:
+
+https://github.com/0xMarius/urban-event-forecasting-lt
+
+The repository README describes the layout and the results. All commands are run from the repository root with the `uv` package manager. Training needs the raw CSV files from get.data.gov.lt in the `data/` folder; the tests do not.
+
+[source,text]
+----
+uv sync --extra pretrained --extra extra-models   # install the dependencies
+uv run python -m unittest discover -s tests       # unit tests
+uv run python main.py                             # all six comparisons and charts
+uv run python horizon_experiment.py --seeds 5     # five-seed comparison
+uv run python src/nvsc_weather_forecast.py        # weather experiment
+uv run python src/air_quality_correlations.py --dataset all
+----
+
+TabPFN-2.5 and TabPFN-3.5 need their gated weights, which are downloaded once after accepting the licence at ux.priorlabs.ai. TabPFN-4 runs on Prior Labs' hosted service through `scripts/tabpfn4_api_runner.py` and needs a Prior Labs API key.
+
+[[app-ai]]
+[discrete]
+== APPENDIX B. DECLARATION ON THE USE OF ARTIFICIAL INTELLIGENCE TOOLS
+
+// TODO(author): check that this declaration describes your use of AI tools completely
+// and correctly (tools, purposes, parts of the work) before submitting.
+
+I declare that the following generative artificial intelligence tools were used in preparing this term paper.
+
+[cols="2,4,3",options="header"]
+|===
+|Tool |Purpose of use |Parts of the work
+
+|Claude (Anthropic), used through Claude Code
+|Writing, debugging and testing the Python code for downloading and preprocessing the data, training and evaluating the models and drawing the charts; running the experiments
+|Forecasting software (Appendix A); Chapters 3 and 4
+
+|Claude (Anthropic), used through Claude Code
+|Summarizing the literature and structuring notes on it
+|Chapter 2
+
+|Claude (Anthropic), used through Claude Code
+|Drafting, editing and proofreading the English text, translating the summary into Lithuanian and preparing the slides
+|All chapters, SANTRAUKA, slides
+|===
+
+The author chose the topic, the datasets, the methods and the experiments, checked the code and its results, checked the reported numbers against the output files and the cited sources, and takes full responsibility for the content of this work.
+
+[[app-topic]]
+[discrete]
+== APPENDIX C. TOPIC FORMALIZATION DOCUMENT
+
+image::docs/report/appendix/topic_formalization_p1.png[Topic formalization document, page 1,width=100%]
+
+image::docs/report/appendix/topic_formalization_p2.png[Topic formalization document, page 2,width=100%]

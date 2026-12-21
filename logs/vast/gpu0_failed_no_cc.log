@@ -1,0 +1,295 @@
+===== nvsc horizons 12:35:17
+[nvsc h=1]
+results_local/horizon/nvsc_h1.json: training only missing models: ['TabM', 'MLP-PLR', 'TabPFN']
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabM...
+Traceback (most recent call last):
+  File "/workspace/term_paper/horizon_experiment.py", line 281, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/term_paper/horizon_experiment.py", line 266, in main
+    run_dataset(key, hs, run, models)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/horizon_experiment.py", line 84, in run_dataset
+    _merge_missing(result_path(key, h), run, models, horizon=h)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/horizon_experiment.py", line 162, in _merge_missing
+    results = run(horizon, to_train)
+  File "/workspace/term_paper/horizon_experiment.py", line 68, in <lambda>
+    lambda h, m: {"diagnosis-count": run_nvsc(horizon=h, models=m)},
+                                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/main.py", line 242, in run_nvsc
+    preds = _fit_selected({
+        "XGBoost": lambda: nvsc_fit_xgboost(train, test),
+    ...<9 lines>...
+        "TabPFN-4": lambda: nvsc_fit_tabpfn(train, test, muni_ids, diag_ids, version="v4"),
+    }, models)
+  File "/workspace/term_paper/main.py", line 132, in _fit_selected
+    preds[name] = fitters[name]()[0]
+                  ~~~~~~~~~~~~~^^
+  File "/workspace/term_paper/main.py", line 249, in <lambda>
+    "TabM": lambda: nvsc_fit_tabm(train, test, muni_ids, diag_ids),
+                    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/src/nvsc_forecast.py", line 520, in fit_tabm
+    return _fit_tabm_family(train, test, muni_ids, diag_ids, "tabm")
+  File "/workspace/term_paper/src/nvsc_forecast.py", line 507, in _fit_tabm_family
+    prediction, model = train_tabm(
+                        ~~~~~~~~~~^
+        train.select(FEATURE_COLS).to_numpy(), y_train, test.select(FEATURE_COLS).to_numpy(),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        train.select(cat_cols).to_numpy(), test.select(cat_cols).to_numpy(),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        cat_dims=[len(muni_ids), len(diag_ids)], task="regression", train_times=train["period"].to_numpy(), arch=arch,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/term_paper/src/tabm_model.py", line 199, in train_tabm
+    fit_with_early_stopping(model, optimizer, batch_order, batch_loss,
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            (cont[val_index], cat[val_index]), y[val_idx],
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            name=name, max_epochs=max_epochs, patience=patience,
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            batch_size=batch_size, verbose=verbose)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/src/ft_transformer_model.py", line 134, in fit_with_early_stopping
+    loss.backward()
+    ~~~~~~~~~~~~~^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/_tensor.py", line 623, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/autograd/__init__.py", line 395, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/_native/registry.py", line 956, in eager_router
+    result = _dispatch(args, kwargs, swallow_cond_exceptions=False)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/_native/registry.py", line 935, in _dispatch
+    return getattr(torch.ops._native, impl_name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/_ops.py", line 1350, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/_native/ops/bmm_outer_product/triton_impl.py", line 27, in _bmm_outer_product_impl
+    return bmm_outer_product(a, b)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/_native/ops/bmm_outer_product/triton_kernels.py", line 87, in bmm_outer_product
+    _bmm_outer_product_kernel[(B * triton.cdiv(M, BLOCK_M) * triton.cdiv(N, BLOCK_N),)](
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        ConstTensorWrapper(a),
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+        BLOCK_N=BLOCK_N,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/_native/instrumentation.py", line 208, in wrapper
+    return fn(*args, **kwargs)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/jit.py", line 374, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/jit.py", line 731, in run
+    device = driver.active.get_current_device()
+             ^^^^^^^^^^^^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/driver.py", line 39, in active
+    self._active = self.default
+                   ^^^^^^^^^^^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/driver.py", line 33, in default
+    self._default = _create_driver()
+                    ~~~~~~~~~~~~~~^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/driver.py", line 21, in _create_driver
+    return active_drivers[0]()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/backends/nvidia/driver.py", line 342, in __init__
+    self.utils = CudaUtils()  # TODO: make static
+                 ~~~~~~~~~^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/backends/nvidia/driver.py", line 101, in __init__
+    mod = compile_module_from_file(
+        src_path=os.path.join(dirname, "driver.c"),
+    ...<3 lines>...
+        libraries=libraries,
+    )
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/build.py", line 196, in compile_module_from_file
+    return _compile_so_from_file(src_path, name, library_dirs, include_dirs, libraries, ccflags, load_module=True)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/build.py", line 165, in _compile_so_from_file
+    return _compile_so(src=src, src_path=src_path, name=name, library_dirs=library_dirs, include_dirs=include_dirs,
+                       libraries=libraries, ccflags=ccflags, language=language, load_module=load_module)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/build.py", line 149, in _compile_so
+    so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [], ccflags or [],
+                language=language)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/build.py", line 66, in _build
+    cc = _find_compiler(language)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/build.py", line 32, in _find_compiler
+    raise RuntimeError(
+        "Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.")
+RuntimeError: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.
+FAILED nvsc horizons
+===== nvsc seeds 12:35:26
+[nvsc seed offset 0]
+results_local/seeds/nvsc_s0.json: training only missing models: ['TabM', 'MLP-PLR', 'TabPFN']
+
+=== NVSC forecast (horizon 1) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabM...
+Traceback (most recent call last):
+  File "/workspace/term_paper/horizon_experiment.py", line 281, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/term_paper/horizon_experiment.py", line 257, in main
+    run_seeds(key, DATASETS[key][1], args.seeds, models)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/horizon_experiment.py", line 181, in run_seeds
+    _merge_missing(path, run, models)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/horizon_experiment.py", line 162, in _merge_missing
+    results = run(horizon, to_train)
+  File "/workspace/term_paper/horizon_experiment.py", line 68, in <lambda>
+    lambda h, m: {"diagnosis-count": run_nvsc(horizon=h, models=m)},
+                                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/main.py", line 242, in run_nvsc
+    preds = _fit_selected({
+        "XGBoost": lambda: nvsc_fit_xgboost(train, test),
+    ...<9 lines>...
+        "TabPFN-4": lambda: nvsc_fit_tabpfn(train, test, muni_ids, diag_ids, version="v4"),
+    }, models)
+  File "/workspace/term_paper/main.py", line 132, in _fit_selected
+    preds[name] = fitters[name]()[0]
+                  ~~~~~~~~~~~~~^^
+  File "/workspace/term_paper/main.py", line 249, in <lambda>
+    "TabM": lambda: nvsc_fit_tabm(train, test, muni_ids, diag_ids),
+                    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/src/nvsc_forecast.py", line 520, in fit_tabm
+    return _fit_tabm_family(train, test, muni_ids, diag_ids, "tabm")
+  File "/workspace/term_paper/src/nvsc_forecast.py", line 507, in _fit_tabm_family
+    prediction, model = train_tabm(
+                        ~~~~~~~~~~^
+        train.select(FEATURE_COLS).to_numpy(), y_train, test.select(FEATURE_COLS).to_numpy(),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        train.select(cat_cols).to_numpy(), test.select(cat_cols).to_numpy(),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        cat_dims=[len(muni_ids), len(diag_ids)], task="regression", train_times=train["period"].to_numpy(), arch=arch,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/term_paper/src/tabm_model.py", line 199, in train_tabm
+    fit_with_early_stopping(model, optimizer, batch_order, batch_loss,
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            (cont[val_index], cat[val_index]), y[val_idx],
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            name=name, max_epochs=max_epochs, patience=patience,
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            batch_size=batch_size, verbose=verbose)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/src/ft_transformer_model.py", line 134, in fit_with_early_stopping
+    loss.backward()
+    ~~~~~~~~~~~~~^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/_tensor.py", line 623, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/autograd/__init__.py", line 395, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/_native/registry.py", line 956, in eager_router
+    result = _dispatch(args, kwargs, swallow_cond_exceptions=False)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/_native/registry.py", line 935, in _dispatch
+    return getattr(torch.ops._native, impl_name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/_ops.py", line 1350, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/_native/ops/bmm_outer_product/triton_impl.py", line 27, in _bmm_outer_product_impl
+    return bmm_outer_product(a, b)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/_native/ops/bmm_outer_product/triton_kernels.py", line 87, in bmm_outer_product
+    _bmm_outer_product_kernel[(B * triton.cdiv(M, BLOCK_M) * triton.cdiv(N, BLOCK_N),)](
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        ConstTensorWrapper(a),
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+        BLOCK_N=BLOCK_N,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/torch/_native/instrumentation.py", line 208, in wrapper
+    return fn(*args, **kwargs)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/jit.py", line 374, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/jit.py", line 731, in run
+    device = driver.active.get_current_device()
+             ^^^^^^^^^^^^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/driver.py", line 39, in active
+    self._active = self.default
+                   ^^^^^^^^^^^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/driver.py", line 33, in default
+    self._default = _create_driver()
+                    ~~~~~~~~~~~~~~^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/driver.py", line 21, in _create_driver
+    return active_drivers[0]()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/backends/nvidia/driver.py", line 342, in __init__
+    self.utils = CudaUtils()  # TODO: make static
+                 ~~~~~~~~~^^
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/backends/nvidia/driver.py", line 101, in __init__
+    mod = compile_module_from_file(
+        src_path=os.path.join(dirname, "driver.c"),
+    ...<3 lines>...
+        libraries=libraries,
+    )
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/build.py", line 196, in compile_module_from_file
+    return _compile_so_from_file(src_path, name, library_dirs, include_dirs, libraries, ccflags, load_module=True)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/build.py", line 165, in _compile_so_from_file
+    return _compile_so(src=src, src_path=src_path, name=name, library_dirs=library_dirs, include_dirs=include_dirs,
+                       libraries=libraries, ccflags=ccflags, language=language, load_module=load_module)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/build.py", line 149, in _compile_so
+    so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [], ccflags or [],
+                language=language)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/build.py", line 66, in _build
+    cc = _find_compiler(language)
+  File "/workspace/term_paper/.venv/lib/python3.14/site-packages/triton/runtime/build.py", line 32, in _find_compiler
+    raise RuntimeError(
+        "Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.")
+RuntimeError: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.
+FAILED nvsc seeds
+===== ALL DONE 12:35:32

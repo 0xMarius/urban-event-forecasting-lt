@@ -1,0 +1,14 @@
+[nvsc h=3]
+results_local\horizon\nvsc_h3.json: training only missing models: ['TabPFN-4']
+
+=== NVSC forecast (horizon 3) ===
+load_panel: 391 distinct diagnoses, keeping 94 (>= 500 reported cases overall)
+load_panel: dropping 2 likely-incomplete recent month(s) (< 10% of typical total cases): [24254, 24321]
+load_panel: 61 municipalities x 94 diagnoses x 199 months = 1141066 rows, 1720881 total cases
+time_split: train 860100 rows (< period 24284), test 212158 rows (>= period 24284)
+training TabPFN-4...
+TabPFN v4 context: 860100 of 860100 rows, 150 of 150 periods
+TabPFN-4 API: 860100 context rows, 212158 test rows, task=regression
+saved results_local\horizon\nvsc_h3.json
+C:\Users\Marius\university\term_paper\results_local\horizon\nvsc_horizon.png
+results_local\horizon\horizon_results.csv
